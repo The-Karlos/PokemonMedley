@@ -13,47 +13,47 @@ PackItemIconData::
 	pack_item_icon NO_ITEM            , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon MASTER_BALL        , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon ULTRA_BALL         , UltraBallItemImage, 31, 25, 5, 18, 18, 18
-	pack_item_icon BRIGHTPOWDER       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon BRIGHTPOWDER       , PowderItemImage   , 21, 31, 18,  4, 17,  5
 	pack_item_icon GREAT_BALL         , GreatBallItemImage, 31, 7, 1, 10, 9, 31
 	pack_item_icon POKE_BALL          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon TOWN_MAP           , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon BICYCLE            , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon MOON_STONE         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon ANTIDOTE           , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon BURN_HEAL          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon ICE_HEAL           , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon AWAKENING          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon PARLYZ_HEAL        , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon FULL_RESTORE       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon MAX_POTION         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon HYPER_POTION       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon SUPER_POTION       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon POTION             , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon ESCAPE_ROPE        , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon REPEL              , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon ANTIDOTE           , StatusPotionItemImage, 24, 24, 24, 31, 20,  2
+	pack_item_icon BURN_HEAL          , StatusPotionItemImage, 24, 24, 24,  5, 23,  8
+	pack_item_icon ICE_HEAL           , StatusPotionItemImage, 24, 24, 24, 31, 12, 21
+	pack_item_icon AWAKENING          , StatusPotionItemImage, 24, 24, 24,  6, 12, 31
+	pack_item_icon PARLYZ_HEAL        , StatusPotionItemImage, 24, 24, 24, 31, 27,  3
+	pack_item_icon FULL_RESTORE       , MaxPotionItemImage,   9, 25, 10, 12, 12, 12
+	pack_item_icon MAX_POTION         , MaxPotionItemImage,   8, 18, 31, 12, 12, 12
+	pack_item_icon HYPER_POTION       , PotionItemImage  , 24, 24, 24, 31, 12, 21
+	pack_item_icon SUPER_POTION       , PotionItemImage  , 24, 24, 24, 27,  5, 22
+	pack_item_icon POTION             , PotionItemImage  , 24, 24, 24, 12,  8, 26
+	pack_item_icon ESCAPE_ROPE        , EscapeRopeItemImage, 24, 19, 12, 12,  7,  3
+	pack_item_icon REPEL              , RepelItemImage   , 24, 24, 24,  5, 23,  8
 	pack_item_icon MAX_ELIXER         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon FIRE_STONE         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon THUNDERSTONE       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon WATER_STONE        , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon SEALED_MAP         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon HP_UP              , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon PROTEIN            , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon IRON               , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon CARBOS             , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon HP_UP              , VitaminItemImage , 24, 18, 11,  6, 12, 31
+	pack_item_icon PROTEIN            , VitaminItemImage , 24, 18, 11, 31, 15,  2
+	pack_item_icon IRON               , VitaminItemImage , 24, 18, 11,  5, 23,  8
+	pack_item_icon CARBOS             , VitaminItemImage , 24, 18, 11, 12, 23, 31
 	pack_item_icon BERRY_BOX          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon CALCIUM            , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon CALCIUM            , VitaminItemImage , 24, 18, 11, 31,  7,  1
 	pack_item_icon RARE_CANDY         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon X_ACCURACY         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon LEAF_STONE         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon METAL_POWDER       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon METAL_POWDER       , PowderItemImage   , 22, 16, 30, 12, 12, 12
 	pack_item_icon NUGGET             , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon POKE_DOLL          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon FULL_HEAL          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon REVIVE             , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon FULL_HEAL          , StatusPotionItemImage, 31, 23,  4, 31, 23,  4
+	pack_item_icon REVIVE             , ReviveItemImage  , 31, 31, 18, 25, 18,  2
 	pack_item_icon MAX_REVIVE         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon GUARD_SPEC         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon SUPER_REPEL        , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon MAX_REPEL          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon SUPER_REPEL        , RepelItemImage   , 24, 24, 24, 12, 23, 31
+	pack_item_icon MAX_REPEL          , RepelItemImage   , 24, 24, 24, 27, 20,  3
 	pack_item_icon DIRE_HIT           , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon ID_CARD            , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon FRESH_WATER        , PokeBallItemImage , 31, 16, 16, 31, 7, 1
@@ -98,7 +98,7 @@ PackItemIconData::
 	pack_item_icon RED_APRICORN       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon TINYMUSHROOM       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon BIG_MUSHROOM       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon SILVERPOWDER       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon SILVERPOWDER       , PowderItemImage   , 21, 31, 18, 24, 24, 24
 	pack_item_icon BLU_APRICORN       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon CANDY_BAG          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon AMULET_COIN        , PokeBallItemImage , 31, 16, 16, 31, 7, 1
@@ -129,9 +129,9 @@ PackItemIconData::
 	pack_item_icon THICK_CLUB         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon FOCUS_BAND         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon DUSK_BALL          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon ENERGYPOWDER       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon ENERGYPOWDER       , PowderItemImage   , 31, 31, 31, 21, 31, 18
 	pack_item_icon ENERGY_ROOT        , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon HEAL_POWDER        , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon HEAL_POWDER        , PowderItemImage   , 21, 31, 18, 31, 31, 18
 	pack_item_icon REVIVAL_HERB       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon HARD_STONE         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon LUCKY_EGG          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
