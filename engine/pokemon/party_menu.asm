@@ -45,6 +45,7 @@ LoadPartyMenuGFX:
 	ret
 
 WritePartyMenuTilemap:
+	newfarcall ClearPartyMenuVWFAttributes
 	ld hl, wOptions
 	ld a, [hl]
 	push af
@@ -68,6 +69,8 @@ WritePartyMenuTilemap:
 .end
 	pop af
 	ld [wOptions], a
+	newfarcall RenderPartyMenuVWF
+	newfarcall RenderPartyMenuExtraVWF
 	ret
 
 .Jumptable:
@@ -707,6 +710,9 @@ PlacePartyMenuText:
 	call PlaceString
 	pop af
 	ld [wOptions], a
+	push af
+	newfarcall RenderPartyMenuLabelsVWF
+	pop af
 	ret
 
 PartyMenuStrings:

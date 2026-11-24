@@ -590,22 +590,21 @@ Script_UseFlash:
 	refreshmap
 	special UpdateTimePals
 	writetext UseFlashTextScript
+	callasm PlayFlashSound
 	callasm BlindingFlash
 	closetext
 	end
 
 UseFlashTextScript:
 	text_far _BlindingFlashText
-	text_asm
+	text_end
+
+PlayFlashSound:
 	call WaitSFX
 	ld de, SFX_FLASH
 	call PlaySFX
 	call WaitSFX
-	ld hl, .BlankText
 	ret
-
-.BlankText:
-	text_end
 
 SurfFunction:
 	call FieldMoveJumptableReset

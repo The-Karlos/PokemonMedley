@@ -10,8 +10,9 @@ OasisTownSignScript:
 
 OasisTownSignText:
 	text "OASIS TOWN:"
-	para "A green spot in a"
-	line "sea of sand."
+
+	para "A green spot in a sea of"
+	line "sand."
 	done
 
 OasisTown_MapEvents:

@@ -27,32 +27,28 @@ CraggyCoastPCBookshelfText:
 	done
 
 CraggyCoastPCHikerText:
-	text "We recently got"
-	line "finished digging a"
+	text "We recently got finished"
+	line "digging a"
 
-	para "tunnel in the"
-	line "mountain up north"
+	para "tunnel in the mountain up"
+	line "north"
 
-	para "for the local GYM"
-	line "LEADER."
+	para "for the local GYM LEADER."
 
-	para "It's the first"
-	line "time I've ever"
+	para "It's the first time I've"
+	line "ever"
 
-	para "seen a GYM inside"
-	line "a cave!"
+	para "seen a GYM inside a cave!"
 	done
 
 CraggyCoastPCLassText:
-	text "I came here with"
-	line "my dad when he was"
+	text "I came here with my dad"
+	line "when he was"
 
-	para "digging out the"
-	line "tunnel."
+	para "digging out the tunnel."
 
-	para "I wanted to see"
-	line "all of the cute"
-	cont "#MON!"
+	para "I wanted to see all of the"
+	line "cute #MON!"
 	done
 
 CraggyCoastPokecenter_MapEvents:

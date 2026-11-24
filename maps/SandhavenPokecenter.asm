@@ -17,10 +17,10 @@ SandhavenPokecenterBookshelfScript:
 	jumptext HeraldPCBookshelfText
 
 SandhavenPokecenterVisitorText:
-	text "Drink plenty of"
-	line "water out there."
-	para "The desert is no"
-	line "joke."
+	text "Drink plenty of water out"
+	line "there."
+
+	para "The desert is no joke."
 	done
 
 SandhavenPokecenter_MapEvents:

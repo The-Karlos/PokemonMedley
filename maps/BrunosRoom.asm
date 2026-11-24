@@ -114,9 +114,8 @@ BrunoScript_BrunoBeatenText:
 	done
 
 BrunoScript_BrunoDefeatText:
-	text "Having lost, I"
-	line "have no right to"
-	cont "say anything…"
+	text "Having lost, I have no"
+	line "right to say anything…"
 
 	para "Go face your next"
 	line "challenge!"

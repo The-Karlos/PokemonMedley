@@ -326,21 +326,20 @@ MovementData_BattleTowerBattleRoomPlayerTurnsToFaceNextOpponent:
 	step_end
 
 Text_BattleTowerWelcomesYou:
-	text "BATTLE TOWER"
-	line "welcomes you!"
+	text "BATTLE TOWER welcomes you!"
 
-	para "I could show you"
-	line "to a BATTLE ROOM."
+	para "I could show you to a"
+	line "BATTLE ROOM."
 	done
 
 Text_WantToGoIntoABattleRoom:
-	text "Want to go into a"
-	line "BATTLE ROOM?"
+	text "Want to go into a BATTLE"
+	line "ROOM?"
 	done
 
 Text_RightThisWayToYourBattleRoom:
-	text "Right this way to"
-	line "your BATTLE ROOM."
+	text "Right this way to your"
+	line "BATTLE ROOM."
 	done
 
 Text_BattleTowerIntroduction_1: ; unreferenced
@@ -448,8 +447,8 @@ Text_ReceivedAListOfLeadersOnTheHonorRoll:
 	done
 
 Text_PleaseConfirmOnThisMonitor:
-	text "Please confirm on"
-	line "this monitor."
+	text "Please confirm on this"
+	line "monitor."
 	done
 
 Text_ThankYou: ; unreferenced
@@ -459,8 +458,7 @@ Text_ThankYou: ; unreferenced
 	done
 
 Text_ThanksForVisiting:
-	text "Thanks for"
-	line "visiting!"
+	text "Thanks for visiting!"
 	done
 
 Text_BeatenAllTheTrainers_Mobile: ; unreferenced
@@ -511,11 +509,11 @@ Text_PlayerGotFive:
 	text_end
 
 Text_YourPackIsStuffedFull:
-	text "Oops, your PACK is"
-	line "stuffed full."
+	text "Oops, your PACK is stuffed"
+	line "full."
 
-	para "Please make room"
-	line "and come back."
+	para "Please make room and come"
+	line "back."
 	done
 
 Text_YourRegistrationIsComplete: ; unreferenced
@@ -526,39 +524,36 @@ Text_YourRegistrationIsComplete: ; unreferenced
 	done
 
 Text_WeHopeToServeYouAgain:
-	text "We hope to serve"
-	line "you again."
+	text "We hope to serve you"
+	line "again."
 	done
 
 Text_PleaseStepThisWay:
-	text "Please step this"
-	line "way."
+	text "Please step this way."
 	done
 
 Text_WouldYouLikeToHearAboutTheBattleTower:
-	text "Would you like to"
-	line "hear about the"
-	cont "BATTLE TOWER?"
+	text "Would you like to hear"
+	line "about the BATTLE TOWER?"
 	done
 
 Text_CantBeRegistered:
-	text "Your record from"
-	line "the previous"
+	text "Your record from the"
+	line "previous"
 
-	para "BATTLE ROOM can't"
-	line "be registered. OK?"
+	para "BATTLE ROOM can't be"
+	line "registered. OK?"
 	done
 
 Text_CantBeRegistered_PreviousRecordDeleted:
-	text "Your record from"
-	line "the previous"
+	text "Your record from the"
+	line "previous"
 
-	para "BATTLE ROOM can't"
-	line "be registered."
+	para "BATTLE ROOM can't be"
+	line "registered."
 
-	para "Also, the existing"
-	line "record will be"
-	cont "deleted. OK?"
+	para "Also, the existing record"
+	line "will be deleted. OK?"
 	done
 
 Text_CheckTheLeaderHonorRoll: ; unreferenced
@@ -567,48 +562,44 @@ Text_CheckTheLeaderHonorRoll: ; unreferenced
 	done
 
 Text_ReadBattleTowerRules:
-	text "BATTLE TOWER rules"
-	line "are written here."
+	text "BATTLE TOWER rules are"
+	line "written here."
 
 	para "Read the rules?"
 	done
 
 Text_BattleTowerRules:
-	text "Three #MON may"
-	line "enter battles."
+	text "Three #MON may enter"
+	line "battles."
 
 	para "All three must be"
 	line "different."
 
-	para "The items they"
-	line "hold must also be"
-	cont "different."
+	para "The items they hold must"
+	line "also be different."
 
-	para "Certain #MON"
-	line "may also have"
+	para "Certain #MON may also"
+	line "have"
 
-	para "level restrictions"
-	line "placed on them."
+	para "level restrictions placed"
+	line "on them."
 	done
 
 Text_BattleTower_LeftWithoutSaving:
-	text "Excuse me!"
-	line "You didn't SAVE"
+	text "Excuse me! You didn't SAVE"
 
-	para "before exiting"
-	line "the BATTLE ROOM."
+	para "before exiting the BATTLE"
+	line "ROOM."
 
-	para "I'm awfully sorry,"
-	line "but your challenge"
+	para "I'm awfully sorry, but your"
+	line "challenge"
 
-	para "will be declared"
-	line "invalid."
+	para "will be declared invalid."
 	done
 
 Text_YourMonWillBeHealedToFullHealth:
-	text "Your #MON will"
-	line "be healed to full"
-	cont "health."
+	text "Your #MON will be healed"
+	line "to full health."
 	done
 
 Text_NextUpOpponentNo:
@@ -627,29 +618,28 @@ Text_SaveBeforeConnecting_Mobile: ; unreferenced
 	done
 
 Text_SaveBeforeEnteringBattleRoom:
-	text "Before entering"
-	line "the BATTLE ROOM,"
+	text "Before entering the"
+	line "BATTLE ROOM,"
 
-	para "your progress will"
-	line "be saved."
+	para "your progress will be"
+	line "saved."
 	done
 
 Text_SaveAndEndTheSession:
-	text "SAVE and end the"
-	line "session?"
+	text "SAVE and end the session?"
 	done
 
 Text_SaveBeforeReentry:
-	text "Your record will"
-	line "be SAVED before"
+	text "Your record will be SAVED"
+	line "before"
 
-	para "you go back into"
-	line "the previous ROOM."
+	para "you go back into the"
+	line "previous ROOM."
 	done
 
 Text_CancelYourBattleRoomChallenge:
-	text "Cancel your BATTLE"
-	line "ROOM challenge?"
+	text "Cancel your BATTLE ROOM"
+	line "challenge?"
 	done
 
 Text_RegisterRecordOnFile_Mobile: ; unreferenced
@@ -662,35 +652,31 @@ Text_RegisterRecordOnFile_Mobile: ; unreferenced
 	done
 
 Text_WeveBeenWaitingForYou:
-	text "We've been waiting"
-	line "for you. This way"
+	text "We've been waiting for you."
+	line "This way"
 
-	para "to a BATTLE ROOM,"
-	line "please."
+	para "to a BATTLE ROOM, please."
 	done
 
 Text_FiveDayBattleLimit_Mobile:
-	text "You may enter only"
-	line "five BATTLE ROOMS"
-	cont "each day."
+	text "You may enter only five"
+	line "BATTLE ROOMS each day."
 
-	para "Please come back"
-	line "tomorrow."
+	para "Please come back tomorrow."
 	done
 
 Text_TooMuchTimeElapsedNoRegister:
-	text "Sorry, but it's"
-	line "not possible to"
+	text "Sorry, but it's not"
+	line "possible to"
 
-	para "register your"
-	line "current record at"
+	para "register your current"
+	line "record at"
 
-	para "the CENTER because"
-	line "too much time has"
+	para "the CENTER because too"
+	line "much time has"
 
-	para "elapsed since the"
-	line "start of your"
-	cont "challenge."
+	para "elapsed since the start of"
+	line "your challenge."
 	done
 
 Text_RegisterRecordTimedOut_Mobile: ; unreferenced

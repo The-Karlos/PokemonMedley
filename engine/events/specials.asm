@@ -146,7 +146,7 @@ GetMysteryGiftItem:
 	ld [wNamedObjectIndex], a
 	call GetItemName
 	ld hl, .ReceiveItemText
-	call PrintText
+	call PrintOverworldText
 	ld a, TRUE
 	ld [wScriptVar], a
 	ret
@@ -240,7 +240,7 @@ CheckCoinsAndCoinCase:
 	ld hl, .NoCoinCaseText
 
 .print
-	call PrintText
+	call PrintOverworldText
 	scf
 	ret
 

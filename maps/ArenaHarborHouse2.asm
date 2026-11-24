@@ -10,8 +10,9 @@ ArenaHarborHouse2ResidentScript:
 	jumptextfaceplayer ArenaHarborHouse2ResidentText
 
 ArenaHarborHouse2ResidentText:
-	text "The tournament"
-	line "gets bigger every"
+	text "The tournament gets"
+	line "bigger every"
+
 	para "year."
 	done
 

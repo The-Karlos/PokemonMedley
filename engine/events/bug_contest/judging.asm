@@ -8,61 +8,40 @@ _BugContestJudging:
 	ld [wNamedObjectIndex], a
 	call GetPokemonName
 	ld hl, ContestJudging_ThirdPlaceText
-	call PrintText
+	call PrintOverworldText
 	ld a, [wBugContestSecondPlaceWinnerID]
 	call LoadContestantName
 	ld a, [wBugContestSecondPlaceMon]
 	ld [wNamedObjectIndex], a
 	call GetPokemonName
 	ld hl, ContestJudging_SecondPlaceText
-	call PrintText
+	call PrintOverworldText
 	ld a, [wBugContestFirstPlaceWinnerID]
 	call LoadContestantName
 	ld a, [wBugContestFirstPlaceMon]
 	ld [wNamedObjectIndex], a
 	call GetPokemonName
 	ld hl, ContestJudging_FirstPlaceText
-	call PrintText
+	call PrintOverworldText
 	jp BugContest_GetPlayersResult
 
 ContestJudging_FirstPlaceText:
 	text_far _ContestJudging_FirstPlaceText
-	text_asm
-	ld de, SFX_1ST_PLACE
-	call PlaySFX
-	call WaitSFX
-	ld hl, ContestJudging_FirstPlaceScoreText
-	ret
-
-ContestJudging_FirstPlaceScoreText:
+	text_sound_wait SFX_1ST_PLACE
 	text_far _ContestJudging_FirstPlaceScoreText
 	text_end
 
 ContestJudging_SecondPlaceText:
 	; Placing second was @ , who caught a @ !@ @
 	text_far _ContestJudging_SecondPlaceText
-	text_asm
-	ld de, SFX_2ND_PLACE
-	call PlaySFX
-	call WaitSFX
-	ld hl, ContestJudging_SecondPlaceScoreText
-	ret
-
-ContestJudging_SecondPlaceScoreText:
+	text_sound_wait SFX_2ND_PLACE
 	text_far _ContestJudging_SecondPlaceScoreText
 	text_end
 
 ContestJudging_ThirdPlaceText:
 	; Placing third was @ , who caught a @ !@ @
 	text_far _ContestJudging_ThirdPlaceText
-	text_asm
-	ld de, SFX_3RD_PLACE
-	call PlaySFX
-	call WaitSFX
-	ld hl, ContestJudging_ThirdPlaceScoreText
-	ret
-
-ContestJudging_ThirdPlaceScoreText:
+	text_sound_wait SFX_3RD_PLACE
 	text_far _ContestJudging_ThirdPlaceScoreText
 	text_end
 

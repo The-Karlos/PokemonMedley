@@ -10,8 +10,8 @@ AshenPeakSignScript:
 
 AshenPeakSignText:
 	text "ASHEN PEAK:"
-	para "Warm ground, warm"
-	line "welcome."
+
+	para "Warm ground, warm welcome."
 	done
 
 AshenPeak_MapEvents:

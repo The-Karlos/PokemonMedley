@@ -97,6 +97,8 @@ CheckWildEncountersEnabled:
 
 StartMap:
 	xor a
+	ld [wOverworldWeatherMenu], a
+	ld [wOverworldWeatherTransition], a
 	ld [wScriptVar], a
 	xor a
 	ld [wScriptRunning], a
@@ -202,8 +204,14 @@ HandleMapObjects:
 	ret
 
 HandleMapBackground:
+	ldh a, [hOAMUpdate]
+	push af
+	ld a, 1
+	ldh [hOAMUpdate], a
 	farcall _UpdateSprites
 	farcall UpdateOverworldRain
+	pop af
+	ldh [hOAMUpdate], a
 	farcall ScrollScreen
 	farcall PlaceMapNameSign
 	ret

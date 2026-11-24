@@ -10,8 +10,8 @@ FrostHollowHouse1ResidentScript:
 	jumptextfaceplayer FrostHollowHouse1ResidentText
 
 FrostHollowHouse1ResidentText:
-	text "Snow piles up to"
-	line "the windows."
+	text "Snow piles up to the"
+	line "windows."
 	done
 
 FrostHollowHouse1_MapEvents:

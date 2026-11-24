@@ -621,38 +621,35 @@ Pokecenter2FMovementData_ReceptionistStepsRightLooksLeft_2:
 	step_end
 
 Text_BattleReceptionistIntro:
-	text "Welcome to CABLE"
-	line "CLUB COLOSSEUM."
+	text "Welcome to CABLE CLUB"
+	line "COLOSSEUM."
 
-	para "You may battle a"
-	line "friend here."
+	para "You may battle a friend"
+	line "here."
 
-	para "Would you like to"
-	line "battle?"
+	para "Would you like to battle?"
 	done
 
 Text_TradeReceptionistIntro:
-	text "Welcome to CABLE"
-	line "TRADE CENTER."
+	text "Welcome to CABLE TRADE"
+	line "CENTER."
 
 	para "You may trade your"
-	line "#MON here with"
-	cont "a friend."
+	line "#MON here with a"
+	cont "friend."
 
-	para "Would you like to"
-	line "trade?"
+	para "Would you like to trade?"
 	done
 
 Text_TimeCapsuleReceptionistIntro:
-	text "Welcome to CABLE"
-	line "CLUB TIME CAPSULE."
+	text "Welcome to CABLE CLUB TIME"
+	line "CAPSULE."
 
-	para "You can travel to"
-	line "the past and trade"
-	cont "your #MON."
+	para "You can travel to the past"
+	line "and trade your #MON."
 
-	para "Would you like to"
-	line "trade across time?"
+	para "Would you like to trade"
+	line "across time?"
 	done
 
 YourFriendIsNotReadyText:
@@ -661,9 +658,8 @@ YourFriendIsNotReadyText:
 	prompt
 
 Text_MustSaveGame:
-	text "Before opening the"
-	line "link, you must"
-	cont "save your game."
+	text "Before opening the link,"
+	line "you must save your game."
 	done
 
 Text_PleaseWait:
@@ -671,13 +667,11 @@ Text_PleaseWait:
 	done
 
 Text_LinkTimedOut:
-	text "The link has been"
-	line "closed because of"
-	cont "inactivity."
+	text "The link has been closed"
+	line "because of inactivity."
 
-	para "Please contact"
-	line "your friend and"
-	cont "come again."
+	para "Please contact your"
+	line "friend and come again."
 	prompt
 
 Text_PleaseComeAgain:
@@ -695,13 +689,13 @@ Text_TemporaryStagingInLinkRoom: ; unreferenced
 	done
 
 Text_CantLinkToThePast:
-	text "You can't link to"
-	line "the past here."
+	text "You can't link to the past"
+	line "here."
 	prompt
 
 Text_IncompatibleRooms:
-	text "Incompatible rooms"
-	line "were chosen."
+	text "Incompatible rooms were"
+	line "chosen."
 	prompt
 
 Text_PleaseComeIn:
@@ -738,21 +732,18 @@ Text_RejectMonWithMail:
 	prompt
 
 Text_TimeCapsuleClosed:
-	text "I'm sorry--the"
-	line "TIME CAPSULE is"
-	cont "being adjusted."
+	text "I'm sorry--the TIME"
+	line "CAPSULE is being adjusted."
 	done
 
 Text_TradeRoomClosed:
-	text "I'm sorry--the"
-	line "TRADE MACHINE is"
-	cont "being adjusted."
+	text "I'm sorry--the TRADE"
+	line "MACHINE is being adjusted."
 	done
 
 Text_BattleRoomClosed:
-	text "I'm sorry--the"
-	line "BATTLE MACHINE is"
-	cont "being adjusted."
+	text "I'm sorry--the BATTLE"
+	line "MACHINE is being adjusted."
 	done
 
 Text_MysteryGiftDeliveryGuy_Intro:
@@ -768,24 +759,23 @@ Text_MysteryGiftDeliveryGuy_HereYouGo:
 	done
 
 Text_MysteryGiftDeliveryGuy_Outro:
-	text "We hope to serve"
-	line "you again."
+	text "We hope to serve you"
+	line "again."
 	done
 
 Text_MysteryGiftDeliveryGuy_NoRoom:
-	text "Oh, you have no"
-	line "space for this."
+	text "Oh, you have no space for"
+	line "this."
 
-	para "Stop in at any"
-	line "#MON CENTER"
+	para "Stop in at any #MON"
+	line "CENTER"
 
-	para "across the country"
-	line "to pick it up."
+	para "across the country to"
+	line "pick it up."
 	done
 
 Text_MysteryGiftDeliveryGuy_SaidNo:
-	text "No? That's very"
-	line "strange…"
+	text "No? That's very strange…"
 	done
 
 Text_OhPleaseWait:
@@ -793,13 +783,13 @@ Text_OhPleaseWait:
 	done
 
 Text_ChangeTheLook:
-	text "We need to change"
-	line "the look here…"
+	text "We need to change the"
+	line "look here…"
 	done
 
 Text_LikeTheLook:
-	text "How does this"
-	line "style look to you?"
+	text "How does this style look to"
+	line "you?"
 	done
 
 Pokecenter2F_MapEvents:

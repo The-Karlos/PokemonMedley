@@ -10,8 +10,7 @@ FrostHollowHouse2ResidentScript:
 	jumptextfaceplayer FrostHollowHouse2ResidentText
 
 FrostHollowHouse2ResidentText:
-	text "Hot soup is the"
-	line "only cure."
+	text "Hot soup is the only cure."
 	done
 
 FrostHollowHouse2_MapEvents:

@@ -184,20 +184,18 @@ MomSaysGoodbye:
 	done
 
 MomSaysGoodbye2:
-	text "I knew you"
-	line "would leave one"
+	text "I knew you would leave one"
 
-	para "day, but now it's"
-	line "here. . . You"
-	cont "grew up too fast."
+	para "day, but now it's here. . ."
+	line "You grew up too fast."
 	done
 
 MomSaysGoodbye3:
-	text "Please remember"
-	line "to come back and"
+	text "Please remember to come"
+	line "back and"
 
-	para "visit, OK? Now,"
-	line "get going! I'll"
+	para "visit, OK? Now, get going!"
+	line "I'll"
 
 	para "be supporting you"
 	line "wherever you go!"
@@ -215,24 +213,23 @@ RivalSaysGoodbye:
 	done
 
 HurryUpElmIsWaitingText:
-	text "PROF.CELIO is"
-	line "waiting for you."
+	text "PROF.CELIO is waiting for"
+	line "you."
 
 	para "Hurry up, baby!"
 	done
 
 SoWhatWasProfElmsErrandText:
-	text "So, what was PROF."
-	line "ELM's errand?"
+	text "So, what was PROF. ELM's"
+	line "errand?"
 
 	para "…"
 
 	para "That does sound"
 	line "challenging."
 
-	para "But, you should be"
-	line "proud that people"
-	cont "rely on you."
+	para "But, you should be proud"
+	line "that people rely on you."
 	done
 
 ImBehindYouText:
@@ -278,8 +275,7 @@ NeighborText:
 PlayersHouse1FStoveText:
 	text "Mom's specialty!"
 
-	para "CINNABAR VOLCANO"
-	line "BURGER!"
+	para "CINNABAR VOLCANO BURGER!"
 	done
 
 PlayersHouse1FSinkText:
@@ -289,22 +285,21 @@ PlayersHouse1FSinkText:
 	done
 
 PlayersHouse1FFridgeText:
-	text "Let's see what's"
-	line "in the fridge…"
+	text "Let's see what's in the"
+	line "fridge…"
 
-	para "FRESH WATER and"
-	line "tasty LEMONADE!"
+	para "FRESH WATER and tasty"
+	line "LEMONADE!"
 	done
 
 PlayersHouse1FTVText:
-	text "There's a movie on"
-	line "TV: Stars dot the"
+	text "There's a movie on TV:"
+	line "Stars dot the"
 
-	para "sky as two boys"
-	line "ride on a train…"
+	para "sky as two boys ride on a"
+	line "train…"
 
-	para "I'd better get"
-	line "rolling too!"
+	para "I'd better get rolling too!"
 	done
 
 PlayersHouse1F_MapEvents:

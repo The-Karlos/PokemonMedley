@@ -10,11 +10,12 @@ AshenPeakHouse1ResidentScript:
 	jumptextfaceplayer AshenPeakHouse1ResidentText
 
 AshenPeakHouse1ResidentText:
-	text "The mountain"
-	line "rumbles now and"
+	text "The mountain rumbles now"
+	line "and"
+
 	para "then."
-	para "You get used to"
-	line "it."
+
+	para "You get used to it."
 	done
 
 AshenPeakHouse1_MapEvents:

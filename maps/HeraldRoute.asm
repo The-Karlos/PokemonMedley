@@ -368,11 +368,11 @@ RocketGoesBack2:
 		done
 
 	HeraldRouteBlaireText3:
-		text "Anyways, I'll see"
-		line "you later. I'm"
-		para "going to keep"
-		line "looking around for"
-		cont "now. Excuse me."
+		text "Anyways, I'll see you later."
+		line "I'm"
+
+		para "going to keep looking"
+		line "around for now. Excuse me."
 		done
 
 HeraldRoutePercyTalksToPlayer:
@@ -385,15 +385,14 @@ HeraldRoutePercyTalksToPlayer:
 	done
 
 YoungsterKevinSeenText:
-	text "Hey, I haven't"
-	line "seen you here"
+	text "Hey, I haven't seen you"
+	line "here"
 
-	para "before. You must"
-	line "be new here, but"
+	para "before. You must be new"
+	line "here, but"
 
-	para "that won't stop"
-	line "me from beating"
-	cont "you! Come on!"
+	para "that won't stop me from"
+	line "beating you! Come on!"
 	done
 
 YoungsterKevinBeatenText:
@@ -402,18 +401,16 @@ YoungsterKevinBeatenText:
 	done
 
 YoungsterKevinAfterText:
-	text "I caught my"
-	line "#MON right"
-	cont "here!"
+	text "I caught my #MON right"
+	line "here!"
 
-	para "But I need money"
-	line "to get more..."
+	para "But I need money to get"
+	line "more..."
 	done
 
 BugCatcherJamesSeenText:
-	text "Go my #MON!"
-	line "We will win this"
-	cont "time!"
+	text "Go my #MON! We will win"
+	line "this time!"
 	done
 
 BugCatcherJamesBeatenText:
@@ -421,19 +418,16 @@ BugCatcherJamesBeatenText:
 	done
 
 BugCatcherJamesAfterText:
-	text "I just got beat by"
-	line "some girl. She was"
-	cont "really tough."
+	text "I just got beat by some"
+	line "girl. She was really tough."
 	done
 
 LassAlexisSeenText:
-	text "My #MON and I"
-	line "are visiting from"
-	cont "SINNOH!"
+	text "My #MON and I are"
+	line "visiting from SINNOH!"
 
-	para "Look at all the"
-	line "fun #MON I"
-	cont "caught here!"
+	para "Look at all the fun"
+	line "#MON I caught here!"
 	done
 
 LassAlexisBeatenText:
@@ -442,20 +436,18 @@ LassAlexisBeatenText:
 	done
 
 LassAlexisAfterText:
-	text "I caught a lot"
-	line "of #MON."
+	text "I caught a lot of #MON."
 
 	para "But I keep seeing"
-	line "different ones"
-	cont "sometimes."
+	line "different ones sometimes."
 
-	para "I think one comes"
-	line "out at night too!"
+	para "I think one comes out at"
+	line "night too!"
 	done
 
 CoolTrainerFStacySeenText:
-	text "Oh good. I could"
-	line "use a warm up!"
+	text "Oh good. I could use a warm"
+	line "up!"
 	done
 
 CoolTrainerFStacyBeatenText:
@@ -463,17 +455,17 @@ CoolTrainerFStacyBeatenText:
 	done
 
 CoolTrainerFStacyAfterText:
-	text "You're good. Are"
-	line "you signing up?"
+	text "You're good. Are you"
+	line "signing up?"
 	done
 
 BlockingLassText:
-	text "Sorry! I lost my"
-	line "# BALLS! I can't"
-	cont "find them at all!"
+	text "Sorry! I lost my #"
+	line "BALLS! I can't find them at"
+	cont "all!"
 
-	para "I'll battle you"
-	line "when I find them!"
+	para "I'll battle you when I find"
+	line "them!"
 	done
 
 HeraldRouteYoungsterText:
@@ -488,25 +480,22 @@ HeraldRouteYoungsterText:
 	done
 
 HeraldRouteLassText:
-	text "There's a lot of"
-	line "different #MON"
-	cont "that live here!"
+	text "There's a lot of different"
+	line "#MON that live here!"
 
-	para "Some only come out"
-	line "at night, or early"
-	cont "in the morning."
+	para "Some only come out at"
+	line "night, or early in the"
+	cont "morning."
 	done
 
 RocketBlocker1Text:
-	text "Hey, beat it! We"
-	line "don't need you"
-	cont "snooping around!"
+	text "Hey, beat it! We don't need"
+	line "you snooping around!"
 	done
 
 RocketBlocker2Text:
-	text "Turn around and"
-	line "go back where you"
-	cont "came from, kid."
+	text "Turn around and go back"
+	line "where you came from, kid."
 	done
 
 HeraldRouteSignText:
@@ -522,41 +511,38 @@ RegistrationCenterSignText:
 	done
 
 HeraldRouteGrottoEntryText:
-	text "The forest seems"
-	line "to open up here."
+	text "The forest seems to open"
+	line "up here."
 
-	para "Would you like to"
-	line "step inside?"
+	para "Would you like to step"
+	line "inside?"
 	done
 
 YoungsterDannyPracticeBattle:
-	text "Oh man, I'm so"
-	line "nervous. I want to"
-	cont "sign up, but..."
+	text "Oh man, I'm so nervous. I"
+	line "want to sign up, but..."
 
-	para "I don't know if I"
-	line "can do it."
+	para "I don't know if I can do it."
 
-	para "I've just arrived"
-	line "from SINNOH, but I"
+	para "I've just arrived from"
+	line "SINNOH, but I"
 
-	para "might just want to"
-	line "watch instead."
+	para "might just want to watch"
+	line "instead."
 
-	para "You're a trainer?"
-	line "Do you want to do"
-	cont "a practice battle?"
+	para "You're a trainer? Do you"
+	line "want to do a practice"
+	cont "battle?"
 
-	para "It might help me"
-	line "clear my head."
+	para "It might help me clear my"
+	line "head."
 	done
 
 YoungsterDannyBattleExcited:
-	text "Alright, great!"
-	line "Thanks a lot! Come"
+	text "Alright, great! Thanks a"
+	line "lot! Come"
 
-	para "on, BIDOOF! Let's"
-	line "do this!"
+	para "on, BIDOOF! Let's do this!"
 	done
 
 DannyWinText:
@@ -564,33 +550,30 @@ DannyWinText:
 	done
 
 YoungsterDannyLossText:
-	text "Thanks for the"
-	line "battle. I'm still"
+	text "Thanks for the battle. I'm"
+	line "still"
 
-	para "not sure if I want"
-	line "to sign up yet."
+	para "not sure if I want to sign"
+	line "up yet."
 
-	para "You totally should"
-	line "though! You'd do"
-	cont "really well there."
+	para "You totally should though!"
+	line "You'd do really well there."
 
-	para "I wish you the"
-	line "best!"
+	para "I wish you the best!"
 	done
 
 YoungsterDannyGoodLuck:
-	text "Ah ok, I get it."
-	line "I'll think on it"
-	cont "some more then."
+	text "Ah ok, I get it. I'll think"
+	line "on it some more then."
 	done
 
 YoungsterDannyTrainMore:
-	text "I'm going to do it"
-	line "I've decided! But"
-	cont "I need practice."
+	text "I'm going to do it I've"
+	line "decided! But I need"
+	cont "practice."
 
-	para "You go ahead, I'll"
-	line "catch up soon!"
+	para "You go ahead, I'll catch up"
+	line "soon!"
 	done
 
 HeraldRoute_MapEvents:

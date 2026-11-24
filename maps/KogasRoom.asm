@@ -115,16 +115,14 @@ KogaScript_KogaBeatenText:
 
 KogaScript_KogaDefeatText:
 	text "I subjected you to"
-	line "everything I could"
-	cont "muster."
+	line "everything I could muster."
 
-	para "But my efforts"
-	line "failed. I must"
-	cont "hone my skills."
+	para "But my efforts failed. I"
+	line "must hone my skills."
 
-	para "Go on to the next"
-	line "room, and put your"
-	cont "abilities to test!"
+	para "Go on to the next room,"
+	line "and put your abilities to"
+	cont "test!"
 	done
 
 KogasRoom_MapEvents:

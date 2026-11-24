@@ -10,8 +10,8 @@ OasisTownHouse1ResidentScript:
 	jumptextfaceplayer OasisTownHouse1ResidentText
 
 OasisTownHouse1ResidentText:
-	text "Our well has never"
-	line "run dry."
+	text "Our well has never run"
+	line "dry."
 	done
 
 OasisTownHouse1_MapEvents:

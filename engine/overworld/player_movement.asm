@@ -1,5 +1,5 @@
 ; Frames a new direction can be held before it moves instead of turning in place.
-DEF TURN_TAP_FRAMES EQU 2
+DEF TURN_TAP_FRAMES EQU 1
 DEF TURN_TAP_MAGIC  EQU $a0
 
 DoPlayerMovement::

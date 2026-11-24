@@ -49,11 +49,11 @@ BankOfMom:
 
 .InitializeBank:
 	ld hl, MomLeavingText1
-	call PrintText
+	call PrintOverworldText
 	call YesNoBox
 	jr c, .DontSaveMoney
 	ld hl, MomLeavingText2
-	call PrintText
+	call PrintOverworldText
 	ld a, (1 << MOM_ACTIVE_F) | (1 << MOM_SAVING_SOME_MONEY_F)
 	jr .done_1
 
@@ -63,14 +63,14 @@ BankOfMom:
 .done_1
 	ld [wMomSavingMoney], a
 	ld hl, MomLeavingText3
-	call PrintText
+	call PrintOverworldText
 	ld a, $8
 	ld [wJumptableIndex], a
 	ret
 
 .IsThisAboutYourMoney:
 	ld hl, MomIsThisAboutYourMoneyText
-	call PrintText
+	call PrintOverworldText
 	call YesNoBox
 	jr c, .nope
 	ld a, $3
@@ -86,7 +86,7 @@ BankOfMom:
 
 .AccessBankOfMom:
 	ld hl, MomBankWhatDoYouWantToDoText
-	call PrintText
+	call PrintOverworldText
 	call LoadStandardMenuHeader
 	ld hl, BankOfMom_MenuHeader
 	call CopyMenuHeader
@@ -122,7 +122,7 @@ BankOfMom:
 
 .StoreMoney:
 	ld hl, MomStoreMoneyText
-	call PrintText
+	call PrintOverworldText
 	xor a
 	ld hl, wStringBuffer2
 	ld [hli], a
@@ -165,18 +165,18 @@ BankOfMom:
 	call PlaySFX
 	call WaitSFX
 	ld hl, MomStoredMoneyText
-	call PrintText
+	call PrintOverworldText
 	ld a, $8
 	jr .done_4
 
 .InsufficientFundsInWallet:
 	ld hl, MomInsufficientFundsInWalletText
-	call PrintText
+	call PrintOverworldText
 	ret
 
 .NotEnoughRoomInBank:
 	ld hl, MomNotEnoughRoomInBankText
-	call PrintText
+	call PrintOverworldText
 	ret
 
 .CancelDeposit:
@@ -188,7 +188,7 @@ BankOfMom:
 
 .TakeMoney:
 	ld hl, MomTakeMoneyText
-	call PrintText
+	call PrintOverworldText
 	xor a
 	ld hl, wStringBuffer2
 	ld [hli], a
@@ -231,18 +231,18 @@ BankOfMom:
 	call PlaySFX
 	call WaitSFX
 	ld hl, MomTakenMoneyText
-	call PrintText
+	call PrintOverworldText
 	ld a, $8
 	jr .done_5
 
 .InsufficientFundsInBank:
 	ld hl, MomHaventSavedThatMuchText
-	call PrintText
+	call PrintOverworldText
 	ret
 
 .NotEnoughRoomInWallet:
 	ld hl, MomNotEnoughRoomInWalletText
-	call PrintText
+	call PrintOverworldText
 	ret
 
 .CancelWithdraw:
@@ -254,13 +254,13 @@ BankOfMom:
 
 .StopOrStartSavingMoney:
 	ld hl, MomSaveMoneyText
-	call PrintText
+	call PrintOverworldText
 	call YesNoBox
 	jr c, .StopSavingMoney
 	ld a, (1 << MOM_ACTIVE_F) | (1 << MOM_SAVING_SOME_MONEY_F)
 	ld [wMomSavingMoney], a
 	ld hl, MomStartSavingMoneyText
-	call PrintText
+	call PrintOverworldText
 	ld a, $8
 	ld [wJumptableIndex], a
 	ret
@@ -274,7 +274,7 @@ BankOfMom:
 
 .JustDoWhatYouCan:
 	ld hl, MomJustDoWhatYouCanText
-	call PrintText
+	call PrintOverworldText
 
 .AskDST:
 	ld hl, wJumptableIndex
@@ -300,13 +300,13 @@ DSTChecks:
 	call .ClearBox
 	bccoord 1, 14
 	ld hl, .TimesetAskAdjustDSTText
-	call PrintTextboxTextAt
+	call PrintOverworldText
 	call YesNoBox
 	ret c
 	call .ClearBox
 	bccoord 1, 14
 	ld hl, .MomLostGearBookletText
-	call PrintTextboxTextAt
+	call PrintOverworldText
 	ret
 
 .loop
@@ -316,7 +316,7 @@ DSTChecks:
 	bit DST_F, a
 	jr z, .SetDST
 	ld hl, .TimesetAskNotDSTText
-	call PrintTextboxTextAt
+	call PrintOverworldText
 	call YesNoBox
 	ret c
 	ld a, [wDST]
@@ -326,12 +326,12 @@ DSTChecks:
 	call .ClearBox
 	bccoord 1, 14
 	ld hl, .TimesetNotDSTText
-	call PrintTextboxTextAt
+	call PrintOverworldText
 	ret
 
 .SetDST:
 	ld hl, .TimesetAskDSTText
-	call PrintTextboxTextAt
+	call PrintOverworldText
 	call YesNoBox
 	ret c
 	ld a, [wDST]
@@ -341,7 +341,7 @@ DSTChecks:
 	call .ClearBox
 	bccoord 1, 14
 	ld hl, .TimesetDSTText
-	call PrintTextboxTextAt
+	call PrintOverworldText
 	ret
 
 .SetClockForward:

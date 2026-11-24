@@ -135,6 +135,19 @@ _PrepareFrontpic:
 	or e
 	; and save the tile count for later
 	ld [sEnemyFrontPicTileCount], a
+	ld b, a
+	ldh a, [hCGB]
+	and a
+	jr z, .skip_stats_tile_count
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wStatsScreenFrontpicTileCount)
+	ldh [rSVBK], a
+	ld a, b
+	ld [wStatsScreenFrontpicTileCount], a
+	pop af
+	ldh [rSVBK], a
+.skip_stats_tile_count
 	pop bc
 	ld hl, sPaddedEnemyFrontPic
 	ld de, wDecompressScratch

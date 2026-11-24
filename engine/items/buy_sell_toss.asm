@@ -4,6 +4,14 @@ SelectQuantityToToss:
 	call Toss_Sell_Loop
 	ret
 
+SelectPackQuantityToToss:
+	ld hl, TossItem_MenuHeader
+	call LoadMenuHeader
+	call MenuBox
+	call CGBOnly_CopyTilemapAtOnce
+	call Toss_Sell_Loop
+	ret
+
 SelectQuantityToBuy:
 	farcall GetItemPrice
 RooftopSale_SelectQuantityToBuy:

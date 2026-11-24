@@ -718,6 +718,8 @@ _CGB_TrainerCard:
 	lb bc, 4, 5
 	ld a, $3
 	call FillBoxCGB
+	; Finish updating text tiles while the cleared palettes still hide the card.
+	newfarcall RenderTrainerCardText
 	call ApplyAttrmap
 	call ApplyPals
 	ld a, TRUE

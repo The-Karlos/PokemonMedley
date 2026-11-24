@@ -1,7 +1,17 @@
 ClearBox::
-; Fill a c*b box at hl with blank tiles.
+; Fill a c*b box at hl with blank tiles and return it to VRAM bank 0.
+	push de
+	push hl
+	push bc
 	ld a, " "
-; fallthrough
+	call FillBoxWithByte
+	pop bc
+	pop hl
+	push hl
+	newfarcall ResetBoxVRAMBank
+	pop hl
+	pop de
+	ret
 
 FillBoxWithByte::
 .row
@@ -146,7 +156,28 @@ RadioTerminator::
 .stop:
 	text_end
 
+PrintOverworldText::
+	push bc
+	ldh a, [hROMBank]
+	ld b, a
+	newfarcall TryOverworldVWFTextbox
+	pop bc
+	ret c
+	newfarcall PrepareOverworldTextFallback
+	ld a, [wOverworldWeatherTransition]
+	push af
+	ld a, OVERWORLD_WEATHER_TRANSITION_ACTIVE
+	ld [wOverworldWeatherTransition], a
+	call SetUpTextbox
+	pop af
+	ld [wOverworldWeatherTransition], a
+	jp BuenaPrintText
+
 PrintText::
+	ldh a, [hROMBank]
+	ld b, a
+	newfarcall TryBattleVWFTextbox
+	ret c
 	call SetUpTextbox
 	; fallthrough
 
@@ -492,8 +523,7 @@ Paragraph::
 	lb bc, TEXTBOX_INNERH - 1, TEXTBOX_INNERW
 	call ClearBox
 	call UnloadBlinkingCursor
-	ld c, 20
-	call DelayFrames
+	newfarcall DelayAfterTextParagraph
 	hlcoord TEXTBOX_INNERX, TEXTBOX_INNERY
 	pop de
 	jp NextChar
@@ -606,7 +636,7 @@ TextScroll::
 	ld bc, TEXTBOX_INNERW
 	call ByteFill
 	ld c, 5
-	jp DelayFrames
+	newfarjp DelayFramesWithOverworldWeather
 
 Text_WaitBGMap::
 	push bc
@@ -715,6 +745,8 @@ TextCommands::
 	dw TextCommand_STRINGBUFFER  ; TX_STRINGBUFFER
 	dw TextCommand_DAY           ; TX_DAY
 	dw TextCommand_FAR           ; TX_FAR
+	dw TextCommand_SOUND_WAIT    ; TX_SOUND_WAIT
+	dw TextCommand_STOP_MUSIC    ; TX_STOP_MUSIC
 	assert_table_length NUM_TEXT_CMDS
 
 TextCommand_START::
@@ -764,6 +796,16 @@ TextCommand_FAR::
 	pop af
 	rst Bankswitch
 	ret
+
+TextCommand_SOUND_WAIT::
+	ld e, [hl]
+	inc hl
+	ld d, [hl]
+	inc hl
+	newfarjp PlayTextSoundWait
+
+TextCommand_STOP_MUSIC::
+	newfarjp StopTextMusic
 
 TextCommand_BCD::
 ; write bcd from address, typically ram
@@ -886,7 +928,7 @@ TextCommand_PAUSE::
 	and A_BUTTON | B_BUTTON
 	jr nz, .done
 	ld c, 30
-	call DelayFrames
+	newfarcall DelayFramesWithOverworldWeather
 .done
 	pop bc
 	pop hl
@@ -916,7 +958,7 @@ TextCommand_SOUND::
 	inc hl
 	ld d, [hl]
 	call PlaySFX
-	call WaitSFX
+	newfarcall WaitTextSoundWithOverworldWeather
 	pop de
 
 .done
@@ -951,7 +993,7 @@ TextCommand_DOTS::
 	and A_BUTTON | B_BUTTON
 	jr nz, .next
 	ld c, 10
-	call DelayFrames
+	newfarcall DelayFramesWithOverworldWeather
 .next
 	pop de
 	dec d
@@ -1004,7 +1046,7 @@ TextCommand_DAY::
 	push bc
 	ld c, a
 	ld b, 0
-	ld hl, .Days
+	ld hl, WeekdayTextPointers
 	add hl, bc
 	add hl, bc
 	ld a, [hli]
@@ -1016,12 +1058,12 @@ TextCommand_DAY::
 	call PlaceString
 	ld h, b
 	ld l, c
-	ld de, .Day
+	ld de, WeekdaySuffixText
 	call PlaceString
 	pop hl
 	ret
 
-.Days:
+WeekdayTextPointers::
 	dw .Sun
 	dw .Mon
 	dw .Tues
@@ -1037,4 +1079,5 @@ TextCommand_DAY::
 .Thurs:  db "THURS@"
 .Fri:    db "FRI@"
 .Satur:  db "SATUR@"
-.Day:    db "DAY@"
+WeekdaySuffixText::
+	db "DAY@"

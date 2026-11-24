@@ -335,7 +335,7 @@ Script_writetext:
 	ld h, a
 	ld a, [wScriptBank]
 	ld b, a
-	call MapTextbox
+	call MapScriptTextbox
 	ret
 
 Script_farwritetext:
@@ -345,7 +345,7 @@ Script_farwritetext:
 	ld l, a
 	call GetScriptByte
 	ld h, a
-	call MapTextbox
+	call MapScriptTextbox
 	ret
 
 Script_repeattext:
@@ -364,11 +364,16 @@ Script_repeattext:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
-	call MapTextbox
+	call MapScriptTextbox
 	ret
 
 .done
 	ret
+
+MapScriptTextbox:
+	newfarcall TryOverworldVWFTextbox
+	ret c
+	jp MapTextbox
 
 Script_waitbutton:
 	jp WaitButton
@@ -385,7 +390,13 @@ Script_promptbutton:
 	ret
 
 Script_yesorno:
+	ld a, 1
+	ld [wOverworldWeatherMenu], a
 	call YesNoBox
+	push af
+	xor a
+	ld [wOverworldWeatherMenu], a
+	pop af
 	ld a, FALSE
 	jr c, .no
 	ld a, TRUE
@@ -540,7 +551,7 @@ Script_itemnotify:
 	call CurItemName
 	ld b, BANK(PutItemInPocketText)
 	ld hl, PutItemInPocketText
-	call MapTextbox
+	call MapScriptTextbox
 	ret
 
 Script_pocketisfull:
@@ -548,7 +559,7 @@ Script_pocketisfull:
 	call CurItemName
 	ld b, BANK(PocketIsFullText)
 	ld hl, PocketIsFullText
-	call MapTextbox
+	call MapScriptTextbox
 	ret
 
 Script_specialsound:
@@ -699,7 +710,7 @@ Script_trainertext:
 	ld l, a
 	ld a, [wSeenTrainerBank]
 	ld b, a
-	call MapTextbox
+	call MapScriptTextbox
 	ret
 
 Script_scripttalkafter:
@@ -2222,8 +2233,14 @@ UnusedClosetextScript: ; unreferenced
 	closetext
 
 Script_closetext:
+	ld a, [wOverworldWeatherTransition]
+	push af
+	ld a, OVERWORLD_WEATHER_TRANSITION_ACTIVE
+	ld [wOverworldWeatherTransition], a
 	call HDMATransferTilemapAndAttrmap_Menu
 	call CloseText
+	pop af
+	ld [wOverworldWeatherTransition], a
 	ret
 
 Script_autoinput:

@@ -252,6 +252,10 @@ TMHM_ShowTMMoveDescription:
 	jr .continue_description
 .clear_icon
 	newfarcall ClearPackItemImage
+	hlcoord 0, 12
+	lb bc, 4, SCREEN_WIDTH - 2
+	call Textbox
+	call CGBOnly_CopyTilemapAtOnce
 	jp TMHM_JoypadLoop
 .continue_description
 	hlcoord 0, 12
@@ -267,6 +271,7 @@ TMHM_ShowTMMoveDescription:
 	ld [wCurSpecies], a
 	hlcoord 1, 14
 	call PrintMoveDescription
+	newfarcall TryMenuDescriptionVWF
 	jp TMHM_JoypadLoop
 
 TMHM_ChooseTMorHM:
@@ -344,6 +349,7 @@ TMHM_ScrollPocket:
 	jp TMHM_ShowTMMoveDescription
 
 TMHM_DisplayPocketItems:
+	newfarcall ClearPackNameAttributes
 	ld a, [wBattleType]
 	cp BATTLETYPE_TUTORIAL
 	jp z, Tutorial_TMHMPocket

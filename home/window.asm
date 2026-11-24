@@ -14,37 +14,14 @@ ReanchorMap::
 	ret
 
 CloseText::
-	ldh a, [hOAMUpdate]
-	push af
-	ld a, $1
-	ldh [hOAMUpdate], a
-
-	call .CloseText
-
-	pop af
-	ldh [hOAMUpdate], a
-	ld hl, wStateFlags
-	res TEXT_STATE_F, [hl]
-	ret
-
-.CloseText:
-	call ClearWindowData
-	xor a
-	ldh [hBGMapMode], a
-	call LoadOverworldTilemapAndAttrmapPals
-	call HDMATransferTilemapAndAttrmap_Menu
-	xor a
-	ldh [hBGMapMode], a
-	call SafeUpdateSprites
-	ld a, $90
-	ldh [hWY], a
-	call UpdatePlayerSprite
-	farcall InitMapNameSign
-	farcall LoadOverworldFont
-	ret
+	newfarjp CloseTextWithWeather
 
 OpenText::
 	call ClearWindowData
+	ld a, [wOverworldWeatherTransition]
+	push af
+	ld a, OVERWORLD_WEATHER_TRANSITION_ACTIVE
+	ld [wOverworldWeatherTransition], a
 	ldh a, [hROMBank]
 	push af
 	ld a, BANK(ReanchorBGMap_NoOAMUpdate) ; aka BANK(LoadFonts_NoOAMUpdate)
@@ -56,6 +33,17 @@ OpenText::
 	call LoadFonts_NoOAMUpdate ; load font
 	pop af
 	rst Bankswitch
+	push af
+	push hl
+	; Restore the saved transition state without changing the return registers.
+	ld hl, sp + 4
+	inc hl
+	ld a, [hl]
+	ld [wOverworldWeatherTransition], a
+	pop hl
+	pop af
+	inc sp
+	inc sp
 
 	ret
 

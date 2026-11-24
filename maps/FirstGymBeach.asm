@@ -350,11 +350,12 @@ FirstGymBeach_MapScripts:
 		step_end
 
 	SailorRonaldSeenText:
-		text "I'm here to help"
-		line "you challengers"
-		cont "with hints, but"
-		para "you'll have to"
-		line "beat me first!"
+		text "I'm here to help you"
+		line "challengers with hints,"
+		cont "but"
+
+		para "you'll have to beat me"
+		line "first!"
 		done
 
 	SailorRonaldBeatenText:
@@ -362,20 +363,19 @@ FirstGymBeach_MapScripts:
 		done
 
 	SailorRonaldAfterText:
-		text "Your hint from me"
-		line "is that the COIN"
-		cont "is beside the"
-		para "pond in the"
-		line "middle. That's all"
-		cont "I can say!"
+		text "Your hint from me is that"
+		line "the COIN is beside the"
+
+		para "pond in the middle. That's"
+		line "all I can say!"
 		done
 
 	YoungsterAlexSeenText:
-		text "Hey! Watch where"
-		line "you're stepping!"
+		text "Hey! Watch where you're"
+		line "stepping!"
 
-		para "You could have"
-		line "stepped on it!"
+		para "You could have stepped on"
+		line "it!"
 		done
 
 	YoungsterAlexBeatenText:
@@ -383,18 +383,16 @@ FirstGymBeach_MapScripts:
 		done
 
 	YoungsterAlexAfterText:
-		text "The hint I was"
-		line "given is the COIN"
-		cont "was on the right"
-		para "side of the"
-		line "island. But where"
-		cont "could it be?"
+		text "The hint I was given is the"
+		line "COIN was on the right"
+
+		para "side of the island. But"
+		line "where could it be?"
 		done
 
 	LassCandiceSeenText:
-		text "Stop! Don't move!"
-		line "I think I saw it"
-		cont "by your shoe!"
+		text "Stop! Don't move! I think I"
+		line "saw it by your shoe!"
 		done
 
 	LassCandiceBeatenText:
@@ -403,17 +401,17 @@ FirstGymBeach_MapScripts:
 		done
 
 	LassCandiceAfterText:
-		text "I was told that"
-		line "the COIN was in"
-		cont "different sand."
-		para "Look for a patch"
-		line "that stands out"
-		cont "from the beach."
+		text "I was told that the COIN"
+		line "was in different sand."
+
+		para "Look for a patch that"
+		line "stands out from the"
+		cont "beach."
 		done
 
 	PlayerStumblesOntoCoin:
-		text "Wait, what's that"
-		line "in the sand?"
+		text "Wait, what's that in the"
+		line "sand?"
 
 		para "..."
 		done
@@ -428,16 +426,15 @@ FirstGymBeach_MapScripts:
 			done
 
 		FirstGymBlaireChallengesPlayer:
-			text "I see you have"
-			line "the coin, but"
-			cont "here's my deal:"
-			para "I challenge you"
-			line "to a battle now."
-			cont "Whoever wins"
-			para "takes the coin and"
-			line "shows they're the"
-			cont "strongest of us"
-			cont "three. Let's go."
+			text "I see you have the coin,"
+			line "but here's my deal:"
+
+			para "I challenge you to a battle"
+			line "now. Whoever wins"
+
+			para "takes the coin and shows"
+			line "they're the strongest of"
+			cont "us three. Let's go."
 			done
 			
 		FirstGymBlaireWinText:
@@ -470,12 +467,11 @@ FirstGymBeach_MapScripts:
 			done
 			
 		FirstGymPercyAfterBattleText:
-			text "Alright, I guess"
-			line "I'm not ready to"
-			cont "battle the GYM."
-			para "Oh well! I'll"
-			line "come back later."
-			cont "See ya!"
+			text "Alright, I guess I'm not"
+			line "ready to battle the GYM."
+
+			para "Oh well! I'll come back"
+			line "later. See ya!"
 			done
 
 		FirstGymEdwardGoFindCoinText:
@@ -511,31 +507,26 @@ FirstGymBeach_MapScripts:
 			done
 
 		FirstGymTravelBackYesOrNoText:
-			text "Hey, you doing"
-			line "alright? Or do you"
-			cont "want to head back?"
+			text "Hey, you doing alright? Or"
+			line "do you want to head back?"
 			done
 
 		FirstGymEdwardTravelText:
-			text "Alright, hop in."
-			line "We're heading back"
-			cont "to the bay!"
+			text "Alright, hop in. We're"
+			line "heading back to the bay!"
 			done
 
 		FirstGymEdwardGymBattleIntro:
-			text "I see you got it."
-			line "Very well then,"
-			cont "you earned this."
+			text "I see you got it. Very well"
+			line "then, you earned this."
 			done
 
 		FirstGymEdwardGymBattleIntro2:
-			text "I am EDWARD, I'm"
-			line "the best sailor in"
-			cont "the region, I love"
+			text "I am EDWARD, I'm the best"
+			line "sailor in the region, I love"
 
-			para "the salty sea air,"
-			line "and I don't lose"
-			cont "easily."
+			para "the salty sea air, and I"
+			line "don't lose easily."
 			done
 
 		FirstGymEdwardGymBattleWin:
@@ -550,28 +541,25 @@ FirstGymBeach_MapScripts:
 			done
 
 		FirstGymEdwardBeatenText:
-			text "With that badge,"
-			line "you've taken your"
-			cont "first steps in"
+			text "With that badge, you've"
+			line "taken your first steps in"
 
-			para "the MONEGO ISLES"
-			line "BATTLE CONFERENCE!"
+			para "the MONEGO ISLES BATTLE"
+			line "CONFERENCE!"
 
-			para "You're gonna go a"
-			line "long way in it, I"
-			cont "feel it."
+			para "You're gonna go a long way"
+			line "in it, I feel it."
 
 			para "Take this too!"
 			done
 
 		FirstGymEdwardFightOverText:
-			text "That TM is TAUNT."
-			line "It makes foes so"
-			cont "mad they won't use"
+			text "That TM is TAUNT. It makes"
+			line "foes so mad they won't use"
 			cont "status moves."
-			para "Let's head back to"
-			line "the island. Come"
-			cont "with me."
+
+			para "Let's head back to the"
+			line "island. Come with me."
 			done
 		
 

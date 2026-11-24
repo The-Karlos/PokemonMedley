@@ -21,34 +21,32 @@ HeraldPCBookshelfScript:
 	jumptext HeraldPCBookshelfText
 
 HeraldPCLassText:
-	text "Hehehe... I wrote"
-	line "on that pompous"
-	cont "old man's sign."
+	text "Hehehe... I wrote on that"
+	line "pompous old man's sign."
 
-	para "I just wanted to"
-	line "buy some berries,"
+	para "I just wanted to buy some"
+	line "berries,"
 
-	para "but his lecture"
-	line "got on my nerves!"
+	para "but his lecture got on my"
+	line "nerves!"
 	done
 
 HeraldPCGrannyText:
-	text "Back before this"
-	line "BATTLE CONFERENCE"
-	cont "came about, there"
+	text "Back before this BATTLE"
+	line "CONFERENCE came about,"
+	cont "there"
 
-	para "weren't as many"
-	line "towns here."
+	para "weren't as many towns"
+	line "here."
 
-	para "Some of them were"
-	line "made just for this"
-	cont "new tournament!"
+	para "Some of them were made"
+	line "just for this new"
+	cont "tournament!"
 	done
 
 HeraldPCBookshelfText:
-	text "Magazines to relax"
-	line "with after a long"
-	cont "day out."
+	text "Magazines to relax with"
+	line "after a long day out."
 	done
 
 HeraldPokecenter_MapEvents:

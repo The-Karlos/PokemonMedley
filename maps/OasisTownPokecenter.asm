@@ -17,8 +17,9 @@ OasisTownPokecenterBookshelfScript:
 	jumptext HeraldPCBookshelfText
 
 OasisTownPokecenterVisitorText:
-	text "Everyone ends up"
-	line "here sooner or"
+	text "Everyone ends up here"
+	line "sooner or"
+
 	para "later."
 	done
 

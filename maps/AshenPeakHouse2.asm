@@ -10,8 +10,8 @@ AshenPeakHouse2ResidentScript:
 	jumptextfaceplayer AshenPeakHouse2ResidentText
 
 AshenPeakHouse2ResidentText:
-	text "Careful on the"
-	line "rocks up north."
+	text "Careful on the rocks up"
+	line "north."
 	done
 
 AshenPeakHouse2_MapEvents:

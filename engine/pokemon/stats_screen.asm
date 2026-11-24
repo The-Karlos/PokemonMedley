@@ -532,13 +532,17 @@ StatsScreen_LoadGFX:
 	bit STATS_SCREEN_PLACE_FRONTPIC, [hl]
 	jr nz, .place_frontpic
 	call SetDefaultBGPAndOBP
-	ret
+	jr .render_text
 
 .place_frontpic
 	call StatsScreen_PlaceFrontpic
+	newfarcall RenderStatsScreenUpperVWF
+.render_text
+	newfarcall RenderStatsScreenPageVWF
 	ret
 
 .ClearBox:
+	newfarcall ClearStatsScreenVWFAttributes
 	ld a, [wStatsScreenFlags]
 	maskbits NUM_STAT_PAGES
 	ld c, a
@@ -1183,6 +1187,7 @@ endc
 	call PrepMonFrontpic
 	farcall HDMATransferTilemapToWRAMBank3
 	call StatsScreen_AnimateEgg
+	newfarcall RenderEggStatsScreenVWF
 
 	ld a, [wTempMonHappiness]
 	cp 6

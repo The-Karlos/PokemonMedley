@@ -84,12 +84,12 @@ TreelinePortInside_MapScripts:
 			jumptextfaceplayer TreelineSailor2Text
 
 		TreelineSailor2Text:
-			text "This port used to"
-			line "be pretty empty"
-			cont "most of the time."
+			text "This port used to be"
+			line "pretty empty most of the"
+			cont "time."
 
-			para "Now it's constantly"
-			line "being filled up!"
+			para "Now it's constantly being"
+			line "filled up!"
 			done
 
 

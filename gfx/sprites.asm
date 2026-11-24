@@ -110,10 +110,16 @@ SECTION "Sprites 3", ROMX
 GoodRivalSpriteGFX::           INCBIN "gfx/sprites/goodrival.2bpp"
 BadRivalSpriteGFX::            INCBIN "gfx/sprites/badrival.2bpp"
 CelioSpriteGFX::               INCBIN "gfx/sprites/celio.2bpp"
+
+; Keep player walking and running graphics aligned for CGB transfers.
+PUSHS
+SECTION "Player movement sprites", ROMX, ALIGN[4]
 MainGirlSpriteGFX::            INCBIN "gfx/sprites/maingirl.2bpp"
 MainBoySpriteGFX::             INCBIN "gfx/sprites/mainboy.2bpp"
 MainGirlRunSpriteGFX::         INCBIN "gfx/sprites/maingirlrun.2bpp"
 MainBoyRunSpriteGFX::          INCBIN "gfx/sprites/mainboyrun.2bpp"
+POPS
+
 AdamVossSpriteGFX::            INCBIN "gfx/sprites/giovanni_hat.2bpp"
 EdwardSpriteGFX::              INCBIN "gfx/sprites/edward.2bpp"
 HarrisonSpriteGFX::            INCBIN "gfx/sprites/harrison.2bpp"

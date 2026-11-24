@@ -204,14 +204,13 @@ HeraldPort_MapScripts:
 		db "CANCEL@"
 
 	SailorPortTravelText:
-		text "Which port should"
-		line "I take you to?"
+		text "Which port should I take"
+		line "you to?"
 		done
 
 	PortTravelDeclinedText:
-		text "All right. Let me"
-		line "know when you're"
-		cont "ready to go."
+		text "All right. Let me know when"
+		line "you're ready to go."
 		done
 
 	Sailor2Script:
@@ -317,25 +316,24 @@ HeraldPort_MapScripts:
 		done
 
 	BlaireTalksToPlayerText1:
-		text "BLAIRE: We know"
-		line "PERCY, you've"
-		cont "been talking"
-		para "non-stop since"
-		line "we picked you up"
-		cont "from SINNOH."
-		para "You're going to be"
-		line "tired before we"
-		cont "even get started."
+		text "BLAIRE: We know PERCY,"
+		line "you've been talking"
+
+		para "non-stop since we picked"
+		line "you up from SINNOH."
+
+		para "You're going to be tired"
+		line "before we even get"
+		cont "started."
 		done
 
 	PercyTalksToPlayerText2:
-		text "PERCY: No way!"
-		line "I've been dreaming"
-		cont "of this ever since"
-	para "PROF. CAVENDISH"
-		line "selected us to"
-		cont "come with him"
-		cont "here!"
+		text "PERCY: No way! I've been"
+		line "dreaming of this ever"
+		cont "since"
+
+	para "PROF. CAVENDISH selected"
+	line "us to come with him here!"
 		done
 
 	BlaireTalksToPlayerText2:
@@ -349,32 +347,31 @@ HeraldPort_MapScripts:
 		done
 
 	CavendishTalksToPlayerText1:
-		text "CAVENDISH: Well,"
-		line "it seems you all"
-		cont "are getting to"
-		para "know each other"
-		line "already. Good!"
-		para "Welcome to the"
-		line "MONEGO ISLANDS!"
-		para "We will be staying"
-		line "here at HERALD"
-		cont "COVE for our"
+		text "CAVENDISH: Well, it seems"
+		line "you all are getting to"
+
+		para "know each other already."
+		line "Good!"
+
+		para "Welcome to the MONEGO"
+		line "ISLANDS!"
+
+		para "We will be staying here at"
+		line "HERALD COVE for our"
 		cont "research."
-		para "Let's hurry and"
-		line "get to where we're"
-		cont "staying. Come"
+
+		para "Let's hurry and get to"
+		line "where we're staying. Come"
 		cont "along now."
 		done
 	PercyTalksToPlayerText3:
-		text "PERCY: Alright!"
-		line "I'll see you all"
-		cont "there then. Bye!"
+		text "PERCY: Alright! I'll see you"
+		line "all there then. Bye!"
 		done
 
 	BlaireTalksToPlayerText3:
-		text "I'll look around"
-		line "the town for a"
-		cont "moment, then I'll"
+		text "I'll look around the town"
+		line "for a moment, then I'll"
 		cont "head that way."
 		done
 
@@ -391,11 +388,10 @@ HeraldPort_MapScripts:
 
 
 	SailorBlocksPortText:
-		text "We're getting the"
-		line "ship ready now."
+		text "We're getting the ship"
+		line "ready now."
 
-		para "Please come back"
-		line "later."
+		para "Please come back later."
 		done
 
 	SailorTreelineTravelQuestionText:
@@ -414,44 +410,41 @@ HeraldPort_MapScripts:
 		done
 
 	Sailor2Text:
-		text "This port used to"
-		line "be pretty empty"
-		cont "most of the time."
+		text "This port used to be"
+		line "pretty empty most of the"
+		cont "time."
 
-		para "Now it's"
-		line "constantly being"
-		cont "filled up!"
+		para "Now it's constantly being"
+		line "filled up!"
 		done
 
 	HeraldPortYoungsterText:
-		text "We came out here"
-		line "to watch the cool"
-		cont "battles!"
+		text "We came out here to watch"
+		line "the cool battles!"
 
-		para "I can't wait to"
-		line "see them all!"
+		para "I can't wait to see them"
+		line "all!"
 		done
 
 	HeraldPortCooltrainerFText:
-		text "My boyfriend is"
-		line "really excited."
+		text "My boyfriend is really"
+		line "excited."
 
-		para "We're stopping for"
-		line "a break before we"
+		para "We're stopping for a break"
+		line "before we"
 
-		para "head on to a"
-		line "bigger city."
+		para "head on to a bigger city."
 		done
 
 	SailorDoneHealingText:
-		text "All done healing?"
-		line "Then come on out."
+		text "All done healing? Then come"
+		line "on out."
 
-		para "There's a #MON"
-		line "CENTER in town"
+		para "There's a #MON CENTER"
+		line "in town"
 
-		para "that you can use"
-		line "next time."
+		para "that you can use next"
+		line "time."
 		done
 
 HeraldPort_MapEvents:

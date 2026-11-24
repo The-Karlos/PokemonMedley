@@ -127,17 +127,15 @@ BillTakeThisEeveeText:
 	done
 
 BillImCountingOnYouText:
-	text "BILL: I knew you'd"
-	line "come through!"
+	text "BILL: I knew you'd come"
+	line "through!"
 
-	para "Way to go! You're"
-	line "the real deal!"
+	para "Way to go! You're the real"
+	line "deal!"
 
-	para "OK, I'm counting"
-	line "on you."
+	para "OK, I'm counting on you."
 
-	para "Take good care of"
-	line "it!"
+	para "Take good care of it!"
 	done
 
 ReceivedEeveeText:
@@ -146,70 +144,63 @@ ReceivedEeveeText:
 	done
 
 BillEeveeMayEvolveText:
-	text "BILL: PROF.ELM"
-	line "claims EEVEE may"
+	text "BILL: PROF.ELM claims"
+	line "EEVEE may"
 
-	para "evolve in new and"
-	line "unknown ways."
+	para "evolve in new and unknown"
+	line "ways."
 	done
 
 BillPartyFullText:
-	text "Whoa, wait. You"
-	line "can't carry any"
-	cont "more #MON."
+	text "Whoa, wait. You can't carry"
+	line "any more #MON."
 	done
 
 BillNoEeveeText:
-	text "Oh… Now what to"
-	line "do?"
+	text "Oh… Now what to do?"
 	done
 
 BillPopWontWorkText:
-	text "BILL: My pop, he"
-	line "won't work. All he"
+	text "BILL: My pop, he won't"
+	line "work. All he"
 
-	para "does is goof off"
-	line "all day long."
+	para "does is goof off all day"
+	line "long."
 
-	para "He's getting to be"
-	line "a real headache…"
+	para "He's getting to be a real"
+	line "headache…"
 	done
 
 BillsMomText_BeforeEcruteak:
-	text "Oh, you collect"
-	line "#MON? My son"
-	cont "BILL is an expert."
+	text "Oh, you collect #MON?"
+	line "My son BILL is an expert."
 
-	para "He just got called"
-	line "to the #MON"
+	para "He just got called to the"
+	line "#MON"
 
-	para "CENTER in ECRUTEAK"
-	line "CITY."
+	para "CENTER in ECRUTEAK CITY."
 
-	para "My husband went"
-	line "off to the GAME"
+	para "My husband went off to"
+	line "the GAME"
 
-	para "CORNER without"
-	line "being called…"
+	para "CORNER without being"
+	line "called…"
 	done
 
 BillsMomText_AfterEcruteak:
-	text "My husband was"
-	line "once known as a"
+	text "My husband was once"
+	line "known as a"
 
-	para "#MANIAC."
-	line "BILL must have"
+	para "#MANIAC. BILL must have"
 
-	para "taken after his"
-	line "father."
+	para "taken after his father."
 	done
 
 BillsYoungerSisterUsefulNumberText:
 	text "Are you a trainer?"
 
-	para "I've got a useful"
-	line "phone number for"
-	cont "you."
+	para "I've got a useful phone"
+	line "number for you."
 	done
 
 RecordedBillsNumberText:
@@ -218,26 +209,23 @@ RecordedBillsNumberText:
 	done
 
 BillsYoungerSisterRefusedNumberText:
-	text "My brother made"
-	line "the PC #MON"
-	cont "storage system."
+	text "My brother made the PC"
+	line "#MON storage system."
 
-	para "I was going to"
-	line "give you BILL's"
-	cont "number…"
+	para "I was going to give you"
+	line "BILL's number…"
 	done
 
 BillsYoungerSisterPhoneFullText:
-	text "You can't record"
-	line "any more numbers."
+	text "You can't record any more"
+	line "numbers."
 	done
 
 BillsYoungerSisterStorageSystemText:
-	text "My big brother"
-	line "BILL made the PC"
+	text "My big brother BILL made"
+	line "the PC"
 
-	para "#MON storage"
-	line "system."
+	para "#MON storage system."
 	done
 
 BillsFamilysHouse_MapEvents:

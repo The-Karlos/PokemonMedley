@@ -10,8 +10,8 @@ SandhavenHouse2ResidentScript:
 	jumptextfaceplayer SandhavenHouse2ResidentText
 
 SandhavenHouse2ResidentText:
-	text "I came here for"
-	line "the sunsets."
+	text "I came here for the"
+	line "sunsets."
 	done
 
 SandhavenHouse2_MapEvents:

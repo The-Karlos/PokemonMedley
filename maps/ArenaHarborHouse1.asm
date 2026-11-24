@@ -10,8 +10,8 @@ ArenaHarborHouse1ResidentScript:
 	jumptextfaceplayer ArenaHarborHouse1ResidentText
 
 ArenaHarborHouse1ResidentText:
-	text "I watch the boats"
-	line "come in all day."
+	text "I watch the boats come in"
+	line "all day."
 	done
 
 ArenaHarborHouse1_MapEvents:

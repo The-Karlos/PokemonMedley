@@ -156,7 +156,7 @@ Pack:
 .load_jump
 	push de
 	call LoadMenuHeader
-	call VerticalMenu
+	call Pack_VerticalMenu
 	call ExitMenu
 	pop hl
 	ret c
@@ -363,7 +363,7 @@ Pack:
 .build_menu
 	push de
 	call LoadMenuHeader
-	call VerticalMenu
+	call Pack_VerticalMenu
 	call ExitMenu
 	pop hl
 	ret c
@@ -541,7 +541,7 @@ UseItem:
 TossMenu:
 	ld hl, AskThrowAwayText
 	call Pack_PrintTextNoScroll
-	farcall SelectQuantityToToss
+	farcall SelectPackQuantityToToss
 	push af
 	call ExitMenu
 	pop af
@@ -549,7 +549,7 @@ TossMenu:
 	call Pack_GetItemName
 	ld hl, AskQuantityThrowAwayText
 	call MenuTextbox
-	call YesNoBox
+	call Pack_YesNoBox
 	push af
 	call ExitMenu
 	pop af
@@ -917,7 +917,7 @@ TMHMSubmenu:
 .proceed
 	push de
 	call LoadMenuHeader
-	call VerticalMenu
+	call Pack_VerticalMenu
 	call ExitMenu
 	pop hl
 	ret c
@@ -1373,11 +1373,41 @@ TutorialPack:
 	ret
 
 Pack_UpdateItemDescription:
+	ld a, [wSwitchItem]
+	and a
+	jr nz, .switching
 	newfarcall UpdateItemDescription
+	newfarcall RenderPackItemNames
+	newfarcall TryPackDescriptionVWF
 	ld a, [wMenuSelection]
 	cp -1
 	jp z, ClearPackItemImage
 	jp DrawPackItemImage
+
+.switching
+	newfarcall RenderPackItemNames
+	jp CGBOnly_CopyTilemapAtOnce
+
+Pack_VerticalMenu:
+	call MenuBox
+	call CGBOnly_CopyTilemapAtOnce
+	jp VerticalMenu
+
+Pack_YesNoBox:
+	ld hl, YesNoMenuHeader
+	call CopyMenuHeader
+	ld a, SCREEN_WIDTH - 6
+	ld [wMenuBorderLeftCoord], a
+	ld a, SCREEN_WIDTH - 1
+	ld [wMenuBorderRightCoord], a
+	ld a, 7
+	ld [wMenuBorderTopCoord], a
+	ld a, 11
+	ld [wMenuBorderBottomCoord], a
+	call PushWindow
+	call MenuBox
+	call CGBOnly_CopyTilemapAtOnce
+	jp InterpretTwoOptionMenu
 
 DrawPackItemImage::
 	ld hl, PackItemIconData
@@ -1478,6 +1508,7 @@ Pack_PrintTextNoScroll:
 	set NO_TEXT_SCROLL, a
 	ld [wOptions], a
 	call PrintText
+	call CGBOnly_CopyTilemapAtOnce
 	pop af
 	ld [wOptions], a
 	ret
@@ -1710,6 +1741,7 @@ Pack_ClearTilemap: ; unreferenced
 	ret
 
 ClearPocketList:
+	newfarcall ClearPackNameAttributes
 	hlcoord 5, 2
 	lb bc, 10, SCREEN_WIDTH - 5
 	call ClearBox
@@ -1730,7 +1762,7 @@ ItemsPocketMenuHeader:
 	db 1 ; default option
 
 .MenuData:
-	db STATICMENU_ENABLE_SELECT | STATICMENU_ENABLE_LEFT_RIGHT | STATICMENU_ENABLE_START | STATICMENU_WRAP | STATICMENU_CURSOR ; flags
+	db STATICMENU_ENABLE_LEFT_RIGHT | STATICMENU_ENABLE_START | STATICMENU_WRAP | STATICMENU_CURSOR ; flags
 	db 5, 8 ; rows, columns
 	db SCROLLINGMENU_ITEMS_QUANTITY ; item format
 	dbw 0, wNumItems
@@ -1760,7 +1792,7 @@ KeyItemsPocketMenuHeader:
 	db 1 ; default option
 
 .MenuData:
-	db STATICMENU_ENABLE_SELECT | STATICMENU_ENABLE_LEFT_RIGHT | STATICMENU_ENABLE_START | STATICMENU_WRAP | STATICMENU_CURSOR ; flags
+	db STATICMENU_ENABLE_LEFT_RIGHT | STATICMENU_ENABLE_START | STATICMENU_WRAP | STATICMENU_CURSOR ; flags
 	db 5, 8 ; rows, columns
 	db SCROLLINGMENU_ITEMS_NORMAL ; item format
 	dbw 0, wNumKeyItems
@@ -1790,7 +1822,7 @@ BallsPocketMenuHeader:
 	db 1 ; default option
 
 .MenuData:
-	db STATICMENU_ENABLE_SELECT | STATICMENU_ENABLE_LEFT_RIGHT | STATICMENU_ENABLE_START | STATICMENU_WRAP | STATICMENU_CURSOR ; flags
+	db STATICMENU_ENABLE_LEFT_RIGHT | STATICMENU_ENABLE_START | STATICMENU_WRAP | STATICMENU_CURSOR ; flags
 	db 5, 8 ; rows, columns
 	db SCROLLINGMENU_ITEMS_QUANTITY ; item format
 	dbw 0, wNumBalls
@@ -1820,7 +1852,7 @@ MedicinePocketMenuHeader:
 	db 1 ; default option
 
 .MenuData:
-	db STATICMENU_ENABLE_SELECT | STATICMENU_ENABLE_LEFT_RIGHT | STATICMENU_ENABLE_START | STATICMENU_WRAP | STATICMENU_CURSOR ; flags
+	db STATICMENU_ENABLE_LEFT_RIGHT | STATICMENU_ENABLE_START | STATICMENU_WRAP | STATICMENU_CURSOR ; flags
 	db 5, 8 ; rows, columns
 	db SCROLLINGMENU_ITEMS_QUANTITY ; item format
 	dbw 0, wNumMedicine
@@ -1850,7 +1882,7 @@ BerryPocketMenuHeader:
 	db 1 ; default option
 
 .MenuData:
-	db STATICMENU_ENABLE_SELECT | STATICMENU_ENABLE_LEFT_RIGHT | STATICMENU_ENABLE_START | STATICMENU_WRAP | STATICMENU_CURSOR ; flags
+	db STATICMENU_ENABLE_LEFT_RIGHT | STATICMENU_ENABLE_START | STATICMENU_WRAP | STATICMENU_CURSOR ; flags
 	db 5, 8 ; rows, columns
 	db SCROLLINGMENU_ITEMS_QUANTITY ; item format
 	dbw 0, wNumBerries

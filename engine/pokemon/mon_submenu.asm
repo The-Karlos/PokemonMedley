@@ -9,6 +9,7 @@ MonSubmenu:
 	call LoadMenuHeader
 	call .GetTopCoord
 	call PopulateMonMenu
+	newfarcall RenderMonSubmenuVWF
 
 	ld a, 1
 	ldh [hBGMapMode], a
@@ -16,6 +17,7 @@ MonSubmenu:
 	ld [wMenuSelection], a
 
 	call ExitMenu
+	call CGBOnly_CopyTilemapAtOnce
 	ret
 
 .MenuHeader:

@@ -908,7 +908,7 @@ Hatch_ShellFragmentLoop:
 
 DayCareMon1:
 	ld hl, LeftWithDayCareManText
-	call PrintText
+	call PrintOverworldText
 	ld a, [wBreedMon1Species]
 	call PlayMonCry
 	ld a, [wDayCareLady]
@@ -917,11 +917,11 @@ DayCareMon1:
 	call PromptButton
 	ld hl, wBreedMon2Nickname
 	call DayCareMonCompatibilityText
-	jp PrintText
+	jp PrintOverworldText
 
 DayCareMon2:
 	ld hl, LeftWithDayCareLadyText
-	call PrintText
+	call PrintOverworldText
 	ld a, [wBreedMon2Species]
 	call PlayMonCry
 	ld a, [wDayCareMan]
@@ -930,7 +930,7 @@ DayCareMon2:
 	call PromptButton
 	ld hl, wBreedMon1Nickname
 	call DayCareMonCompatibilityText
-	jp PrintText
+	jp PrintOverworldText
 
 DayCareMonCursor:
 	jp WaitPressAorB_BlinkCursor

@@ -799,55 +799,53 @@ HeraldLabHealingMachine_HealParty:
 		step_end
 
 	CavendishWelcomesPlayer:
-		text "CAVENDISH: Hmm."
-		line "We seem to be"
-		cont "missing one."
+		text "CAVENDISH: Hmm. We seem to"
+		line "be missing one."
 		done
 
 	PercyEntersLabText:
-		text "PERCY: Sorry for"
-		line "being late. It's"
-		cont "just so nice here!"
+		text "PERCY: Sorry for being"
+		line "late. It's just so nice"
+		cont "here!"
 
-		para "I wanted to see"
-		line "the town before"
-		cont "we settled in!"
+		para "I wanted to see the town"
+		line "before we settled in!"
 		done
 
 	CavendishTalksAboutPokemonText:
-		text "CAVENDISH: Good,"
-		line "we can get started"
-		cont "then."
+		text "CAVENDISH: Good, we can"
+		line "get started then."
 
-		para "You three are here"
-		line "to help me with"
-		cont "the exploration of"
-		para "these islands. The"
-		line "MONEGO ISLANDS"
-		cont "have not been open"
-		para "to visit for a"
-		line "long time, but"
-		cont "they've re-opened"
-		para "now, and we're"
-		line "going to take full"
-		cont "advantage."
+		para "You three are here to help"
+		line "me with the exploration of"
+
+		para "these islands. The MONEGO"
+		line "ISLANDS have not been"
+		cont "open"
+
+		para "to visit for a long time,"
+		line "but they've re-opened"
+
+		para "now, and we're going to"
+		line "take full advantage."
 		done
 
 	CavendishOffersPokemonText:
-		text "In order to travel"
-		line "and explore the"
-		cont "secrets in this"
-		para "region, you'll"
-		line "need your own"
-		cont "#MON."
-		para "These are the"
-		line "three that I have"
-		cont "decided to bring"
-		para "along for you, and"
-		line "I want each of"
-		cont "you to pick one."
-		para "Now, who wants"
-		line "to go first?"
+		text "In order to travel and"
+		line "explore the secrets in"
+		cont "this"
+
+		para "region, you'll need your"
+		line "own #MON."
+
+		para "These are the three that I"
+		line "have decided to bring"
+
+		para "along for you, and I want"
+		line "each of you to pick one."
+
+		para "Now, who wants to go"
+		line "first?"
 		done
 
 	BlaireTurnsToPlayerText:
@@ -859,9 +857,8 @@ HeraldLabHealingMachine_HealParty:
 		done
 
 	PercyTurnsToPlayerText:
-		text "Same! I'm just"
-		line "excited to have"
-		cont "a #MON at all!"
+		text "Same! I'm just excited to"
+		line "have a #MON at all!"
 		done
 
 	CavendishPlayerChooseText:
@@ -873,8 +870,8 @@ HeraldLabHealingMachine_HealParty:
 		done
 
 	BlaireWantsNextPokemon:
-		text "BLAIRE: I'll take"
-		line "this one then."
+		text "BLAIRE: I'll take this one"
+		line "then."
 		done
 
 	BlaireGetsStarterText:
@@ -885,9 +882,8 @@ HeraldLabHealingMachine_HealParty:
 		done
 
 	PercyWantsNextPokemon:
-		text "PERCY: I'm so"
-		line "excited to meet my"
-		cont "new partner!"
+		text "PERCY: I'm so excited to"
+		line "meet my new partner!"
 		done
 
 	PercyGetsStarterText:
@@ -971,24 +967,21 @@ HeraldLabHealingMachine_HealParty:
 		done
 
 	TakeTrapinchText:
-		text "CAVENDISH: Do"
-		line "you want TRAPINCH?"
-		cont "It's the ANT PIT"
+		text "CAVENDISH: Do you want"
+		line "TRAPINCH? It's the ANT PIT"
 		cont "#MON!"
 		done
 
 	TakeTogepiText:
-		text "CAVENDISH: Do"
-		line "you want TOGEPI?"
-		cont "It's the SPIKE"
-		cont "BALL #MON!"
+		text "CAVENDISH: Do you want"
+		line "TOGEPI? It's the SPIKE BALL"
+		cont "#MON!"
 		done
 
 	TakeAronText:
-		text "CAVENDISH: Do"
-		line "you want ARON?"
-		cont "It's the IRON"
-		cont "ARMOR #MON!"
+		text "CAVENDISH: Do you want"
+		line "ARON? It's the IRON ARMOR"
+		cont "#MON!"
 		done
 
 	LookAtPokeBallText:
@@ -996,14 +989,13 @@ HeraldLabHealingMachine_HealParty:
 		done
 
 	DidntChooseStarterText:
-		text "Take your time."
-		line "It's an important"
-		cont "decision."
+		text "Take your time. It's an"
+		line "important decision."
 		done
 
 	LabTryToLeaveText:
-		text "Wait! You haven't"
-		line "picked just yet!"
+		text "Wait! You haven't picked"
+		line "just yet!"
 		done
 
 	LabTryToLeaveRightText:
@@ -1031,26 +1023,24 @@ HeraldLabHealingMachine_HealParty:
 		done
 
 	BlairePickPokemonText:
-		text "Whichever partner"
-		line "I get will be"
-		cont "fine, just choose"
+		text "Whichever partner I get"
+		line "will be fine, just choose"
 		cont "quickly please."
 		done
 
 	CavendishTextAfterPokemon:
-		text "Bring that map"
-		line "back as soon as"
-		cont "you can. We need"
-		para "it for our"
-		line "research."
+		text "Bring that map back as"
+		line "soon as you can. We need"
+
+		para "it for our research."
 		done
 
 	BlaireTextAfterPokemon:
-		text "I'm glad we have a"
-		line "#MON now, it"
-		cont "should make"
-		para "traveling around"
-		line "much easier."
+		text "I'm glad we have a #MON"
+		line "now, it should make"
+
+		para "traveling around much"
+		line "easier."
 		done
 
 	CavendishGoRegister:
@@ -1072,40 +1062,37 @@ HeraldLabHealingMachine_HealParty:
 		done
 
 	CavendishGivesOutPokedex1:
-		text "CAVENDISH: Ah,"
-		line "good! You're all"
-		cont "here now, and you"
-		para "all seem to be"
-		line "getting along"
-		cont "well with your"
-		para "#MON! That's"
-		line "great!"
+		text "CAVENDISH: Ah, good!"
+		line "You're all here now, and"
+		cont "you"
+
+		para "all seem to be getting"
+		line "along well with your"
+
+		para "#MON! That's great!"
 		done
 
 	PercyTalksToCavendish1:
-		text "PERCY: My new"
-		line "partner has been"
-		cont "great so far!"
-		para "I love being a"
-		line "trainer!"
+		text "PERCY: My new partner has"
+		line "been great so far!"
+
+		para "I love being a trainer!"
 		done
 
 	BlaireTalksToCavendish1:
-		text "BLAIRE: I see a"
-		line "lot of potential"
-		cont "in mine. We'll"
-		para "do well in the"
-		line "CONFERENCE, I"
-		cont "just know it."
+		text "BLAIRE: I see a lot of"
+		line "potential in mine. We'll"
+
+		para "do well in the CONFERENCE,"
+		line "I just know it."
 		done
 
 	CavendishGivesOutPokedex2:
-		text "CAVENDISH: Now,"
-		line "as for why I"
-		cont "called you all"
-		para "here again, I"
-		line "have a gift for"
-		cont "you."
+		text "CAVENDISH: Now, as for"
+		line "why I called you all"
+
+		para "here again, I have a gift"
+		line "for you."
 		done
 
 	PlayerReceivesPokedex:
@@ -1114,19 +1101,18 @@ HeraldLabHealingMachine_HealParty:
 		done
 
 	PercyTalksToCavendish2:
-		text "PERCY: #DEX?"
-		line "What's a #DEX?"
+		text "PERCY: #DEX? What's a"
+		line "#DEX?"
 		done
 
 	BlaireTalksToCavendish2:
-		text "BLAIRE: I know"
-		line "what this is. It's"
-		cont "an encyclopedia."
-		para "It's meant to hold"
-		line "all kinds of data"
-		cont "about #MON!"
-		para "But ours seem"
-		line "blank?"
+		text "BLAIRE: I know what this"
+		line "is. It's an encyclopedia."
+
+		para "It's meant to hold all kinds"
+		line "of data about #MON!"
+
+		para "But ours seem blank?"
 		done
 
 	CavendishGivesOutPokedex3:
@@ -1158,14 +1144,14 @@ HeraldLabHealingMachine_HealParty:
 		done
 
 	CavendishPhoneNumberText:
-		text "Also, I trust you"
-		line "all remembered to"
-		cont "bring your"
-		para "#GEARs with"
-		line "you. Here's my"
-		para "number, I'll"
-		line "register it in"
-		cont "your #GEAR."
+		text "Also, I trust you all"
+		line "remembered to bring your"
+
+		para "#GEARs with you. Here's"
+		line "my"
+
+		para "number, I'll register it in"
+		line "your #GEAR."
 		done
 
 	CavendishPhoneRegisteredText:
@@ -1175,22 +1161,21 @@ HeraldLabHealingMachine_HealParty:
 		done
 
 	BlaireTalksToCavendish3:
-		text "BLAIRE: I'm going"
-		line "to challenge"
-		cont "EDWARD now. I've"
-		para "caught a few"
-		line "#MON nearby."
-		cont "I think my team"
-		para "is ready for"
-		line "him."
+		text "BLAIRE: I'm going to"
+		line "challenge EDWARD now. I've"
+
+		para "caught a few #MON"
+		line "nearby. I think my team"
+
+		para "is ready for him."
 		done
 
 	PercyTalksToCavendish3:
-		text "PERCY: I might"
-		line "need to invest in"
-		cont "some # BALLS."
-		para "I haven't caught"
-		line "anything just yet!"
+		text "PERCY: I might need to"
+		line "invest in some # BALLS."
+
+		para "I haven't caught anything"
+		line "just yet!"
 		done
 
 	PlayerReceivesPokeballs:
@@ -1199,14 +1184,14 @@ HeraldLabHealingMachine_HealParty:
 		done
 
 	HeraldLabBookshelfText:
-		text "Lots of books on"
-		line "#MON research."
+		text "Lots of books on #MON"
+		line "research."
 		done
 
 	HeraldLabTrashCanText:
 		text "There's some paper"
-		line "crumpled up and"
-		cont "thrown away."
+		line "crumpled up and thrown"
+		cont "away."
 		done
 
 	HeraldLabDoorText:
@@ -1214,13 +1199,12 @@ HeraldLabHealingMachine_HealParty:
 		done
 
 	HeraldLabHealingMachineText1:
-		text "I wonder what this"
-		line "does?"
+		text "I wonder what this does?"
 		done
 
 	HeraldLabHealingMachineText2:
-		text "Would you like to"
-		line "heal your #MON?"
+		text "Would you like to heal your"
+		line "#MON?"
 		done
 
 	CavendishLabDexCheckText:
@@ -1231,9 +1215,8 @@ HeraldLabHealingMachine_HealParty:
 		done
 
 	CavendishLabGoodbyeText:
-		text "If you're in the"
-		line "area, I hope you"
-		cont "come visit again."
+		text "If you're in the area, I"
+		line "hope you come visit again."
 		done
 
 HeraldLab_MapEvents:

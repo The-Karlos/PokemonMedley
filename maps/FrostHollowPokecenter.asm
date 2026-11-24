@@ -17,10 +17,11 @@ FrostHollowPokecenterBookshelfScript:
 	jumptext HeraldPCBookshelfText
 
 FrostHollowPokecenterVisitorText:
-	text "My hands never get"
-	line "warm here."
-	para "The #MON don't"
-	line "seem to mind."
+	text "My hands never get warm"
+	line "here."
+
+	para "The #MON don't seem to"
+	line "mind."
 	done
 
 FrostHollowPokecenter_MapEvents:

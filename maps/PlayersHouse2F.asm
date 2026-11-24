@@ -98,13 +98,13 @@ PlayersRadioText2:
 	done
 
 PlayersRadioText3:
-	text "This is DJ MARY,"
-	line "your co-host!"
+	text "This is DJ MARY, your"
+	line "co-host!"
 	done
 
 PlayersRadioText4:
-	text "#MON!"
-	line "#MON CHANNEL…"
+	text "#MON! #MON"
+	line "CHANNEL…"
 	done
 
 PlayersHouse2F_MapEvents:

@@ -20,9 +20,8 @@ BillsOlderSisterText:
 	done
 
 BillsOlderSistersHouseYoungsterText:
-	text "I saw these weird,"
-	line "slow #MON on"
-	cont "CYCLING ROAD."
+	text "I saw these weird, slow"
+	line "#MON on CYCLING ROAD."
 	done
 
 BillsOlderSistersHouse_MapEvents:
