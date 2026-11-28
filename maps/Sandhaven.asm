@@ -10,8 +10,9 @@ SandhavenSignScript:
 
 SandhavenSignText:
 	text "SANDHAVEN:"
-	para "Water is worth"
-	line "more than gold."
+
+	para "Water is worth more than"
+	line "gold."
 	done
 
 Sandhaven_MapEvents:

@@ -43,13 +43,11 @@ MtMonego_MapScripts:
 
 
 	HikerDonnySeenText:
-		text "The light from the"
-		line "GYM is keeping"
-		cont "this cave lit."
+		text "The light from the GYM is"
+		line "keeping this cave lit."
 
-		para "That means it's"
-		line "ripe for"
-		cont "exploring!"
+		para "That means it's ripe for"
+		line "exploring!"
 		done
 
 	HikerDonnyBeatenText:
@@ -59,16 +57,14 @@ MtMonego_MapScripts:
 		done
 
 	HikerDonnyAfterText:
-		text "This cave opened"
-		line "up fairly"
-		cont "recently."
+		text "This cave opened up fairly"
+		line "recently."
 
-		para "They were digging"
-		line "it out to prepare"
+		para "They were digging it out to"
+		line "prepare"
 
-		para "for the new"
-		line "CONFERENCE, I"
-		cont "think."
+		para "for the new CONFERENCE, I"
+		line "think."
 		done
 
 	YoungsterDavidSeenText:
@@ -81,17 +77,16 @@ MtMonego_MapScripts:
 		done
 
 	YoungsterDavidAfterText:
-		text "I think I went"
-		line "the wrong way."
+		text "I think I went the wrong"
+		line "way."
 
-		para "I can't find my"
-		line "way out now."
+		para "I can't find my way out"
+		line "now."
 		done
 
 	HikerConnorSeenText:
-		text "I got wiped out at"
-		line "the GYM. It's"
-		cont "rough in there!"
+		text "I got wiped out at the GYM."
+		line "It's rough in there!"
 		done
 
 	HikerConnorBeatenText:
@@ -100,15 +95,13 @@ MtMonego_MapScripts:
 		done
 
 	HikerConnorAfterText:
-		text "I don't know how"
-		line "the challenge"
-		cont "works."
+		text "I don't know how the"
+		line "challenge works."
 
-		para "All I know is"
-		line "that you have to"
+		para "All I know is that you have"
+		line "to"
 
-		para "win a lot of"
-		line "battles!"
+		para "win a lot of battles!"
 		done
 
 

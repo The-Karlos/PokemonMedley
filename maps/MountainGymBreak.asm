@@ -207,60 +207,57 @@ MountainGymBreak_MapScripts:
 		step_end
 
 	KenjiRound1Text:
-		text "This will be your"
-		line "first fight."
+		text "This will be your first"
+		line "fight."
 
 		para "Are you prepared?"
 		done
 
 	KenjiRound2Text:
-		text "Congratulations"
-		line "on your victory!"
+		text "Congratulations on your"
+		line "victory!"
 
-		para "This will be your"
-		line "second fight."
+		para "This will be your second"
+		line "fight."
 
 		para "Are you prepared?"
 		done
 
 	KenjiRound3Text:
-		text "Congratulations"
-		line "on your victory!"
+		text "Congratulations on your"
+		line "victory!"
 
-		para "This will be your"
-		line "third fight."
+		para "This will be your third"
+		line "fight."
 
 		para "Are you prepared?"
 		done
 
 	KenjiFinalRoundText:
-		text "This will be your"
-		line "final fight."
+		text "This will be your final"
+		line "fight."
 
 		para "Are you prepared?"
 		done
 
 	KenjiLeadsPlayerToArena:
-		text "Great! Then follow"
-		line "me to the arena!"
+		text "Great! Then follow me to"
+		line "the arena!"
 
-		para "We will have your"
-		line "opponent waiting"
-		cont "for you there."
+		para "We will have your opponent"
+		line "waiting for you there."
 		done
 
 	KenjiComeBackWhenReadyText:
-		text "Ok, then return"
-		line "when you are"
-		cont "ready to fight!"
+		text "Ok, then return when you"
+		line "are ready to fight!"
 		done
 
 	PlayerLeavesStairs:
-		text "You are about to"
-		line "forfeit."
+		text "You are about to forfeit."
 
-		para "Are you sure you"
-		line "want to leave?"
+		para "Are you sure you want to"
+		line "leave?"
 		done
 
 	Blaire2ndGymTalkText:
@@ -294,94 +291,82 @@ MountainGymBreak_MapScripts:
 		done
 
 	PokefanTalksText:
-		text "Oh man... I'm so"
-		line "nervous."
+		text "Oh man... I'm so nervous."
 
-		para "I didn't know we"
-		line "would be battling"
+		para "I didn't know we would be"
+		line "battling"
 
-		para "in front of so"
-		line "many people..."
+		para "in front of so many"
+		line "people..."
 		done
 
 	BlackBeltTalks1Text:
-		text "I'm one of KENJI's"
-		line "trainees. I'm"
+		text "I'm one of KENJI's trainees."
+		line "I'm"
 
-		para "hoping to battle"
-		line "him today at the"
+		para "hoping to battle him today"
+		line "at the"
 
-		para "end of this"
-		line "tournament."
+		para "end of this tournament."
 		done
 
 	BlackBeltTalks2Text:
-		text "You're good to"
-		line "make it past the"
-		cont "first battle."
+		text "You're good to make it"
+		line "past the first battle."
 
-		para "I hope to fight"
-		line "you in the next"
-		cont "round."
+		para "I hope to fight you in the"
+		line "next round."
 
-		para "KENJI tells us to"
-		line "always seek out"
-		cont "strong opponents."
+		para "KENJI tells us to always"
+		line "seek out strong"
+		cont "opponents."
 		done
 
 	YoungsterTalks1Text:
-		text "I'm so excited to"
-		line "be here!"
+		text "I'm so excited to be here!"
 
-		para "I came all the way"
-		line "here just to fight"
-		cont "in the league!"
+		para "I came all the way here"
+		line "just to fight in the"
+		cont "league!"
 
-		para "I just have to"
-		line "win!"
+		para "I just have to win!"
 		done
 
 	YoungsterTalks2Text:
-		text "I made it through"
-		line "the first round!"
+		text "I made it through the first"
+		line "round!"
 
-		para "There's so many"
-		line "strong trainers"
-		cont "left though..."
+		para "There's so many strong"
+		line "trainers left though..."
 
-		para "I hope I can"
-		line "still win."
+		para "I hope I can still win."
 		done
 
 	HarrisonTalks1Text:
-		text "...You look tough"
-		line "to beat."
+		text "...You look tough to beat."
 
-		para "I think this will"
-		line "be pretty fun!"
+		para "I think this will be pretty"
+		line "fun!"
 		done
 
 	HarrisonTalks2Text:
-		text "My last opponent"
-		line "was pretty good."
+		text "My last opponent was"
+		line "pretty good."
 
-		para "I better keep my"
-		line "guard up if I"
-		cont "want to win."
+		para "I better keep my guard up"
+		line "if I want to win."
 		done
 
 	HarrisonTalks3Text:
-		text "I watched your"
-		line "last battle."
+		text "I watched your last battle."
 
-		para "You're good, I'm a"
-		line "bit nervous here."
+		para "You're good, I'm a bit"
+		line "nervous here."
 
-		para "I think we're the"
-		line "last fight, so"
+		para "I think we're the last"
+		line "fight, so"
 
-		para "let's make it a"
-		line "good one!"
+		para "let's make it a good one!"
 		done
 
 MountainGymBreak_MapEvents:

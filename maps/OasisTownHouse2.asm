@@ -10,8 +10,8 @@ OasisTownHouse2ResidentScript:
 	jumptextfaceplayer OasisTownHouse2ResidentText
 
 OasisTownHouse2ResidentText:
-	text "Travelers always"
-	line "stop here to rest."
+	text "Travelers always stop here"
+	line "to rest."
 	done
 
 OasisTownHouse2_MapEvents:

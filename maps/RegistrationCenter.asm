@@ -118,45 +118,40 @@ PlayerWalksBackToCounter:
 	step_end
 
 RegistrationText:
-	text "Hello! Are you"
-	line "here to sign up?"
+	text "Hello! Are you here to sign"
+	line "up?"
 	done
 
 ComeBackLater:
-	text "Ah, my mistake."
-	line "Please come back"
-	cont "later if you wish."
+	text "Ah, my mistake. Please come"
+	line "back later if you wish."
 	done
 
 RegistrationSignUp:
-	text "Great! PROF."
-	line "CAVENDISH called"
-	cont "ahead with your"
+	text "Great! PROF. CAVENDISH"
+	line "called ahead with your"
 	cont "details."
 
-	para "Your I.D. CARD is"
-	line "already made and"
-	cont "ready for you."
+	para "Your I.D. CARD is already"
+	line "made and ready for you."
 	done
 
 RegistrationStarterKit:
-	text "All participants"
-	line "also get a little"
-	cont "gift from us!"
+	text "All participants also get a"
+	line "little gift from us!"
 
-	para "Consider it a"
-	line "thank you for join"
-	cont "-ing us."
+	para "Consider it a thank you"
+	line "for join -ing us."
 	done
 
 RegistrationGoodLuck:
-	text "Thank you again,"
-	line "and good luck!"
+	text "Thank you again, and good"
+	line "luck!"
 	done
 
 AdamVossStandAside:
-	text "Excuse me. Stand"
-	line "aside please."
+	text "Excuse me. Stand aside"
+	line "please."
 	done
 
 AdamVossTalksToOfficer:
@@ -178,66 +173,58 @@ AdamVossTalksToOfficer:
 	done
 
 AdamVossTalksToPlayer:
-	text "Ah, I see you've"
-	line "just registered."
+	text "Ah, I see you've just"
+	line "registered."
 
-	para "It looks like you"
-	line "will be our very"
-	cont "last participant."
+	para "It looks like you will be"
+	line "our very last participant."
 
-	para "...Strange. You"
-	line "remind me of some"
+	para "...Strange. You remind me"
+	line "of some"
 
-	para "trainers I know."
-	line "I trust you'll do"
-	cont "very well then."
+	para "trainers I know. I trust"
+	line "you'll do very well then."
 
-	para "I look forward to"
-	line "seeing you again."
+	para "I look forward to seeing"
+	line "you again."
 	done
 
 OfficerTalksAboutAdamVoss:
-	text "That's ADAM VOSS!"
-	line "He's the main"
-	cont "benefactor for our"
+	text "That's ADAM VOSS! He's the"
+	line "main benefactor for our"
 	cont "tournament!"
 
-	para "Without him, we"
-	line "couldn't have done"
-	cont "this at all!"
+	para "Without him, we couldn't"
+	line "have done this at all!"
 
-	para "He really likes"
-	line "privacy though."
+	para "He really likes privacy"
+	line "though."
 
-	para "No one's really"
-	line "talked to him much"
-	cont "since it started."
+	para "No one's really talked to"
+	line "him much since it started."
 
-	para "Anyways, take care"
-	line "and good luck!"
+	para "Anyways, take care and"
+	line "good luck!"
 	done
 
 RegistrationCenterCooltrainerFText:
-	text "The GYM LEADERS"
-	line "don't stick to one"
+	text "The GYM LEADERS don't"
+	line "stick to one"
 
-	para "type like in other"
-	line "regions."
+	para "type like in other regions."
 
-	para "They just use what"
-	line "they love most!"
+	para "They just use what they"
+	line "love most!"
 	done
 
 RegistrationCenterSailorText:
-	text "The GYM CHALLENGES"
-	line "are really fun to"
-	cont "watch!"
+	text "The GYM CHALLENGES are"
+	line "really fun to watch!"
 
-	para "It makes me really"
-	line "excited to see how"
+	para "It makes me really excited"
+	line "to see how"
 
-	para "the finals will"
-	line "end up!"
+	para "the finals will end up!"
 	done
 
 RegistrationCenter_MapEvents:

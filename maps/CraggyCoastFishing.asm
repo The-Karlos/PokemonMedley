@@ -48,22 +48,22 @@ CraggyCoastHouseFisherBattleScript:
 	end
 
 FisherArnoldLetsBattle:
-	text "Hey there! Haven't"
-	line "seen you before."
+	text "Hey there! Haven't seen"
+	line "you before."
 
-	para "Where are you"
-	line "coming from?"
+	para "Where are you coming"
+	line "from?"
 
 	para ". . ."
 
-	para "You're in the new"
-	line "BATTLE CONFERENCE?"
+	para "You're in the new BATTLE"
+	line "CONFERENCE?"
 
-	para "You must be a good"
-	line "battler then."
+	para "You must be a good battler"
+	line "then."
 
-	para "How about you and"
-	line "I go a round?"
+	para "How about you and I go a"
+	line "round?"
 	done
 
 ArnoldWinText:
@@ -71,40 +71,35 @@ ArnoldWinText:
 	done
 
 ArnoldLossText:
-	text "You're pretty good"
-	line "ya' know?"
+	text "You're pretty good ya'"
+	line "know?"
 
-	para "I used to be a"
-	line "decent trainer,"
+	para "I used to be a decent"
+	line "trainer,"
 
-	para "but that's a long"
-	line "time ago now."
+	para "but that's a long time ago"
+	line "now."
 
-  para "So I'll treat you"
-	line "like your winning"
-	cont "in my place!"
+  para "So I'll treat you like your"
+  line "winning in my place!"
 
-	para "Go win it for us,"
-	line "kid!"
+	para "Go win it for us, kid!"
 	done
 
 ArnoldGoodLuck:
-	text "No? Alright, your"
-	line "loss, kid. I had a"
-	cont "lot to show you."
+	text "No? Alright, your loss, kid."
+	line "I had a lot to show you."
 	done
 
 ArnoldExcitedToFish:
 	text "How's it going,"
 	line "champ-to-be?"
 
-	para "I'm doing fine out"
-	line "here. The fish are"
-	cont "always biting!"
+	para "I'm doing fine out here."
+	line "The fish are always biting!"
 
-	para "You should take a"
-	line "break and fish a"
-	cont "while sometimes."
+	para "You should take a break"
+	line "and fish a while sometimes."
 	done
 
 CraggyCoastFishing_MapEvents:

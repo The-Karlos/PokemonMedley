@@ -17,10 +17,11 @@ AshenPeakPokecenterBookshelfScript:
 	jumptext HeraldPCBookshelfText
 
 AshenPeakPokecenterVisitorText:
-	text "The ground here is"
-	line "always warm."
-	para "I sleep better"
-	line "than anywhere."
+	text "The ground here is always"
+	line "warm."
+
+	para "I sleep better than"
+	line "anywhere."
 	done
 
 AshenPeakPokecenter_MapEvents:

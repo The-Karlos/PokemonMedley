@@ -79,12 +79,11 @@ ScenicBluff_MapScripts:
 		step_end
 
 	BlackBeltLauSeenText:
-		text "I'm going to go"
-		line "and join the GYM"
+		text "I'm going to go and join"
+		line "the GYM"
 
-		para "LEADER in the"
-		line "mountain to train"
-		cont "with him!"
+		para "LEADER in the mountain to"
+		line "train with him!"
 		done
 
 	BlackBeltLauBeatenText:
@@ -93,22 +92,19 @@ ScenicBluff_MapScripts:
 		done
 
 	BlackBeltLauAfterText:
-		text "I still want to"
-		line "go, but he's"
-		cont "pretty scary."
+		text "I still want to go, but he's"
+		line "pretty scary."
 
-		para "I'll have to train"
-		line "more before I go"
-		cont "in there."
+		para "I'll have to train more"
+		line "before I go in there."
 		done
 
 	YoungsterWesleySeenText:
-		text "I'm looking for"
-		line "some new #MON!"
+		text "I'm looking for some new"
+		line "#MON!"
 
-		para "If we battle,"
-		line "maybe we can draw"
-		cont "them out!"
+		para "If we battle, maybe we can"
+		line "draw them out!"
 		done
 
 	YoungsterWesleyBeatenText:
@@ -118,15 +114,13 @@ ScenicBluff_MapScripts:
 		done
 
 	YoungsterWesleyAfterText:
-		text "I'm trying to"
-		line "collect as many"
-		cont "#MON as I can!"
+		text "I'm trying to collect as"
+		line "many #MON as I can!"
 		done
 
 	HikerReggieSeenText:
-		text "I feel good today,"
-		line "I might go all the"
-		cont "way to the top!"
+		text "I feel good today, I might"
+		line "go all the way to the top!"
 		done
 
 	HikerReggieBeatenText:
@@ -135,29 +129,26 @@ ScenicBluff_MapScripts:
 		done
 
 	HikerReggieAfterText:
-		text "I'll have to take"
-		line "a breather before"
-		cont "I get going again."
+		text "I'll have to take a"
+		line "breather before I get"
+		cont "going again."
 		done
 
 	ScenicBluffLassText:
-		text "I love watching"
-		line "the sea from here."
+		text "I love watching the sea"
+		line "from here."
 
-		para "In the evening,"
-		line "it's just so"
-		cont "beautiful!"
+		para "In the evening, it's just"
+		line "so beautiful!"
 		done
 
 	ScenicBluffBlueWaitText:
 		text "..."
 
-		para "I see why gramps"
-		line "came out all"
-		cont "this way."
+		para "I see why gramps came out"
+		line "all this way."
 
-		para "It's beautiful"
-		line "out here."
+		para "It's beautiful out here."
 		done
 
 	ScenicBluffBlueText:

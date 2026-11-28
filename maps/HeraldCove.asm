@@ -362,37 +362,34 @@ HeraldHouseSignScript:
 		step_end
 
 	OakTalksToPlayerText1:
-	text "Our lab and rooms"
-	line "should be up here."
+	text "Our lab and rooms should"
+	line "be up here."
 
-	para "Let's go and get"
-	line "settled in."
+	para "Let's go and get settled"
+	line "in."
 	done
 
 	EdwardShoutsOutText:
-	text "???: CAVENDISH!"
-	line "I knew I saw your"
-	cont "ship pull in!"
+	text "???: CAVENDISH! I knew I"
+	line "saw your ship pull in!"
 	done
 
 	EdwardAndOakText:
-	text "CAVENDISH: EDWARD!"
-	line "It's good to see"
-	cont "you!"
+	text "CAVENDISH: EDWARD! It's"
+	line "good to see you!"
 
-	para "How are things now"
-	line "that the islands"
-	cont "have reopened?"
+	para "How are things now that"
+	line "the islands have"
+	cont "reopened?"
 
-	para "EDWARD: Busier"
-	line "than I'm used to."
+	para "EDWARD: Busier than I'm"
+	line "used to."
 
 	para "With the BATTLE"
 	line "CONFERENCE openin'"
 
-	para "soon, there's been"
-	line "alot o' trainers"
-	cont "lookin' to enter."
+	para "soon, there's been alot o'"
+	line "trainers lookin' to enter."
 	done
 
 	EdwardTalksToPlayerText:
@@ -419,45 +416,39 @@ HeraldHouseSignScript:
 	done
 
 	OakTalksToPlayerText2:
-	text "CAVENDISH: EDWARD"
-	line "is the local GYM"
-	cont "LEADER."
+	text "CAVENDISH: EDWARD is the"
+	line "local GYM LEADER."
 
-	para "He's also sailed"
-	line "everywhere you can"
-	cont "around here, so"
+	para "He's also sailed everywhere"
+	line "you can around here, so"
 
-	para "he has a map that"
-	line "I asked him to get"
+	para "he has a map that I asked"
+	line "him to get"
 
-	para "me. We can worry"
-	line "about that later."
+	para "me. We can worry about"
+	line "that later."
 
 	para "For now, I've got"
-	line "something to show"
-	cont "you all! Let's go!"
+	line "something to show you all!"
+	cont "Let's go!"
 	done
 
 	FisherAskToSeeKrabbyText:
-		text "Hey kid, you're a"
-		line "trainer right?"
+		text "Hey kid, you're a trainer"
+		line "right?"
 
-		para "Do you have a"
-		line "#MON that's"
-		cont "called KRABBY?"
+		para "Do you have a #MON"
+		line "that's called KRABBY?"
 
-		para "I've been fishing"
-		line "all day, and I"
+		para "I've been fishing all day,"
+		line "and I"
 
-		para "can't seem to find"
-		line "any."
+		para "can't seem to find any."
 
-		para "I need to take"
-		line "a picture of one"
-		cont "for my daughter."
+		para "I need to take a picture"
+		line "of one for my daughter."
 
-		para "So, do you have"
-		line "one?"
+		para "So, do you have one?"
 		done
 
 	FisherAskToSeeKrabby2Text:
@@ -466,52 +457,46 @@ HeraldHouseSignScript:
 		done
 
 	DontHaveKrabbyText:
-		text "Ah, well that's a"
-		line "shame."
+		text "Ah, well that's a shame."
 
-		para "I'll be here if"
-		line "you find one!"
+		para "I'll be here if you find"
+		line "one!"
 		done
 
 	ThatsNotAKrabbyText:
-		text "Oh that's not what"
-		line "I need to see."
+		text "Oh that's not what I need"
+		line "to see."
 
-		para "I'll be here if"
-		line "you find one."
+		para "I'll be here if you find"
+		line "one."
 		done
 
 	FisherAfterOldRod:
-		text "How's that rod"
-		line "treating you?"
+		text "How's that rod treating"
+		line "you?"
 
-		para "Catch any big ones"
-		line "lately?"
+		para "Catch any big ones lately?"
 		done
 
 	ThatsAKrabbyText:
-		text "Perfect! That's"
-		line "just what I need!"
+		text "Perfect! That's just what"
+		line "I need!"
 
-		para "Thank you! Here,"
-		line "take this as a"
-		cont "thank you from me."
+		para "Thank you! Here, take this"
+		line "as a thank you from me."
 		done
 
 	ThanksForHelpingFisherText:
-		text "Thanks again for"
-		line "your help kid."
+		text "Thanks again for your help"
+		line "kid."
 
-		para "Now, go land the"
-		line "big one!"
+		para "Now, go land the big one!"
 		done
 
 	HeraldCoveLassText:
-		text "This beach is good"
-		line "to tan on. I enjoy"
-		cont "looking out at"
+		text "This beach is good to tan"
+		line "on. I enjoy looking out at"
 		cont "the ocean too!"
-
 		done
 
 	BerryMasterIntro:
@@ -544,11 +529,10 @@ HeraldHouseSignScript:
 		done
 
 	BerryMasterAfterIntro:
-		text "What? You want"
-		line "more?"
+		text "What? You want more?"
 
-		para "I can't offer any"
-		line "more right now."
+		para "I can't offer any more"
+		line "right now."
 
 		para "Come back later."
 		done
@@ -557,14 +541,13 @@ HeraldHouseSignScript:
 		text "THE BERRY MASTER"
 		line "(self-proclaimed)"
 
-		para "The bottom looks"
-		line "like it's been"
-		cont "scribbled on."
+		para "The bottom looks like it's"
+		line "been scribbled on."
 		done
 
 		DoesntNoticeSignText:
-		text "He doesn't seem to"
-		line "notice at all."
+		text "He doesn't seem to notice"
+		line "at all."
 		done
 
 	HeraldCoveSignText:
@@ -575,8 +558,7 @@ HeraldHouseSignScript:
 		done
 
 	HeraldLabSignText:
-		text "HERALD COVE"
-		line "RESEARCH LAB"
+		text "HERALD COVE RESEARCH LAB"
 		done
 
 	HeraldHouseSignText:
@@ -584,42 +566,37 @@ HeraldHouseSignScript:
 		done
 
 	HeraldCoveSailorText:
-		text "EDWARD's the best"
-		line "sailor to sail the"
-		cont "islands here."
+		text "EDWARD's the best sailor to"
+		line "sail the islands here."
 
-		para "He's charted out"
-		line "most of the maps"
-		cont "for it too."
+		para "He's charted out most of"
+		line "the maps for it too."
 
-		para "He's also met tons"
-		line "of #MON, so if"
+		para "He's also met tons of"
+		line "#MON, so if"
 
-		para "you challenge him,"
-		line "be ready."
+		para "you challenge him, be"
+		line "ready."
 
-		para "The GYM LEADERS"
-		line "here aren't like"
+		para "The GYM LEADERS here"
+		line "aren't like"
 
-		para "the ones in other"
-		line "regions."
+		para "the ones in other regions."
 		done
 
 		RocketShoutsText:
-		text "Alright, we got"
-		line "it! Let's get"
-		cont "out of here!"
+		text "Alright, we got it! Let's"
+		line "get out of here!"
 		done
 
 		RocketShoutsAtPlayer:
-		text "OW! Hey, watch it"
-		line "runt, or I'll..."
+		text "OW! Hey, watch it runt, or"
+		line "I'll..."
 		done
 
 		RocketWeHaveToGo:
-		text "Hey! Quit messing"
-		line "around! We have to"
-		cont "go now!"
+		text "Hey! Quit messing around!"
+		line "We have to go now!"
 		done
 
 		RocketWeHaveToGoPort:
@@ -633,14 +610,13 @@ HeraldHouseSignScript:
 		done
 
 		RocketTalksToRocket:
-		text "Alright fine, I'll"
-		line "be right behind"
-		cont "you."
+		text "Alright fine, I'll be right"
+		line "behind you."
 		done
 
 		RocketTalksToPlayer:
-		text "You're lucky today"
-		line "punk. Now scram!"
+		text "You're lucky today punk."
+		line "Now scram!"
 		done
 
 		OakTheyStoleTheMapText:

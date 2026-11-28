@@ -43,7 +43,7 @@ CheckMagikarpLength:
 	call PrintMagikarpLength
 	farcall StubbedTrainerRankings_MagikarpLength
 	ld hl, .MagikarpGuruMeasureText
-	call PrintText
+	call PrintOverworldText
 
 	; Did we beat the record?
 	ld hl, wMagikarpLength
@@ -308,7 +308,7 @@ MagikarpHouseSign:
 	ld [wMagikarpLength + 1], a
 	call PrintMagikarpLength
 	ld hl, .KarpGuruRecordText
-	call PrintText
+	call PrintOverworldText
 	ret
 
 .KarpGuruRecordText:

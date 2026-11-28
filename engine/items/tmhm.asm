@@ -240,6 +240,24 @@ TMHM_JoypadLoop:
 TMHM_ShowTMMoveDescription:
 	call TMHM_CheckHoveringOverCancel
 	jp nc, TMHM_ExitPocket
+	ld a, [wCurItem]
+	cp NUM_TMS + NUM_HMS + 1
+	jr nc, .clear_icon
+	push af
+	ld c, a
+	newfarcall GetNumberedTMHM
+	ld a, c
+	newfarcall DrawPackItemImage
+	pop af
+	jr .continue_description
+.clear_icon
+	newfarcall ClearPackItemImage
+	hlcoord 0, 12
+	lb bc, 4, SCREEN_WIDTH - 2
+	call Textbox
+	call CGBOnly_CopyTilemapAtOnce
+	jp TMHM_JoypadLoop
+.continue_description
 	hlcoord 0, 12
 	ld b, 4
 	ld c, SCREEN_WIDTH - 2
@@ -253,6 +271,7 @@ TMHM_ShowTMMoveDescription:
 	ld [wCurSpecies], a
 	hlcoord 1, 14
 	call PrintMoveDescription
+	newfarcall TryMenuDescriptionVWF
 	jp TMHM_JoypadLoop
 
 TMHM_ChooseTMorHM:
@@ -330,6 +349,7 @@ TMHM_ScrollPocket:
 	jp TMHM_ShowTMMoveDescription
 
 TMHM_DisplayPocketItems:
+	newfarcall ClearPackNameAttributes
 	ld a, [wBattleType]
 	cp BATTLETYPE_TUTORIAL
 	jp z, Tutorial_TMHMPocket

@@ -132,11 +132,11 @@ RuggedCliffTopSignText:
 	done
 
 RuggedCliffGrottoEntryText:
-	text "The forest seems"
-	line "to open up here."
+	text "The forest seems to open"
+	line "up here."
 
-	para "Would you like to"
-	line "step inside?"
+	para "Would you like to step"
+	line "inside?"
 	done
 
 RuggedCliffGiovanniDistracted:

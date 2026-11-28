@@ -100,11 +100,6 @@ LoadOverworldTilemap::
 	rst Bankswitch
 	call LoadMetatiles
 
-	ld a, "■"
-	hlcoord 0, 0
-	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
-	call ByteFill
-
 	ld a, [wTilesetAttributesBank]
 	rst Bankswitch
 	call LoadMetatileAttributes
@@ -1010,6 +1005,10 @@ MapTextbox::
 	ld a, b
 	rst Bankswitch
 
+	ld a, [wOverworldWeatherTransition]
+	push af
+	ld a, OVERWORLD_WEATHER_TRANSITION_ACTIVE
+	ld [wOverworldWeatherTransition], a
 	push hl
 	call SpeechTextbox
 	call SafeUpdateSprites
@@ -1017,6 +1016,8 @@ MapTextbox::
 	ldh [hOAMUpdate], a
 	call ApplyTilemap
 	pop hl
+	pop af
+	ld [wOverworldWeatherTransition], a
 	call PrintTextboxText
 	xor a
 	ldh [hOAMUpdate], a

@@ -377,12 +377,11 @@ MountainGymArenaEscort:
 		done
 
 	KenjiHealsAfter1st:
-		text "KENJI: Well done,"
-		line "have a short rest."
+		text "KENJI: Well done, have a"
+		line "short rest."
 
-		para "When you're ready,"
-		line "your next battle"
-		cont "will begin!"
+		para "When you're ready, your"
+		line "next battle will begin!"
 		done
 
 	Blaire2ndGymChallenge:
@@ -403,17 +402,16 @@ MountainGymArenaEscort:
 		done
 
 	Blaire2ndGymAfter:
-		text ". . . Fine. You"
-		line "win for now."
+		text ". . . Fine. You win for now."
 
-		para "But don't you get"
-		line "comfy. You should"
+		para "But don't you get comfy."
+		line "You should"
 
-		para "keep training hard"
-		line "so it feels right"
+		para "keep training hard so it"
+		line "feels right"
 
-		para "when I beat you."
-		line "See you around."
+		para "when I beat you. See you"
+		line "around."
 		done
 
 	Harrison2ndGymChallenge:
@@ -440,30 +438,27 @@ MountainGymArenaEscort:
 		done
 
 	Harrison2ndGymAfter:
-		text "Guess I have some"
-		line "training to do."
+		text "Guess I have some training"
+		line "to do."
 
-		para "I'll get going,"
-		line "maybe I'll see you"
-		cont "around. See ya!"
+		para "I'll get going, maybe I'll"
+		line "see you around. See ya!"
 		done
 
 	KenjiHealsAfter2nd:
-		text "KENJI: Very good!"
-		line "Have a short rest."
+		text "KENJI: Very good! Have a"
+		line "short rest."
 
-		para "When you're ready,"
-		line "your next battle"
-		cont "will begin!"
+		para "When you're ready, your"
+		line "next battle will begin!"
 		done
 
 	BlackBelt2ndGymChallenge:
-		text "I'm glad I get to"
-		line "battle with you."
+		text "I'm glad I get to battle"
+		line "with you."
 
 		para "You are a worthy"
-		line "opponent, so let"
-		cont "us begin!"
+		line "opponent, so let us begin!"
 		done
 
 	BlackBeltGymWinText:
@@ -471,39 +466,35 @@ MountainGymArenaEscort:
 		done
 
 	BlackBelt2ndGymAfter:
-		text "I can see how you"
-		line "made it this far."
+		text "I can see how you made it"
+		line "this far."
 
-		para "I'll be rooting"
-		line "for you to go"
-		cont "all the way!"
+		para "I'll be rooting for you to"
+		line "go all the way!"
 		done
 
 	KenjiHealsAfter3rd:
-		text "KENJI: Great job!"
-		line "Have a short rest."
+		text "KENJI: Great job! Have a"
+		line "short rest."
 
-		para "When you're ready,"
-		line "your next battle"
-		cont "will begin!"
+		para "When you're ready, your"
+		line "next battle will begin!"
 		done
 
 	KenjiReadyforGymFight:
-		text "It is not often"
-		line "that someone goes"
-		cont "undefeated here."
+		text "It is not often that"
+		line "someone goes undefeated"
+		cont "here."
 
-		para "I am KENJI, the"
-		line "martial arts"
+		para "I am KENJI, the martial"
+		line "arts"
 
-		para "master on these"
-		line "islands."
+		para "master on these islands."
 
-		para "I have trained my"
-		line "entire life."
+		para "I have trained my entire"
+		line "life."
 
-		para "I will not lose."
-		line "Lets go."
+		para "I will not lose. Lets go."
 		done
 
 	KenjiGymBattleWin:
@@ -518,23 +509,20 @@ MountainGymArenaEscort:
 		done
 
 	KenjiBeatenText:
-		text "Congratulations!"
-		line "You are the clear"
-		cont "winner here."
+		text "Congratulations! You are"
+		line "the clear winner here."
 
-		para "It was no contest"
-		line "at all!"
+		para "It was no contest at all!"
 		done
 
 	KenjiFightOverText:
-		text "You will do well"
-		line "as you continue"
+		text "You will do well as you"
+		line "continue"
 
-		para "to obtain more"
-		line "badges."
+		para "to obtain more badges."
 
-		para "I wish you the"
-		line "best of luck!"
+		para "I wish you the best of"
+		line "luck!"
 		done
 
 MountainGymArena_MapEvents:

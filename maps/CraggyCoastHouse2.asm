@@ -10,20 +10,19 @@ CraggyCoastHouse2SailorScript:
 	jumptextfaceplayer CraggyCoasthouse2SailorText
 
 CraggyCoasthouse2SailorText:
-	text "I saw a massive"
-	line "meteor fall on an"
+	text "I saw a massive meteor fall"
+	line "on an"
 
-	para "island far away to"
-	line "the east."
+	para "island far away to the"
+	line "east."
 
-	para "Ever since it came"
-	line "down, storms have"
+	para "Ever since it came down,"
+	line "storms have"
 
-	para "become very common"
-	line "here."
+	para "become very common here."
 
-	para "I wonder what is"
-	line "in that meteor."
+	para "I wonder what is in that"
+	line "meteor."
 	done
 
 CraggyCoastHouse2_MapEvents:

@@ -34,29 +34,26 @@ RuggedCliffHousePokefanM:
 	end
 
 	RuggedHousePeacefulText:
-		text "I like living out"
-		line "here. It's just"
-		cont "so peaceful."
+		text "I like living out here. It's"
+		line "just so peaceful."
 		done
 
 	RuggedHouseBerryBox:
-		text "Oh, thats my BERRY"
-		line "BOX! You brought"
-		cont "it to me?"
+		text "Oh, thats my BERRY BOX!"
+		line "You brought it to me?"
 
-		para "I know that was a"
-		line "long walk here."
+		para "I know that was a long walk"
+		line "here."
 
-		para "Take this as my"
-		line "thanks!"
+		para "Take this as my thanks!"
 		done
 
 	RuggedHouseThanks:
-		text "Ah, BERRIES and"
-		line "a great view."
+		text "Ah, BERRIES and a great"
+		line "view."
 
-		para "What could be"
-		line "better than that?"
+		para "What could be better than"
+		line "that?"
 		done
 
 RuggedCliffHouse_MapEvents:

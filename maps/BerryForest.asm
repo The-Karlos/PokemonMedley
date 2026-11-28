@@ -80,11 +80,10 @@ BerryForestMasterSignScript:
 	jumptext BerryForestMasterSignText
 
 BreederDawnSeenText:
-	text "I came out here"
-	line "because I heard"
+	text "I came out here because I"
+	line "heard"
 
-	para "about some rare"
-	line "#MON!"
+	para "about some rare #MON!"
 	done
 
 BreederDawnBeatenText:
@@ -93,21 +92,18 @@ BreederDawnBeatenText:
 	done
 
 BreederDawnAfterText:
-	text "I heard that"
-	line "APPLIN was out"
-	cont "here somewhere."
+	text "I heard that APPLIN was"
+	line "out here somewhere."
 
-	para "I haven't seen one"
-	line "yet though..."
+	para "I haven't seen one yet"
+	line "though..."
 	done
 
 BugManiacEdwinSeenText:
-	text "I've been waiting"
-	line "for a long time"
-	cont "here."
+	text "I've been waiting for a"
+	line "long time here."
 
-	para "Where are all of"
-	line "the bugs?!"
+	para "Where are all of the bugs?!"
 	done
 
 BugManiacEdwinBeatenText:
@@ -115,22 +111,18 @@ BugManiacEdwinBeatenText:
 	done
 
 BugManiacEdwinAfterText:
-	text "What? You're"
-	line "telling me there's"
-	cont "no bugs out here?"
+	text "What? You're telling me"
+	line "there's no bugs out here?"
 
-	para "What kind of"
-	line "forest has no"
-	cont "bugs??"
+	para "What kind of forest has"
+	line "no bugs??"
 	done
 
 GardenerLilySeenText:
-	text "I came out here to"
-	line "meet the BERRY"
-	cont "MASTER!"
+	text "I came out here to meet"
+	line "the BERRY MASTER!"
 
-	para "You should come"
-	line "too!"
+	para "You should come too!"
 	done
 
 GardenerLilyBeatenText:
@@ -139,35 +131,31 @@ GardenerLilyBeatenText:
 	done
 
 GardenerLilyAfterText:
-	text "I heard that the"
-	line "BERRY MASTER has"
+	text "I heard that the BERRY"
+	line "MASTER has"
 
-	para "brothers all over"
-	line "the islands."
+	para "brothers all over the"
+	line "islands."
 
-	para "I wonder where"
-	line "they all are."
+	para "I wonder where they all"
+	line "are."
 	done
 
 BerryForestLassText:
-	text "This forest is"
-	line "bigger than I"
-	cont "thought..."
+	text "This forest is bigger than"
+	line "I thought..."
 
-	para "I might be a bit"
-	line "lost..."
+	para "I might be a bit lost..."
 	done
 
 BerryForestSignText:
 	text "BERRY FOREST"
 
-	para "Please take your"
-	line "trash!"
+	para "Please take your trash!"
 	done
 
 BerryForestMasterSignText:
-	text "BERRY MASTER's"
-	line "HOUSE"
+	text "BERRY MASTER's HOUSE"
 	done
 
 

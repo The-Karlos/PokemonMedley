@@ -10,8 +10,7 @@ GlacierPointHouse2ResidentScript:
 	jumptextfaceplayer GlacierPointHouse2ResidentText
 
 GlacierPointHouse2ResidentText:
-	text "I have never seen"
-	line "it melt."
+	text "I have never seen it melt."
 	done
 
 GlacierPointHouse2_MapEvents:

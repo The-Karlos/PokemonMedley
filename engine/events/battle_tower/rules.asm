@@ -60,7 +60,7 @@ ExcuseMeYoureNotReadyText:
 
 BattleTower_PleaseReturnWhenReady:
 	ld hl, .BattleTowerReturnWhenReadyText
-	call PrintText
+	call PrintOverworldText
 	ret
 
 .BattleTowerReturnWhenReadyText:
@@ -160,7 +160,7 @@ BattleTower_ExecuteJumptable:
 	push de
 	call .GetTextPointers
 	call .LoadTextPointer
-	call PrintText
+	call PrintOverworldText
 	pop de
 	ret
 
@@ -173,7 +173,7 @@ BattleTower_ExecuteJumptable:
 	add hl, bc
 	add hl, bc
 	call .LoadTextPointer
-	call PrintText
+	call PrintOverworldText
 	pop bc
 	ret
 

@@ -54,14 +54,14 @@ NPCTrade::
 	call TradeFlagAction
 
 	ld hl, NPCTradeCableText
-	call PrintText
+	call PrintOverworldText
 
 	call DoNPCTrade
 	call .TradeAnimation
 	call GetTradeMonNames
 
 	ld hl, TradedForText
-	call PrintText
+	call PrintOverworldText
 
 	call RestartMapMusic
 
@@ -426,7 +426,7 @@ PrintTradeText:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
-	call PrintText
+	call PrintOverworldText
 	ret
 
 TradeTexts:
@@ -464,14 +464,7 @@ NPCTradeCableText:
 TradedForText:
 	; traded givemon for getmon
 	text_far Text_NPCTraded
-	text_asm
-	ld de, MUSIC_NONE
-	call PlayMusic
-	call DelayFrame
-	ld hl, .done
-	ret
-
-.done
+	text_stop_music
 	text_far _NPCTradeFanfareText
 	text_end
 

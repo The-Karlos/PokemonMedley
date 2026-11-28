@@ -1056,7 +1056,7 @@ _GetCursorMon:
 	xor a
 	ldh [rVBK], a
 	ld hl, wBillsPC_ItemVWF
-	ld bc, 10 tiles
+	ld bc, 11 tiles
 	xor a
 	push hl
 	call ByteFill
@@ -1064,7 +1064,7 @@ _GetCursorMon:
 	ld de, wStringBuffer1
 	call GetMonItemUnlessCursor
 	push af
-	call nz, PlaceVWFString
+	call nz, BillsPC_PlaceItemName
 	call DelayFrame
 
 	ld a, 1
@@ -2186,6 +2186,48 @@ BillsPC_ReturnFromTransistion:
 	call ExitMenu
 	jp BillsPC_RestoreUI
 
+BillsPC_PlaceItemName:
+; Render at most ten tiles, with an ellipsis if the item name is too wide.
+	ld c, 0
+	push de
+.measure
+	ld a, [de]
+	newfarcall _GetNextFont5VWFLength
+	jr nz, .measure
+	pop de
+	ld b, 10 * 8
+	ld a, c
+	cp b
+	jr c, .fits
+	jr z, .fits
+	ld b, 10 * 8 - 3 * 4
+.fits
+	ld c, 0
+.loop
+	ld a, [de]
+	cp "@"
+	ret z
+	push bc
+	newfarcall _GetNextFont5VWFLength
+	dec de
+	ld a, c
+	pop bc
+	cp b
+	jr c, .place
+	jr z, .place
+	ld b, 3
+.ellipsis
+	ld a, "."
+	newfarcall PlaceNextFont5VWFChar
+	dec de
+	dec b
+	jr nz, .ellipsis
+	ret
+.place
+	ld a, [de]
+	newfarcall PlaceNextFont5VWFChar
+	jr .loop
+
 GetMonItemUnlessCursor:
 ; Returns mon item unless the cursor is holding it. Returns z if cursor held.
 	push de
@@ -2253,7 +2295,7 @@ BillsPC_ReadMail:
 	ld [wCurPartyMon], a
 	call BillsPC_PrepareTransistion
 	newfarcall ReadPartyMonMail
-	jr BillsPC_ReturnFromTransistion
+	jp BillsPC_ReturnFromTransistion
 
 BillsPC_MoveItem:
 ; Pick up item for movement.
@@ -2278,13 +2320,13 @@ BillsPC_MoveItem:
 	call GetItemName
 
 	ld hl, wBillsPC_ItemVWF
-	ld bc, 10 tiles
+	ld bc, 11 tiles
 	xor a
 	push hl
 	call ByteFill
 	pop hl
 	ld de, wStringBuffer1
-	call PlaceVWFString
+	call BillsPC_PlaceItemName
 	lb bc, 0, -1
 	jr .got_cursor_item
 

@@ -131,12 +131,14 @@ wUnusedScriptByte:: db
 
 wMapTimeOfDay:: db
 
-	ds 3
+wOverworldParticleWeather:: db
+wOverworldWeatherMenu:: db
+wOverworldWeatherTransition:: db
 
 wPrinterConnectionOpen:: db
 wPrinterOpcode:: db
 
-	ds 1
+wOverworldWeatherFrameBank:: db
 
 wDisableTextAcceleration:: db
 wPrevLandmark:: db
@@ -1012,6 +1014,7 @@ wBillsPC_Blank2bppTiles::
 ; Since we need GDMA for fast blank copy, reserve blank tiles here.
 	ds 4 tiles
 wBillsPC_ItemVWF:: ds 10 tiles
+wBillsPC_ItemVWFGuard:: ds 1 tiles
 
 
 SECTION UNION "Overworld Map", WRAM0
@@ -1873,7 +1876,7 @@ wGBPrinterBrightness::
 ;   darkest:  $7F
 	db
 wOptions2::
-; bit 1: menu account off/on
+; bit 0: menu clock off/on
 	db
 	ds 2
 wOptionsEnd::
@@ -3708,6 +3711,24 @@ NEXTU
 w6_d000:: ds $1000
 ENDU
 
+SECTION "Overworld VWF", WRAMX, BANK[2], ALIGN[4]
+
+wOverworldVWFText:: ds 256
+wOverworldVWFTiles:: ds (2 * TEXTBOX_INNERW + 1) tiles
+wOverworldVWFTextBank:: db
+wOverworldVWFLine:: db
+wOverworldVWFPreviousBank:: db
+wOverworldVWFSourceBank:: db
+wOverworldVWFRamAddress:: dw
+wOverworldVWFNumberFlags:: db
+wOverworldVWFNumberBytes:: ds 7
+wOverworldVWFNumberText:: ds 16
+wOverworldVWFDotsCount:: db
+wOverworldVWFFarDepth:: db
+wOverworldVWFFarBank:: db
+wOverworldVWFFarReturn:: dw
+wOverworldVWFFarStack:: ds 3 * 4
+wStatsScreenFrontpicTileCount:: db
 
 SECTION "Stack RAM", WRAMX
 

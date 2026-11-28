@@ -361,7 +361,17 @@ Menu_WasButtonPressed:
 	call JoyTextDelay
 	call GetMenuJoypad
 	and a
-	ret z
+	jr nz, .pressed
+	ld a, [wOverworldWeatherMenu]
+	cp 1
+	jr z, .wait_weather
+	xor a
+	ret
+.wait_weather
+	newfarcall DelayFrameWithOverworldWeather
+	xor a
+	ret
+.pressed
 	vc_hook Forbid_printing_photo_studio
 	scf
 	vc_hook Forbid_printing_PC_Box

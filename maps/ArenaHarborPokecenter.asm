@@ -17,8 +17,9 @@ ArenaHarborPokecenterBookshelfScript:
 	jumptext HeraldPCBookshelfText
 
 ArenaHarborPokecenterVisitorText:
-	text "Trainers come from"
-	line "all over to"
+	text "Trainers come from all"
+	line "over to"
+
 	para "compete."
 	done
 

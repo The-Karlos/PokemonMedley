@@ -78,54 +78,49 @@ MountainCaveGymScript:
 	step_end
 
 	KenjiWelcomesPlayerText:
-		text "Welcome to my GYM!"
-		line "My name is KENJI,"
+		text "Welcome to my GYM! My name"
+		line "is KENJI,"
 
-		para "are you prepared"
-		line "for my challenge?"
+		para "are you prepared for my"
+		line "challenge?"
 		done
 
 	KenjiNotReady:
-		text "Ah, then return"
-		line "when you are"
-		cont "more prepared!"
+		text "Ah, then return when you"
+		line "are more prepared!"
 		done
 
 	KenjiLeadsPlayerIntoGym:
-		text "Excellent. Follow"
-		line "me."
+		text "Excellent. Follow me."
 		done
 
 	KenjiTellsPlayerRules:
-		text "The rules are"
-		line "simple."
+		text "The rules are simple."
 
-		para "I am hosting a"
-		line "tournament here,"
+		para "I am hosting a tournament"
+		line "here,"
 
-		para "and the one that"
-		line "makes it to the"
-		cont "end will fight me."
+		para "and the one that makes it"
+		line "to the end will fight me."
 
-		para "You are free to"
-		line "leave at any time,"
+		para "You are free to leave at"
+		line "any time,"
 
-		para "but you will have"
-		line "to start over if"
+		para "but you will have to start"
+		line "over if"
 
-		para "you do. Sound"
-		line "good? Let's go!"
+		para "you do. Sound good? Let's"
+		line "go!"
 		done
 
 	KenjiFightEndedText:
-		text "You will do well"
-		line "as you continue"
+		text "You will do well as you"
+		line "continue"
 
-		para "to obtain more"
-		line "badges."
+		para "to obtain more badges."
 
-		para "I wish you the"
-		line "best of luck!"
+		para "I wish you the best of"
+		line "luck!"
 		done
 
 MountainGym_MapEvents:

@@ -137,6 +137,17 @@ MACRO text_far
 	db BANK(\1)
 ENDM
 
+	const TX_SOUND_WAIT ; $17
+MACRO text_sound_wait
+	db TX_SOUND_WAIT
+	dw \1
+ENDM
+
+	const TX_STOP_MUSIC ; $18
+MACRO text_stop_music
+	db TX_STOP_MUSIC
+ENDM
+
 DEF NUM_TEXT_CMDS EQU const_value
 
 	const_next $50

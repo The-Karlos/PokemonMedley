@@ -241,13 +241,11 @@ CraggyBeach_MapScripts:
 
 
 	SailorTuckerSeenText:
-		text "I've been cooped"
-		line "up on a ship for"
-		cont "too long."
+		text "I've been cooped up on a"
+		line "ship for too long."
 
-		para "How about you help"
-		line "me blow off some"
-		cont "steam?"
+		para "How about you help me blow"
+		line "off some steam?"
 		done
 
 	SailorTuckerBeatenText:
@@ -256,24 +254,23 @@ CraggyBeach_MapScripts:
 		done
 
 	SailorTuckerAfterText:
-		text "It's really good"
-		line "to get away from"
-		cont "the sea sometimes."
+		text "It's really good to get"
+		line "away from the sea"
+		cont "sometimes."
 
-		para "But I still like"
-		line "the salty air,"
+		para "But I still like the salty"
+		line "air,"
 
-		para "so the beach is"
-		line "the perfect spot"
-		cont "for me!"
+		para "so the beach is the"
+		line "perfect spot for me!"
 		done
 
 	YoungsterAllenSeenText:
-		text "There's a lot of"
-		line "tourists here now."
+		text "There's a lot of tourists"
+		line "here now."
 
-		para "I just want some"
-		line "peace and quiet."
+		para "I just want some peace"
+		line "and quiet."
 		done
 
 	YoungsterAllenBeatenText:
@@ -282,17 +279,14 @@ CraggyBeach_MapScripts:
 		done
 
 	YoungsterAllenAfterText:
-		text "I think I'll just"
-		line "stay here."
+		text "I think I'll just stay here."
 
-		para "It's quieter by"
-		line "the trees."
+		para "It's quieter by the trees."
 		done
 
 	LassNicoleSeenText:
-		text "I heard the salty"
-		line "air here makes you"
-		cont "happier!"
+		text "I heard the salty air here"
+		line "makes you happier!"
 		done
 
 	LassNicoleBeatenText:
@@ -301,15 +295,13 @@ CraggyBeach_MapScripts:
 		done
 
 	LassNicoleAfterText:
-		text "I think I'm going"
-		line "to recover on the"
-		cont "beach."
+		text "I think I'm going to"
+		line "recover on the beach."
 		done
 
 	YoungsterDanny2SeenText:
-		text "Hey, remember me?"
-		line "I signed up like I"
-		cont "said I would!"
+		text "Hey, remember me? I signed"
+		line "up like I said I would!"
 
 		para "How about another"
 		line "practice battle?"
@@ -321,41 +313,37 @@ CraggyBeach_MapScripts:
 		done
 
 	YoungsterDanny2AfterText:
-		text "I thought I got a"
-		line "bit stronger, but"
+		text "I thought I got a bit"
+		line "stronger, but"
 
-		para "I'm still catching"
-		line "up to you! I'll"
+		para "I'm still catching up to"
+		line "you! I'll"
 
 		para "just have to keep"
 		line "training."
 
-		para "I'll see you again"
-		line "soon!"
+		para "I'll see you again soon!"
 		done
 
 	Rocket2TalksToRocket1Text:
-		text "We have the map,"
-		line "but our boat is"
-		cont "late."
+		text "We have the map, but our"
+		line "boat is late."
 		done
 
 	Rocket1TalksToRocket2Text:
-		text "It's fine, I made"
-		line "a copy. Now we"
-		cont "just have to..."
+		text "It's fine, I made a copy."
+		line "Now we just have to..."
 		done
 
 	RockerCornersPlayerText:
-		text "I thought we told"
-		line "you to get lost,"
-		cont "punk."
+		text "I thought we told you to"
+		line "get lost, punk."
 
-		para "Since you can't"
-		line "listen, now we"
+		para "Since you can't listen, now"
+		line "we"
 
-		para "have to teach you"
-		line "a lesson."
+		para "have to teach you a"
+		line "lesson."
 		done
 
 	OakandPlayerFightRocketsText:
@@ -376,16 +364,14 @@ CraggyBeach_MapScripts:
 		done
 
 	RocketsEscapeText:
-		text "Agh, they're kinda"
-		line "strong. We should"
-		cont "get out of here!"
+		text "Agh, they're kinda strong."
+		line "We should get out of here!"
 
-		para "Take the stupid"
-		line "map, we don't need"
-		cont "it anymore now."
+		para "Take the stupid map, we"
+		line "don't need it anymore now."
 
-		para "You'll regret"
-		line "messing with us."
+		para "You'll regret messing with"
+		line "us."
 		done
 
 	OakTellsPlayer2ndBadge:
@@ -416,71 +402,68 @@ CraggyBeach_MapScripts:
 		done
 
 	BeachYoungsterText:
-		text "I love the beach."
-		line "It's the first"
+		text "I love the beach. It's the"
+		line "first"
 
-		para "place I came when"
-		line "we left the boat!"
+		para "place I came when we left"
+		line "the boat!"
 		done
 
 	BeachLass2Text:
-		text "The water is just"
-		line "warm enough!"
+		text "The water is just warm"
+		line "enough!"
 
-		para "I love splashing"
-		line "around!"
+		para "I love splashing around!"
 		done
 
 	BeachCooltrainerF1Text:
-		text "The rocks here are"
-		line "really shady."
+		text "The rocks here are really"
+		line "shady."
 
-		para "They're perfect"
-		line "for a break from"
-		cont "the sand and sun."
+		para "They're perfect for a"
+		line "break from the sand and"
+		cont "sun."
 		done
 
 	BeachLass3Text:
-		text "There sure are a"
-		line "lot of tourists"
-		cont "here now..."
+		text "There sure are a lot of"
+		line "tourists here now..."
 
-		para "I'll just stay"
-		line "away from the big"
+		para "I'll just stay away from"
+		line "the big"
 
-		para "beach until they"
-		line "all go away."
+		para "beach until they all go"
+		line "away."
 		done
 
 	BeachCooltrainerF2Text:
-		text "It's too hot to"
-		line "get a tan, so I'll"
+		text "It's too hot to get a tan,"
+		line "so I'll"
 
-		para "just stick my toes"
-		line "in the water."
+		para "just stick my toes in the"
+		line "water."
 		done
 
 	BeachFisherText:
-		text "These tourists"
-		line "keep stirring up"
-		cont "the waters!"
+		text "These tourists keep"
+		line "stirring up the waters!"
 
-		para "I haven't caught"
-		line "a thing since that"
+		para "I haven't caught a thing"
+		line "since that"
 
 		para "BATTLE CONFERENCE"
 		line "started here."
 
-		para "I can't wait for"
-		line "it to be over."
+		para "I can't wait for it to be"
+		line "over."
 		done
 
 	CraggyBeachGrottoEntryText:
-		text "The rock seems to"
-		line "have an opening."
+		text "The rock seems to have an"
+		line "opening."
 
-		para "Would you like to"
-		line "step inside?"
+		para "Would you like to step"
+		line "inside?"
 		done
 
 	CraggyBeachSignText:
@@ -491,9 +474,8 @@ CraggyBeach_MapScripts:
 		done
 
 	CraggyBeachTrashSignText:
-		text "Please do not"
-		line "litter on the"
-		cont "beach!"
+		text "Please do not litter on"
+		line "the beach!"
 		done
 
 CraggyBeach_MapEvents:

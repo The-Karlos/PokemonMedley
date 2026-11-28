@@ -114,6 +114,7 @@ PokemonActionSubmenu:
 	hlcoord 1, 15
 	lb bc, 2, 18
 	call ClearBox
+	newfarcall ClearPartyMenuPromptVWFAttributes
 	farcall MonSubmenu
 	call GetCurNickname
 	ld a, [wMenuSelection]
@@ -206,8 +207,11 @@ GiveTakePartyMonItem:
 
 	ld hl, GiveTakeItemMenuData
 	call LoadMenuHeader
-	call VerticalMenu
+	call PartyItemMailVerticalMenu
 	call ExitMenu
+	push af
+	call CGBOnly_CopyTilemapAtOnce
+	pop af
 	jr c, .cancel
 
 	call GetCurNickname
@@ -444,6 +448,30 @@ GiveTakeItemMenuData:
 	db "GIVE@"
 	db "TAKE@"
 
+PartyItemMailVerticalMenu:
+	xor a
+	ldh [hBGMapMode], a
+	call MenuBox
+	call UpdateSprites
+	call PlaceVerticalMenuItems
+	newfarcall RenderPartyItemMailMenuVWF
+	call ApplyTilemap
+	call CopyMenuData
+	ld a, [wMenuDataFlags]
+	bit STATICMENU_CURSOR_F, a
+	jr z, .cancel
+	call InitVerticalMenuCursor
+	call StaticMenuJoypad
+	call MenuClickSound
+	bit B_BUTTON_F, a
+	jr z, .okay
+.cancel
+	scf
+	ret
+.okay
+	and a
+	ret
+
 PokemonSwapItemText:
 	text_far _PokemonSwapItemText
 	text_end
@@ -546,8 +574,11 @@ MonMailAction:
 ; Show the READ/TAKE/QUIT menu.
 	ld hl, .MenuHeader
 	call LoadMenuHeader
-	call VerticalMenu
+	call PartyItemMailVerticalMenu
 	call ExitMenu
+	push af
+	call CGBOnly_CopyTilemapAtOnce
+	pop af
 
 ; Interpret the menu.
 	ld a, $3

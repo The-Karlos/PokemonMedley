@@ -303,17 +303,16 @@ HeraldBayGrottoEntryScript:
 		done
 
 	HeraldBayPercyTextNoEdward:
-		text "Oh, you haven't"
-		line "seen EDWARD"
-		cont "either? I guess we"
-		para "both just got a"
-		line "bit carried away"
-		cont "then."
-		para "Ha ha ha!"
-		line "Well, we should"
-		para "probably go get"
-		line "that map. I'll see"
-		cont "you around!"
+		text "Oh, you haven't seen"
+		line "EDWARD either? I guess we"
+
+		para "both just got a bit"
+		line "carried away then."
+
+		para "Ha ha ha! Well, we should"
+
+		para "probably go get that map."
+		line "I'll see you around!"
 		done
 
 	HeraldBayPercyTextAlreadyMet:
@@ -335,87 +334,84 @@ HeraldBayGrottoEntryScript:
 
 
 	HeraldBayEdwardText1:
-		text "Ah, yer' all here"
-		line "then. Good. This"
-		cont "is the map that I"
-		para "found for PROF."
-		line "CAVENDISH. I don't"
-		cont "know what it is,"
-		para "but it was a pain"
-		line "to find, so take"
-		cont "good care of it."
+		text "Ah, yer' all here then."
+		line "Good. This is the map that"
+		cont "I"
+
+		para "found for PROF. CAVENDISH."
+		line "I don't know what it is,"
+
+		para "but it was a pain to find,"
+		line "so take good care of it."
 		done
 
 	HeraldBayBlaireText1:
-		text "Good, I've been"
-		line "hearing PROF."
-		cont "CAVENDISH talk"
-		para "about this, and"
-		line "I'm excited to see"
-		cont "what it is."
+		text "Good, I've been hearing"
+		line "PROF. CAVENDISH talk"
+
+		para "about this, and I'm excited"
+		line "to see what it is."
 		done
 
 	HeraldBayPercyTextMap:
-		text "It's all sealed up"
-		line "too, whoever did"
-		cont "this didn't want"
-		para "anyone else to"
-		line "read it. I'll take"
-		cont "it, and run it"
-		para "back to the"
-		line "professor!"
+		text "It's all sealed up too,"
+		line "whoever did this didn't"
+		cont "want"
+
+		para "anyone else to read it. I'll"
+		line "take it, and run it"
+
+		para "back to the professor!"
 		done
 
 	PercyGetsMapText:
-		text "PERCY got"
-		line "SEALED MAP!"
+		text "PERCY got SEALED MAP!"
 		done
 
 	HeraldBayEdwardText2:
-		text "One more thing,"
-		line "while you three"
-		cont "are here. I want"
-		para "you all to sign"
-		line "up for the MONEGO"
-		cont "CONFERENCE."
-		para "I think you all"
-		line "would be good"
-		cont "trainers, and I've"
-		para "already spoken"
-		line "with PROF."
-		cont "CAVENDISH about it"
-		para "too. It'll help"
-		line "you all get more"
-		cont "familiar with"
-		cont "MONEGO too."
+		text "One more thing, while you"
+		line "three are here. I want"
+
+		para "you all to sign up for the"
+		line "MONEGO CONFERENCE."
+
+		para "I think you all would be"
+		line "good trainers, and I've"
+
+		para "already spoken with PROF."
+		line "CAVENDISH about it"
+
+		para "too. It'll help you all get"
+		line "more familiar with MONEGO"
+		cont "too."
 		done
 
 	HeraldBayPercyText2:
-		text "That sound's"
-		line "awesome! I would"
-		para "love to travel"
-		line "and see the world!"
+		text "That sound's awesome! I"
+		line "would"
+
+		para "love to travel and see the"
+		line "world!"
 		done
 
 	HeraldBayBlaireText2:
-		text "It does seem like"
-		line "a good idea."
-		para "Getting stronger"
-		line "should help our"
-		cont "research too, as"
-		para "strong #MON"
-		line "require strong"
-		cont "trainers to battle"
+		text "It does seem like a good"
+		line "idea."
+
+		para "Getting stronger should"
+		line "help our research too, as"
+
+		para "strong #MON require"
+		line "strong trainers to battle"
 		cont "them."
 		done
 
 	HeraldBayEdwardText3:
-		text "Well, go on then."
-		line "I'll be your first"
-		cont "GYM LEADER, so"
-		para "I'll be waiting"
-		line "here for you once"
-		cont "you get signed up."
+		text "Well, go on then. I'll be"
+		line "your first GYM LEADER, so"
+
+		para "I'll be waiting here for you"
+		line "once you get signed up."
 		done
 
 	HeraldBayBlaireText3:
@@ -428,12 +424,11 @@ HeraldBayGrottoEntryScript:
 		done
 
 	SurvivalistPerrySeenText:
-		text "I heard there were"
-		line "some mountains"
-		cont "around here."
+		text "I heard there were some"
+		line "mountains around here."
 
-		para "I'm looking to set"
-		line "up camp there!"
+		para "I'm looking to set up camp"
+		line "there!"
 		done
 
 	SurvivalistPerryBeatenText:
@@ -441,15 +436,13 @@ HeraldBayGrottoEntryScript:
 		done
 
 	SurvivalistPerryAfterText:
-		text "You know, what I"
-		line "really need is a"
-		cont "map..."
+		text "You know, what I really"
+		line "need is a map..."
 		done
 
 	LassLaneySeenText:
-		text "Hi! I like skirts!"
-		line "They're comfy and"
-		cont "easy to wear!"
+		text "Hi! I like skirts! They're"
+		line "comfy and easy to wear!"
 		done
 
 	LassLaneyBeatenText:
@@ -457,8 +450,7 @@ HeraldBayGrottoEntryScript:
 		done
 
 	LassLaneyAfterText:
-		text "You should try a"
-		line "skirt too!"
+		text "You should try a skirt too!"
 		done
 
 	HeraldBaySignText:
@@ -466,11 +458,11 @@ HeraldBayGrottoEntryScript:
 		done
 
 	HeraldBayGrottoEntryText:
-		text "The forest seems"
-		line "to open up here."
+		text "The forest seems to open"
+		line "up here."
 
-		para "Would you like to"
-		line "step inside?"
+		para "Would you like to step"
+		line "inside?"
 		done
 
 	CavendishAfterGymCallText:
@@ -494,23 +486,19 @@ HeraldBayGrottoEntryScript:
 		done
 
 	HeraldBayEdwardLetsGoText:
-		text "Alright, hop in"
-		line "my boat. We'll row"
-		cont "to my island"
+		text "Alright, hop in my boat."
+		line "We'll row to my island"
 		cont "first. Hang on!"
 		done
 
 	HeraldBayEdwardComeBackText:
-		text "No? Get ready and"
-		line "come back. I'll"
-		cont "wait right here."
+		text "No? Get ready and come"
+		line "back. I'll wait right here."
 		done
 
 	HeraldBayEdwardFightOverText:
-		text "You did well"
-		line "against me! I have"
-		cont "high hopes"
-		cont "for you!"
+		text "You did well against me! I"
+		line "have high hopes for you!"
 		done
 
 HeraldBay_MapEvents:

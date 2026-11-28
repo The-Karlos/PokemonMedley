@@ -185,6 +185,10 @@ MobileTextBorder::
 
 BattleTextbox::
 ; Open a textbox and print text at hl.
+	ldh a, [hROMBank]
+	ld b, a
+	newfarcall TryBattleVWFTextbox
+	ret c
 	push hl
 	call SpeechTextbox
 	call MobileTextBorder

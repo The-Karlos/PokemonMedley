@@ -113,14 +113,7 @@ PokeGear:
 
 Pokegear_LoadGFX:
 	call ClearVBank1
-	ld hl, TownMapGFX
-	ld de, vTiles2
-	ld a, BANK(TownMapGFX)
-	call FarDecompress
-	ld hl, PokegearGFX
-	ld de, vTiles2 tile $30
-	ld a, BANK(PokegearGFX)
-	call FarDecompress
+	call LoadPokegearBackgroundGFX
 	ld hl, PokegearSpritesGFX
 	ld de, vTiles0
 	ld a, BANK(PokegearSpritesGFX)
@@ -261,6 +254,7 @@ InitPokegearTilemap:
 .return_from_jumptable
 	call Pokegear_FinishTilemap
 	farcall TownMapPals
+	call Pokegear_ApplyGFXAttributes
 	ld a, [wPokegearMapRegion]
 	and a
 	jr nz, .kanto_0
@@ -1914,6 +1908,7 @@ _TownMap:
 	ld a, [wTownMapCursorLandmark]
 	call PokegearMap_UpdateLandmarkName
 	farcall TownMapPals
+	call TownMapHeaderGFXAttributes
 	ret
 
 PlayRadio:
@@ -2005,15 +2000,19 @@ LoadStation_PokemonChannel:
 	jp LoadStation_PlacesAndPeople
 
 PokegearMap:
+	push de
+	call LoadTownMapGFX
+	ldh a, [hCGB]
+	and a
+	call z, LoadPokegearCardGFX
+	pop de
 	ld a, e
 	and a
 	jr nz, .kanto
-	call LoadTownMapGFX
 	call FillJohtoMap
 	ret
 
 .kanto
-	call LoadTownMapGFX
 	call FillKantoMap
 	ret
 
@@ -2028,11 +2027,8 @@ _FlyMap:
 	xor a
 	ldh [hBGMapMode], a
 	farcall ClearSpriteAnims
-	call LoadTownMapGFX
-	ld de, FlyMapLabelBorderGFX
-	ld hl, vTiles2 tile $30
-	lb bc, BANK(FlyMapLabelBorderGFX), 6
-	call Request1bpp
+	call LoadTownMapGFX2
+	call LoadFlyMapLabelGFX
 	call FlyMap
 	call Pokegear_DummyFunction
 	ld b, SCGB_POKEGEAR_PALS
@@ -2315,6 +2311,7 @@ FlyMap:
 .MapHud:
 	call TownMapBubble
 	call TownMapPals
+	call TownMapBubbleGFXAttributes
 	hlbgcoord 0, 0 ; BG Map 0
 	call TownMapBGUpdate
 	call TownMapMon
@@ -2345,15 +2342,20 @@ Pokedex_GetArea:
 	ld hl, vTiles0 tile $78
 	ld c, 4
 	call Request2bpp
-	call LoadTownMapGFX
+	call LoadTownMapGFX2
+	ldh a, [hCGB]
+	and a
+	call nz, LoadPokegearFrameGFX
 	call FillKantoMap
 	call .PlaceString_MonsNest
 	call TownMapPals
+	call PokedexMapHeaderGFXAttributes
 	hlbgcoord 0, 0, vBGMap1
 	call TownMapBGUpdate
 	call FillJohtoMap
 	call .PlaceString_MonsNest
 	call TownMapPals
+	call PokedexMapHeaderGFXAttributes
 	hlbgcoord 0, 0
 	call TownMapBGUpdate
 	ld b, SCGB_POKEGEAR_PALS
@@ -2648,8 +2650,8 @@ TownMapPals:
 ; Current tile
 	ld a, [hli]
 	push hl
-; The palette map covers tiles $00 to $5f; $60 and above use palette 0
-	cp $60
+; The palette map covers tiles $00 to $7f; $80 and above use palette 0
+	cp $80
 	jr nc, .pal0
 
 ; The palette data is condensed to nybbles, least-significant first.
@@ -2692,6 +2694,71 @@ TownMapPals:
 
 .PalMap:
 INCLUDE "gfx/pokegear/town_map_palette_map.asm"
+
+Pokegear_ApplyGFXAttributes:
+	ld a, [wPokegearCard]
+	cp POKEGEARCARD_MAP
+	jr z, TownMapHeaderGFXAttributes
+	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
+	jr ApplyPokegearGFXAttributes
+
+TownMapHeaderGFXAttributes:
+	ld bc, SCREEN_WIDTH * 3
+	jr ApplyPokegearGFXAttributes
+
+PokedexMapHeaderGFXAttributes:
+	ld bc, SCREEN_WIDTH * 2
+ApplyPokegearGFXAttributes:
+	ldh a, [hCGB]
+	and a
+	ret z
+	hlcoord 0, 0
+	decoord 0, 0, wAttrmap
+.loop
+	ld a, [hli]
+	cp $80
+	jr nc, .next
+	cp $34
+	jr c, .border
+	cp $37
+	jr nc, .check_city
+	ld a, VRAM_BANK_1 | PAL_TOWNMAP_POI
+	jr .store
+.check_city
+	cp $40
+	jr c, .border
+	cp $4f
+	jr c, .city
+	jr z, .border
+	cp $58
+	jr nc, .border
+.city
+	ld a, VRAM_BANK_1 | PAL_TOWNMAP_CITY
+	jr .store
+.border
+	ld a, VRAM_BANK_1 | PAL_TOWNMAP_BORDER
+.store
+	ld [de], a
+.next
+	inc de
+	dec bc
+	ld a, b
+	or c
+	jr nz, .loop
+	ret
+
+TownMapBubbleGFXAttributes:
+	ldh a, [hCGB]
+	and a
+	ret z
+	ld a, VRAM_BANK_1 | PAL_TOWNMAP_BORDER
+	ld [wAttrmap + 1], a
+	ld [wAttrmap + 18], a
+	ld [wAttrmap + 2 * SCREEN_WIDTH + 1], a
+	ld [wAttrmap + 2 * SCREEN_WIDTH + 18], a
+	ld a, VRAM_BANK_1 | PAL_TOWNMAP_POI
+	ld [wAttrmap + SCREEN_WIDTH + 18], a
+	ret
 
 TownMapMon:
 ; Draw the FlyMon icon at town map location
@@ -2758,10 +2825,57 @@ TownMapPlayerIcon:
 	ret
 
 LoadTownMapGFX:
-	ld hl, TownMapGFX
-	ld de, vTiles2
-	lb bc, BANK(TownMapGFX), 48
-	call DecompressRequest2bpp
+LoadTownMapGFX2:
+	ld de, TownMapGFX
+	ld hl, vTiles2
+	lb bc, BANK(TownMapGFX), $80
+	jp Get2bpp
+
+LoadPokegearBackgroundGFX:
+	call LoadPokegearFrameGFX
+LoadPokegearCardGFX:
+	ldh a, [hCGB]
+	and a
+	jr z, .load
+	ld a, 1
+	ldh [rVBK], a
+.load
+	ld de, PokegearGFX
+	ld hl, vTiles2 tile $30
+	lb bc, BANK(PokegearGFX), POKEGEAR_GFX_TILES
+	call Get2bpp
+	xor a
+	ldh [rVBK], a
+	ret
+
+LoadPokegearFrameGFX:
+	ldh a, [hCGB]
+	and a
+	jr z, .load
+	ld a, 1
+	ldh [rVBK], a
+.load
+	ld de, PokegearFrameGFX
+	ld hl, vTiles2
+	lb bc, BANK(PokegearFrameGFX), $30
+	call Get2bpp
+	xor a
+	ldh [rVBK], a
+	ret
+
+LoadFlyMapLabelGFX:
+	ldh a, [hCGB]
+	and a
+	jr z, .load
+	ld a, 1
+	ldh [rVBK], a
+.load
+	ld de, FlyMapLabelBorderGFX
+	ld hl, vTiles2 tile $30
+	lb bc, BANK(FlyMapLabelBorderGFX), 6
+	call Request1bpp
+	xor a
+	ldh [rVBK], a
 	ret
 
 JohtoMap:
@@ -2791,18 +2905,17 @@ EntireFlyMap: ; unreferenced
 	ldh [hBGMapMode], a
 	farcall ClearSpriteAnims
 	call LoadTownMapGFX
-	ld de, FlyMapLabelBorderGFX
-	ld hl, vTiles2 tile $30
-	lb bc, BANK(FlyMapLabelBorderGFX), 6
-	call Request1bpp
+	call LoadFlyMapLabelGFX
 	call FillKantoMap
 	call TownMapBubble
 	call TownMapPals
+	call TownMapBubbleGFXAttributes
 	hlbgcoord 0, 0, vBGMap1
 	call TownMapBGUpdate
 	call FillJohtoMap
 	call TownMapBubble
 	call TownMapPals
+	call TownMapBubbleGFXAttributes
 	hlbgcoord 0, 0
 	call TownMapBGUpdate
 	call TownMapMon

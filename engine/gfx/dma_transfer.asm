@@ -544,6 +544,19 @@ HDMATransfer1bpp::
 	pop hl
 	pop bc
 
+	; Dialogue setup can upload each converted chunk during HBlank instead
+	; of waiting for the fixed scanline transfer on every chunk.
+	ld a, [wOverworldWeatherTransition]
+	cp OVERWORLD_WEATHER_TRANSITION_ACTIVE
+	jr nz, .normal_transfer
+	ld de, wScratchTilemap
+	ld b, BANK(HDMATransfer1bpp)
+	call SafeHDMATransfer
+	pop af
+	ldh [rSVBK], a
+	ret
+
+.normal_transfer
 	push bc
 	call DelayFrame
 	pop bc

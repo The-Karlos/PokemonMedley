@@ -263,7 +263,7 @@ StopAutoInput::
 
 JoyWaitAorB::
 .loop
-	call DelayFrame
+	newfarcall DelayFrameWithOverworldWeather
 	call GetJoypad
 	ldh a, [hJoyPressed]
 	and A_BUTTON | B_BUTTON
@@ -389,7 +389,7 @@ PromptButton::
 	call UpdateTimeAndPals
 	ld a, $1
 	ldh [hBGMapMode], a
-	call DelayFrame
+	newfarcall DelayFrameWithOverworldWeather
 	jr .input_wait_loop
 
 .received_input

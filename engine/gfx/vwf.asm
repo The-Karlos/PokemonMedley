@@ -2,6 +2,7 @@ PlaceNextVWFChar::
 ; Place character a (just read from [de]) at hl with offset in c.
 ; Advances de to the next character.
 ; Returns z if the character is the string terminator.
+; The destination must include a writable tile after the last visible tile.
 	inc de
 	cp "@"
 	ret z
@@ -32,6 +33,7 @@ PlaceNextVWFChar::
 	ld e, l
 	pop hl
 
+VWFComposeGlyph:
 	push hl
 
 	push bc
@@ -99,6 +101,36 @@ PlaceNextVWFChar::
 	or 1
 	ret
 
+PlaceNextFont5VWFChar::
+; Same interface as PlaceNextVWFChar, using font5.
+	inc de
+	cp "@"
+	ret z
+
+	push bc
+	push de
+	push hl
+	sub FIRST_VWF_CHAR
+	jr nc, .valid
+	ld a, FAILSAFE_VWF_CHAR - FIRST_VWF_CHAR
+.valid
+	ld e, a
+	ld d, 0
+	ld hl, Font5VWFWidths
+	add hl, de
+	ld b, [hl]
+	ld h, d
+	ld l, e
+	add hl, hl
+	add hl, hl
+	add hl, hl
+	ld de, Font5VWFCharacterGFX
+	add hl, de
+	ld d, h
+	ld e, l
+	pop hl
+	jr VWFComposeGlyph
+
 _GetNextVWFLength::
 ; Returns length of character a (just read from [de]) in c.
 ; Advances de to the next character.
@@ -116,6 +148,23 @@ _GetNextVWFLength::
 	ld e, a
 	ld d, 0
 	ld hl, VWFWidths
+	jr VWFAddWidth
+
+_GetNextFont5VWFLength::
+	inc de
+	cp "@"
+	ret z
+
+	push hl
+	push de
+	sub FIRST_VWF_CHAR
+	jr nc, .valid
+	ld a, FAILSAFE_VWF_CHAR - FIRST_VWF_CHAR
+.valid
+	ld e, a
+	ld d, 0
+	ld hl, Font5VWFWidths
+VWFAddWidth:
 	add hl, de
 	ld a, [hl] ; b = width in pixels
 	add c
@@ -126,3 +175,6 @@ _GetNextVWFLength::
 	ret
 
 INCLUDE "gfx/vwf.asm"
+
+INCLUDE "engine/gfx/overworld_vwf.asm"
+INCLUDE "engine/gfx/menu_vwf.asm"

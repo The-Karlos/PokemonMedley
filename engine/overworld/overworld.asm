@@ -131,9 +131,505 @@ AddOutdoorSprites:
 .loop
 	ld a, [hli]
 	and a
-	ret z
+	jr z, .done
 	call AddSpriteGFX
 	jr .loop
+
+.done
+	call GetOverworldWeatherSprite
+	and a
+	ret z
+	jp AddSpriteGFX
+
+_PrintLetterDelay::
+	ld a, [wOptions]
+	bit NO_TEXT_SCROLL, a
+	ret nz
+	ld a, [wTextboxFlags]
+	bit TEXT_DELAY_F, a
+	ret z
+
+	push hl
+	push de
+	push bc
+	ld a, [wTextboxFlags]
+	bit FAST_TEXT_DELAY_F, a
+	jr z, .fast
+	ld a, [wOptions]
+	and %111
+	jr .updatedelay
+.fast
+	ld a, TEXT_DELAY_FAST
+.updatedelay
+	ld [wTextDelayFrames], a
+.checkjoypad
+	call GetJoypad
+	ld a, [wDisableTextAcceleration]
+	and a
+	jr nz, .wait
+	ldh a, [hJoyDown]
+	and A_BUTTON | B_BUTTON
+	jr z, .wait
+	call DelayFrameWithOverworldWeather
+	jr .end
+.wait
+	ld a, [wTextDelayFrames]
+	and a
+	jr z, .end
+	ld a, [wSpriteUpdatesEnabled]
+	and a
+	jr z, .checkjoypad
+	call DelayFrameWithOverworldWeather
+	jr .checkjoypad
+.end
+	pop bc
+	pop de
+	pop hl
+	ret
+
+DelayFrameWithOverworldWeather::
+	xor a
+	ld [wOverworldWeatherFrameBank], a
+DelayFrameWithOverworldWeatherFromHome::
+	push bc
+	push de
+	push hl
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wStateFlags)
+	ldh [rSVBK], a
+	ld a, [wSpriteUpdatesEnabled]
+	and a
+	jr z, .ordinary_frame
+	ld a, [wStateFlags]
+	bit SPRITE_UPDATES_DISABLED_F, a
+	jr z, .ordinary_frame
+	bit TEXT_STATE_F, a
+	jr nz, .check_map
+	ld a, [wOverworldWeatherTransition]
+	cp OVERWORLD_WEATHER_TRANSITION_ACTIVE
+	jr nz, .ordinary_frame
+.check_map
+	ld a, [wMapStatus]
+	cp MAPSTATUS_HANDLE
+	jr nz, .ordinary_frame
+	call GetAutomaticBattleWeather
+	and a
+	jr z, .ordinary_frame
+
+	ldh a, [hOAMUpdate]
+	push af
+	ld a, 1
+	ldh [hOAMUpdate], a
+	farcall _UpdateSprites
+	ldh a, [hUsedSpriteIndex]
+	push af
+	call UpdateOverworldRain
+	pop af
+	ld l, a
+	ld a, [wStateFlags]
+	bit TEXT_STATE_F, a
+	jr z, .particles_hidden
+	ld h, HIGH(wShadowOAM)
+	ldh a, [hUsedSpriteIndex]
+	ld b, a
+.hide_textbox_particles
+	ld a, l
+	cp b
+	jr z, .particles_hidden
+	ld a, [hl]
+	cp TEXTBOX_Y * 8 + 9
+	jr c, .next_particle
+	ld [hl], OAM_YCOORD_HIDDEN
+.next_particle
+	ld de, SPRITEOAMSTRUCT_LENGTH
+	add hl, de
+	jr .hide_textbox_particles
+.particles_hidden
+	xor a
+	ldh [hOAMUpdate], a
+	call .wait_frame
+	pop af
+	ldh [hOAMUpdate], a
+	jr .done
+
+.ordinary_frame
+	call .wait_frame
+.done
+	pop af
+	ldh [rSVBK], a
+	pop hl
+	pop de
+	pop bc
+	xor a
+	ret
+
+.wait_frame
+	ld a, [wOverworldWeatherFrameBank]
+	and a
+	jp nz, DelayFrameInWeatherSourceBank
+	jp DelayFrame_Bare
+
+DelayFramesWithOverworldWeather::
+	call DelayFrameWithOverworldWeather
+	dec c
+	jr nz, DelayFramesWithOverworldWeather
+	ret
+
+DelayAfterTextParagraph::
+	ld c, 20
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wStateFlags)
+	ldh [rSVBK], a
+	ld a, [wSpriteUpdatesEnabled]
+	and a
+	jr z, .wait
+	ld a, [wStateFlags]
+	bit TEXT_STATE_F, a
+	jr z, .wait
+	ld a, [wMapStatus]
+	cp MAPSTATUS_HANDLE
+	jr nz, .wait
+	ld c, 6
+.wait
+	pop af
+	ldh [rSVBK], a
+	jp DelayFramesWithOverworldWeather
+
+WaitTextSoundWithOverworldWeather::
+	ld a, [wSpriteUpdatesEnabled]
+	and a
+	jp z, WaitSFX
+	push hl
+.wait
+	ld hl, wChannel5Flags1
+	bit SOUND_CHANNEL_ON, [hl]
+	jr nz, .frame
+	ld hl, wChannel6Flags1
+	bit SOUND_CHANNEL_ON, [hl]
+	jr nz, .frame
+	ld hl, wChannel7Flags1
+	bit SOUND_CHANNEL_ON, [hl]
+	jr nz, .frame
+	ld hl, wChannel8Flags1
+	bit SOUND_CHANNEL_ON, [hl]
+	jr z, .done
+.frame
+	call DelayFrameWithOverworldWeather
+	jr .wait
+.done
+	pop hl
+	ret
+
+UpdateOverworldRain::
+	ld a, [wStateFlags]
+	bit SPRITE_UPDATES_DISABLED_F, a
+	ret z
+	call GetOverworldWeatherSprite
+	and a
+	ret z
+	ld c, a
+	ld hl, wUsedSprites
+	ld b, SPRITE_GFX_LIST_CAPACITY
+.find_rain_sprite
+	ld a, [hli]
+	and a
+	ret z
+	cp c
+	jr z, .found_rain_sprite
+	inc hl
+	dec b
+	jr nz, .find_rain_sprite
+	ret
+
+.found_rain_sprite
+	ld a, [hl]
+	push af
+	ldh a, [hUsedSpriteIndex]
+	ld e, a
+	ld d, 0
+	ld hl, wShadowOAM
+	add hl, de
+	pop af
+	ld d, a
+	push de
+	push hl
+	call GetAutomaticBattleWeather
+	ld [wOverworldParticleWeather], a
+	pop hl
+	pop de
+	call .get_weather_palette_slot
+	cp $ff
+	ret z
+	ld e, a
+	ld a, [wOverworldParticleWeather]
+	cp WEATHER_SANDSTORM
+	ld c, 0
+	ld b, 8
+	jr nz, .draw_rain_drop
+	ld b, 16
+.draw_rain_drop
+	ldh a, [hUsedSpriteIndex]
+	cp NUM_SPRITE_OAM_STRUCTS * SPRITEOAMSTRUCT_LENGTH
+	ret nc
+	ld a, [wStateFlags]
+	bit LAST_12_SPRITE_OAM_STRUCTS_RESERVED_F, a
+	jr z, .particle_slot_available
+	ldh a, [hUsedSpriteIndex]
+	cp (NUM_SPRITE_OAM_STRUCTS - 12) * SPRITEOAMSTRUCT_LENGTH
+	ret nc
+.particle_slot_available
+	ld a, [wOverworldParticleWeather]
+	cp WEATHER_SANDSTORM
+	jr z, .sandstorm_position
+	call .fall_phase
+	and $7f
+	add 16
+	ld [hli], a
+	push hl
+	push bc
+	push de
+	ld a, c
+	swap a
+	and $f
+	ld e, a
+	ld d, 0
+	ld hl, .rain_drop_x_coords
+	add hl, de
+	ld a, [hl]
+	pop de
+	pop bc
+	pop hl
+	push bc
+	ld b, a
+	call .fall_phase
+	and $7f
+	srl a
+	srl a
+	cpl
+	inc a
+	add 16
+	ld c, a
+	ld a, b
+	add c
+	pop bc
+	ld [hli], a
+	jr .write_particle
+
+.sandstorm_position
+	push hl
+	push bc
+	push de
+	ld a, c
+	swap a
+	and $f
+	ld e, a
+	ld d, 0
+	ld hl, .sandstorm_y_coords
+	add hl, de
+	ld a, [hl]
+	pop de
+	pop bc
+	pop hl
+	push bc
+	ld b, a
+	ldh a, [hVBlankCounter]
+	add a
+	add c
+	ld c, a
+	srl a
+	srl a
+	srl a
+	add b
+	and $7f
+	add 16
+	ld [hli], a
+	ld a, c
+	pop bc
+	ld [hli], a
+
+.write_particle
+	ld a, d
+	and $7f
+	ld [hli], a
+	ld a, d
+	bit 7, a
+	jr nz, .rain_vram0
+	ld a, VRAM_BANK_1
+	jr .rain_palette
+.rain_vram0
+	xor a
+.rain_palette
+	or e
+	ld [hli], a
+	ldh a, [hUsedSpriteIndex]
+	add SPRITEOAMSTRUCT_LENGTH
+	ldh [hUsedSpriteIndex], a
+	ld a, c
+	add 16
+	ld c, a
+	dec b
+	jp nz, .draw_rain_drop
+	ret
+
+.fall_phase
+	ld a, [wOverworldParticleWeather]
+	cp WEATHER_RAIN
+	ldh a, [hVBlankCounter]
+	jr nz, .double_speed
+	push bc
+	ld b, a
+	add a
+	add b
+	pop bc
+	add c
+	ret
+.double_speed
+	add a
+	add c
+	ret
+
+.rain_drop_x_coords
+	db 128, 28, 68, 8, 88, 148, 108, 48
+
+.sandstorm_y_coords
+	db 8, 72, 24, 104, 48, 88, 0, 112
+	db 56, 16, 96, 40, 120, 64, 32, 80
+
+.get_weather_palette_slot
+	push bc
+	push de
+	push hl
+	call GetOverworldWeatherColorPair
+	ld d, a
+	ld hl, wColorSlotPairs
+	ld b, NUM_COLOR_SLOTS
+	ld c, 0
+.find_weather_palette
+	ld a, [hli]
+	cp d
+	jr z, .found_weather_palette
+	inc c
+	dec b
+	jr nz, .find_weather_palette
+	ld c, $ff
+.found_weather_palette
+	ld a, c
+	pop hl
+	pop de
+	pop bc
+	ret
+
+GetOverworldWeatherSprite:
+	call GetAutomaticBattleWeather
+	cp WEATHER_RAIN
+	jr z, .rain
+	cp WEATHER_HAIL
+	jr z, .hail
+	cp WEATHER_SANDSTORM
+	jr z, .sandstorm
+	xor a
+	ret
+.rain
+	ld a, SPRITE_RAIN_DROP
+	ret
+.hail
+	ld a, SPRITE_HAIL_PARTICLE
+	ret
+.sandstorm
+	ld a, SPRITE_SANDSTORM_PARTICLE
+	ret
+
+GetOverworldWeatherColorPair::
+	call GetAutomaticBattleWeather
+	cp WEATHER_RAIN
+	jr z, .rain
+	cp WEATHER_HAIL
+	jr z, .hail
+	cp WEATHER_SANDSTORM
+	jr z, .sandstorm
+	xor a
+	ret
+.rain
+	ld a, (SKIN_TONE_3 << 4) | COLOR_BLUE
+	ret
+.hail
+	ld a, (SKIN_WHITE << 4) | COLOR_SILVER
+	ret
+.sandstorm
+	ld a, (SKIN_TONE_3 << 4) | COLOR_BROWN
+	ret
+
+StartAutomaticBattleWeather::
+	call GetAutomaticBattleWeather
+	and a
+	ret z
+	ld [wBattleWeather], a
+	dec a
+	ld hl, AutomaticBattleWeatherEffects
+	ld bc, 4
+	call AddNTimes
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	push hl
+	ld a, 255
+	ld [wWeatherCount], a
+	farcall Call_PlayBattleAnim
+	pop hl
+	call StdBattleTextbox
+	farcall EmptyBattleTextbox
+	ret
+
+AutomaticBattleWeatherEffects:
+	dw RAIN_DANCE, DownpourText
+	dw SUNNY_DAY, SunGotBrightText
+	dw ANIM_IN_SANDSTORM, SandstormBrewedText
+	dw HAIL, ItStartedToHailText
+
+GetAutomaticBattleWeather::
+	ld hl, AutomaticBattleWeatherMaps
+	ld a, [wMapGroup]
+	ld b, a
+	ld a, [wMapNumber]
+	ld c, a
+.loop
+	ld a, [hli]
+	and a
+	ret z
+	cp b
+	jr nz, .skip_map
+	ld a, [hli]
+	cp c
+	jr nz, .skip_weather
+	ld a, [hl]
+	ret
+
+.skip_map
+	inc hl
+.skip_weather
+	inc hl
+	jr .loop
+
+AutomaticBattleWeatherMaps:
+	; To use: 
+	; map_id <MAP_ID>
+	; db <WEATHER_ID>
+
+	map_id HERALD_ROUTE
+	db WEATHER_HAIL
+
+	map_id HERALD_COVE
+	db WEATHER_SANDSTORM
+
+	map_id HERALD_BAY
+	db WEATHER_RAIN
+	db 0 ; end
 
 LoadUsedSpritesGFX:
 	ld a, MAPCALLBACK_SPRITES

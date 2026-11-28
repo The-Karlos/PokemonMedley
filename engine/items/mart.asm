@@ -174,7 +174,7 @@ StandardMart:
 .HowMayIHelpYou:
 	call LoadStandardMenuHeader
 	ld hl, MartWelcomeText
-	call PrintText
+	call PrintOverworldText
 	ld a, STANDARDMART_TOPMENU
 	ret
 
@@ -222,7 +222,7 @@ StandardMart:
 .AnythingElse:
 	call LoadStandardMenuHeader
 	ld hl, MartAskMoreText
-	call PrintText
+	call PrintOverworldText
 	ld a, STANDARDMART_TOPMENU
 	ret
 
@@ -375,7 +375,7 @@ LoadBuyMenuText:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
-	call PrintText
+	call PrintOverworldText
 	ret
 
 MartAskPurchaseQuantity:
@@ -497,6 +497,7 @@ BuyMenuLoop:
 
 .cancel
 	call SpeechTextbox
+	call CGBOnly_CopyTilemapAtOnce
 	and a
 	ret
 
@@ -508,21 +509,20 @@ BuyMenuLoop:
 	ld a, MARTTEXT_BAG_FULL
 	call LoadBuyMenuText
 	call JoyWaitAorB
-	and a
-	ret
+	jr .cancel
 
 .insufficient_funds
 	ld a, MARTTEXT_NOT_ENOUGH_MONEY
 	call LoadBuyMenuText
 	call JoyWaitAorB
-	and a
-	ret
+	jr .cancel
 
 StandardMartAskPurchaseQuantity:
 	ld a, MAX_ITEM_STACK
 	ld [wItemQuantity], a
 	ld a, MARTTEXT_HOW_MANY
 	call LoadBuyMenuText
+	call MartPrepareQuantityWindow
 	farcall SelectQuantityToBuy
 	call ExitMenu
 	ret
@@ -577,6 +577,7 @@ BargainShopAskPurchaseQuantity:
 RooftopSaleAskPurchaseQuantity:
 	ld a, MARTTEXT_HOW_MANY
 	call LoadBuyMenuText
+	call MartPrepareQuantityWindow
 	call .GetSalePrice
 	ld a, MAX_ITEM_STACK
 	ld [wItemQuantity], a
@@ -621,7 +622,7 @@ MenuHeader_Buy:
 	db 4, 8 ; rows, columns
 	db SCROLLINGMENU_ITEMS_NORMAL ; item format
 	dbw 0, wCurMartCount
-	dba PlaceMenuItemName
+	dba PlaceMartMenuItemName
 	dba .PrintBCDPrices
 	dba UpdateItemDescription
 
@@ -806,13 +807,15 @@ SellMenu:
 	and a
 	jr z, .okay_to_sell
 	ld hl, MartCantBuyText
-	call PrintText
+	call PrintOverworldText
+	call MartRestoreSellTextbox
 	and a
 	ret
 
 .okay_to_sell
 	ld hl, MartSellHowManyText
-	call PrintText
+	call PrintOverworldText
+	call MartPrepareQuantityWindow
 	farcall PlaceMoneyAtTopLeftOfTextbox
 	farcall SelectQuantityToSell
 	call ExitMenu
@@ -821,7 +824,7 @@ SellMenu:
 	lb bc, 3, 18
 	call ClearBox
 	ld hl, MartSellPriceText
-	call PrintTextboxText
+	call PrintOverworldText
 	call YesNoBox
 	jr c, .declined
 	ld de, wMoney
@@ -835,15 +838,20 @@ SellMenu:
 	lb bc, 3, 18
 	call ClearBox
 	ld hl, MartBoughtText
-	call PrintTextboxText
+	call PrintOverworldText
 	call PlayTransactionSound
 	farcall PlaceMoneyBottomLeft
 	call JoyWaitAorB
 
 .declined
 	call ExitMenu
+	call MartRestoreSellTextbox
 	and a
 	ret
+
+MartRestoreSellTextbox:
+	call SpeechTextbox
+	jp CGBOnly_CopyTilemapAtOnce
 
 MartSellHowManyText:
 	text_far _MartSellHowManyText
@@ -908,7 +916,21 @@ PlayTransactionSound:
 	ret
 
 MartTextbox:
-	call MenuTextbox
+	push hl
+	call LoadMenuTextbox
+	pop hl
+	call PrintOverworldText
 	call JoyWaitAorB
 	call ExitMenu
 	ret
+
+MartPrepareQuantityWindow:
+	hlcoord TEXTBOX_INNERX, TEXTBOX_INNERY + 2
+	ld bc, TEXTBOX_INNERW
+	ld a, " "
+	call ByteFill
+	hlcoord TEXTBOX_INNERX, TEXTBOX_INNERY + 2, wAttrmap
+	ld bc, TEXTBOX_INNERW
+	ld a, PAL_BG_TEXT
+	call ByteFill
+	jp CGBOnly_CopyTilemapAtOnce

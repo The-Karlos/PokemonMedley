@@ -274,12 +274,10 @@ LanceBattleAfterText:
 	done
 
 LancesRoomMaryOhNoOakText:
-	text "MARY: Oh, no!"
-	line "It's all over!"
+	text "MARY: Oh, no! It's all over!"
 
-	para "PROF. CAVENDISH,"
-	line "if you weren't so"
-	cont "slow…"
+	para "PROF. CAVENDISH, if you"
+	line "weren't so slow…"
 	done
 
 LancesRoomOakCongratulationsText:
@@ -332,9 +330,8 @@ LancesRoomNoisyText:
 	done
 
 LancesRoomMaryNoInterviewText:
-	text "MARY: Oh, wait!"
-	line "We haven't done"
-	cont "the interview!"
+	text "MARY: Oh, wait! We haven't"
+	line "done the interview!"
 	done
 
 LancesRoom_MapEvents:

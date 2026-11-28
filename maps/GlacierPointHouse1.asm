@@ -10,8 +10,8 @@ GlacierPointHouse1ResidentScript:
 	jumptextfaceplayer GlacierPointHouse1ResidentText
 
 GlacierPointHouse1ResidentText:
-	text "The ice is thick"
-	line "enough to walk on."
+	text "The ice is thick enough to"
+	line "walk on."
 	done
 
 GlacierPointHouse1_MapEvents:

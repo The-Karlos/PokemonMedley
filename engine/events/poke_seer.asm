@@ -279,7 +279,7 @@ PrintSeerText:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
-	call PrintText
+	call PrintOverworldText
 	ret
 
 SeerTexts:
@@ -347,7 +347,7 @@ SeerAdvice:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
-	call PrintText
+	call PrintOverworldText
 	ret
 
 SeerAdviceTexts:

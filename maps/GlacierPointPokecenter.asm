@@ -17,8 +17,8 @@ GlacierPointPokecenterBookshelfScript:
 	jumptext HeraldPCBookshelfText
 
 GlacierPointPokecenterVisitorText:
-	text "A cold wind blows"
-	line "off the glacier."
+	text "A cold wind blows off the"
+	line "glacier."
 	done
 
 GlacierPointPokecenter_MapEvents:

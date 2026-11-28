@@ -51,75 +51,68 @@ FuchsiaCityFruitTree:
 	fruittree FRUITTREE_FUCHSIA_CITY
 
 FuchsiaCityYoungsterText:
-	text "One of the ELITE"
-	line "FOUR used to be"
+	text "One of the ELITE FOUR"
+	line "used to be"
 
-	para "the LEADER of"
-	line "FUCHSIA's GYM."
+	para "the LEADER of FUCHSIA's"
+	line "GYM."
 	done
 
 FuchsiaCityPokefanMText:
-	text "KOGA's daughter"
-	line "succeeded him as"
+	text "KOGA's daughter succeeded"
+	line "him as"
 
-	para "the GYM LEADER"
-	line "after he joined"
-	cont "the ELITE FOUR."
+	para "the GYM LEADER after he"
+	line "joined the ELITE FOUR."
 	done
 
 FuchsiaCityTeacherText:
-	text "The SAFARI ZONE is"
-	line "closed… It's sad,"
+	text "The SAFARI ZONE is closed…"
+	line "It's sad,"
 
-	para "considering it's"
-	line "FUCHSIA's main"
-	cont "attraction."
+	para "considering it's FUCHSIA's"
+	line "main attraction."
 	done
 
 FuchsiaCitySignText:
 	text "FUCHSIA CITY"
 
-	para "Behold! It's"
-	line "Passion Pink!"
+	para "Behold! It's Passion Pink!"
 	done
 
 FuchsiaGymSignText:
-	text "FUCHSIA CITY"
-	line "#MON GYM"
-	cont "LEADER: JANINE"
+	text "FUCHSIA CITY #MON GYM"
+	line "LEADER: JANINE"
 
-	para "The Poisonous"
-	line "Ninja Master"
+	para "The Poisonous Ninja"
+	line "Master"
 	done
 
 SafariZoneOfficeSignText:
-	text "There's a notice"
-	line "here…"
+	text "There's a notice here…"
 
-	para "SAFARI ZONE OFFICE"
-	line "is closed until"
-	cont "further notice."
+	para "SAFARI ZONE OFFICE is"
+	line "closed until further"
+	cont "notice."
 	done
 
 WardensHomeSignText:
-	text "SAFARI ZONE"
-	line "WARDEN'S HOME"
+	text "SAFARI ZONE WARDEN'S HOME"
 	done
 
 SafariZoneClosedSignText:
-	text "The WARDEN is"
-	line "traveling abroad."
+	text "The WARDEN is traveling"
+	line "abroad."
 
-	para "Therefore, the"
-	line "SAFARI ZONE is"
-	cont "closed."
+	para "Therefore, the SAFARI"
+	line "ZONE is closed."
 	done
 
 NoLitteringSignText:
 	text "No littering."
 
-	para "Please take your"
-	line "waste with you."
+	para "Please take your waste"
+	line "with you."
 	done
 
 FuchsiaCity_MapEvents:

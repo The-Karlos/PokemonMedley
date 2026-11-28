@@ -18,19 +18,16 @@ RuggedCliffPCBlackBeltScript:
 		jumptextfaceplayer RuggedCliffPCBlackBeltText
 
 RuggedCliffPCYoungsterText:
-	text "Phew. It's a rough"
-	line "time to climb all"
-	cont "this way."
+	text "Phew. It's a rough time to"
+	line "climb all this way."
 
-	para "Next time I'll"
-	line "take a different"
-	cont "way up."
+	para "Next time I'll take a"
+	line "different way up."
 
 	para "..."
 
-	para "You're telling me"
-	line "that this is the"
-	cont "only way up?"
+	para "You're telling me that this"
+	line "is the only way up?"
 
 	para "..."
 
@@ -38,16 +35,14 @@ RuggedCliffPCYoungsterText:
 	done
 
 RuggedCliffPCBlackBeltText:
-	text "I hope I can make"
-	line "it back to KENJI"
-	cont "in time..."
+	text "I hope I can make it back"
+	line "to KENJI in time..."
 
-	para "I'm going to run"
-	line "100 laps around"
+	para "I'm going to run 100 laps"
+	line "around"
 
-	para "MT. MONEGO if I'm"
-	line "late by even a"
-	cont "second!"
+	para "MT. MONEGO if I'm late by"
+	line "even a second!"
 	done
 
 RuggedCliffPokecenter_MapEvents:

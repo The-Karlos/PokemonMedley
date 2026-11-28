@@ -10,8 +10,9 @@ SandhavenHouse1ResidentScript:
 	jumptextfaceplayer SandhavenHouse1ResidentText
 
 SandhavenHouse1ResidentText:
-	text "The wind buries"
-	line "our doorstep every"
+	text "The wind buries our"
+	line "doorstep every"
+
 	para "day."
 	done
 

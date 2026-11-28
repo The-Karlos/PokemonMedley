@@ -105,56 +105,50 @@ CraggyCoastGrampsText:
 	done
 
 CraggyCoastFisher1Text:
-	text "Agh, darn it! It"
-	line "got away. . ."
+	text "Agh, darn it! It got away. ."
+	line "."
 	done
 
 CraggyCoastFisher1AfterText:
-	text "The fish just"
-	line "don't bite like"
-	cont "they used to. . ."
+	text "The fish just don't bite"
+	line "like they used to. . ."
 	done
 
 CraggyCoastFisher2Text:
-	text "I think the people"
-	line "here for the new"
+	text "I think the people here"
+	line "for the new"
 
-	para "tournament are too"
-	line "loud."
+	para "tournament are too loud."
 
-	para "Now don't get me"
-	line "wrong, we love"
-	cont "having visitors,"
+	para "Now don't get me wrong, we"
+	line "love having visitors,"
 
-	para "but they keep"
-	line "scarin' the fish"
-	cont "away!"
+	para "but they keep scarin' the"
+	line "fish away!"
 	done
 
 CraggyCoastFisher3Text:
-	text "The house up north"
-	line "is where all the"
-	cont "fishermen gather."
+	text "The house up north is"
+	line "where all the fishermen"
+	cont "gather."
 
-	para "We talk about our"
-	line "best catches, and"
-	cont "our worst flops."
+	para "We talk about our best"
+	line "catches, and our worst"
+	cont "flops."
 
-	para "Sometimes you may"
-	line "even catch a"
-	cont "battle there!"
+	para "Sometimes you may even"
+	line "catch a battle there!"
 	done
 
 CraggyCoastLassText:
-	text "I'm just passing"
-	line "through here, I'm"
+	text "I'm just passing through"
+	line "here, I'm"
 
-	para "going to enter in"
-	line "the CONFERENCE!"
+	para "going to enter in the"
+	line "CONFERENCE!"
 
-	para "Now I just need to"
-	line "find where I"
-	cont "register. . ."
+	para "Now I just need to find"
+	line "where I register. . ."
 	done
 
 FishingHouseSignText:
@@ -164,8 +158,7 @@ FishingHouseSignText:
 CraggyCoastSignText:
 	text "CRAGGY COAST:"
 
-	para "A sea town full"
-	line "of life."
+	para "A sea town full of life."
 	done
 
 CraggyCoast_MapEvents:
