@@ -20,8 +20,7 @@ CopyDataUntil::
 	ret
 
 PrintNum::
-	homecall _PrintNum
-	ret
+	newfarjp TextPoolPrintNum
 
 MobilePrintNum::
 	homecall _MobilePrintNum

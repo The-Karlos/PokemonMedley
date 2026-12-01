@@ -114,7 +114,6 @@ PokemonActionSubmenu:
 	hlcoord 1, 15
 	lb bc, 2, 18
 	call ClearBox
-	newfarcall ClearPartyMenuPromptVWFAttributes
 	farcall MonSubmenu
 	call GetCurNickname
 	ld a, [wMenuSelection]
@@ -454,7 +453,6 @@ PartyItemMailVerticalMenu:
 	call MenuBox
 	call UpdateSprites
 	call PlaceVerticalMenuItems
-	newfarcall RenderPartyItemMailMenuVWF
 	call ApplyTilemap
 	call CopyMenuData
 	ld a, [wMenuDataFlags]

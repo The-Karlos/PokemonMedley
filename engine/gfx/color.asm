@@ -370,28 +370,178 @@ ApplyHPBarPals:
 	call FillBoxCGB
 	ret
 
-LoadStatsScreenPals:
+LoadSummaryPagePals:
+; Set up the palettes and attributes of summary page c.
+; Palettes: 0 art/panel text, 1 mon, 2 HP, 3 EXP, 4 text on the page
+; colour, 2/3/5/6 are reused as badge palettes on the info and move pages.
 	call CheckCGB
 	ret z
-	ld hl, StatsScreenPals
-	ld b, 0
+	ld a, c
+	ld l, a
+	ld h, 0
+	add hl, hl
+	add hl, hl
+	add hl, hl
+	add hl, hl
+	ld de, SummaryPagePals
+	add hl, de
+	push hl
+	ld de, wBGPals1 palette 0
+	ld bc, 1 palettes
+	ld a, BANK(wBGPals1)
+	call FarCopyWRAM
+	pop hl
+	ld bc, 1 palettes
 	add hl, bc
+	ld de, wBGPals1 palette 4
+	ld bc, 1 palettes
+	ld a, BANK(wBGPals1)
+	call FarCopyWRAM
+
+	ld a, [wCurPartySpecies]
+	ld bc, wTempMonDVs
+	call GetPlayerOrMonPalettePointer
+	ld de, wBGPals1 palette 1
+	call LoadPalette_White_Col1_Col2_Black
+	ld a, [wCurHPPal]
+	ld l, a
+	ld h, 0
+	add hl, hl
+	add hl, hl
+	ld bc, HPBarPals
 	add hl, bc
+	ld de, wBGPals1 palette 2
+	call LoadPalette_White_Col1_Col2_Black
+	ld hl, ExpBarPalette
+	ld de, wBGPals1 palette 3
+	call LoadPalette_White_Col1_Col2_Black
+
+	call WipeAttrmap
+	hlcoord 0, 1, wAttrmap
+	lb bc, 7, 7
+	ld a, 1 ; mon palette
+	call FillBoxCGB
+	hlcoord 1, 12, wAttrmap
+	ld bc, 6
+	ld a, 4
+	call ByteFill
+	hlcoord 0, 13, wAttrmap
+	lb bc, 5, SCREEN_WIDTH
+	ld a, 4
+	call FillBoxCGB
+	ret
+
+SetSummaryTypePal:
+; Colour palette c for the bar of type b. Preserves bc and de.
+	push bc
+	push de
+	ld hl, SummaryTypeBarColors
+	ld a, b
+	add a
+	add a
+	ld e, a
+	ld d, 0
+	add hl, de
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	ld a, [hli]
+	ld b, a
+	ld h, [hl]
+	ld l, b
+	jr SetSummaryBarPal
+
+SetSummaryStatusPal:
+; Colour palette c for the bar of status index b. Preserves bc and de.
+	push bc
+	push de
+	ld hl, SummaryStatusBarColors
+	ld a, b
+	add a
+	ld e, a
+	ld d, 0
+	add hl, de
+	ld a, [hli]
+	ld e, a
+	ld d, [hl]
+	ld h, d
+	ld l, e
+
+SetSummaryBarPal:
+; Palette c = white, main colour de, secondary colour hl, black.
+	push hl
+	ld l, c
+	ld h, 0
+	add hl, hl
+	add hl, hl
+	add hl, hl
+	ld bc, wBGPals1
+	add hl, bc
+	pop bc
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wBGPals1)
 	ldh [rSVBK], a
-	ld a, [hli]
-	ld [wBGPals1 palette 0], a
-	ld [wBGPals1 palette 2], a
-	ld a, [hl]
-	ld [wBGPals1 palette 0 + 1], a
-	ld [wBGPals1 palette 2 + 1], a
+	ld a, LOW(PALRGB_WHITE)
+	ld [hli], a
+	ld a, HIGH(PALRGB_WHITE)
+	ld [hli], a
+	ld a, e
+	ld [hli], a
+	ld a, d
+	ld [hli], a
+	ld a, c
+	ld [hli], a
+	ld a, b
+	ld [hli], a
+	xor a
+	ld [hli], a
+	ld [hl], a
 	pop af
 	ldh [rSVBK], a
-	call ApplyPals
-	ld a, $1
+	pop de
+	pop bc
 	ret
+
+FinishSummaryPals:
+	call ApplyPals
+	ld a, TRUE
+	ldh [hCGBPalUpdate], a
+	ret
+
+SummaryPagePals:
+; info
+	RGB 31, 31, 31
+	RGB 31, 19, 31
+	RGB 26, 10, 26
+	RGB 00, 00, 00
+	RGB 31, 19, 31
+	RGB 31, 31, 31
+	RGB 26, 10, 26
+	RGB 00, 00, 00
+; moves
+	RGB 31, 31, 31
+	RGB 21, 31, 14
+	RGB 11, 21, 04
+	RGB 00, 00, 00
+	RGB 21, 31, 14
+	RGB 31, 31, 31
+	RGB 11, 21, 04
+	RGB 00, 00, 00
+; stats
+	RGB 31, 31, 31
+	RGB 17, 31, 31
+	RGB 08, 25, 31
+	RGB 00, 00, 00
+	RGB 17, 31, 31
+	RGB 31, 31, 31
+	RGB 08, 25, 31
+	RGB 00, 00, 00
+
+INCLUDE "data/pokemon/type_bar_colors.asm"
+
+INCLUDE "data/pokemon/status_bar_colors.asm"
 
 LoadMailPalettes:
 	ld l, e

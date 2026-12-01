@@ -97,7 +97,6 @@ DisableMobile:
 	assert VBLANK_NORMAL == 0
 	xor a
 	ldh [hVBlank], a
-	call NormalSpeed
 	xor a
 	ldh [rIF], a
 	ld a, [wBGMapBuffer]

@@ -124,7 +124,24 @@ UpdateBGMap::
 
 ; BG Map 0
 	dec a ; 1
+	jr nz, .not_mode_1
+	ld a, [wAttrSyncPending]
+	and a
 	jr z, .Tiles
+
+; Upload the attributes of this third together with its tiles.
+	ldh a, [hBGMapThird]
+	push af
+	call .Attr
+	pop af
+	ldh [hBGMapThird], a
+	cp 2
+	jr nz, .Tiles
+	xor a
+	ld [wAttrSyncPending], a
+	jr .Tiles
+
+.not_mode_1
 	dec a ; 2
 	jr z, .Attr
 

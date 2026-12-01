@@ -618,7 +618,8 @@ HOF_AnimatePlayerPic:
 	ld de, wGameTimeHours
 	lb bc, 2, 3
 	call PrintNum
-	ld [hl], "<COLON>"
+	ld de, .Colon
+	call PlaceString
 	inc hl
 	ld de, wGameTimeMinutes
 	lb bc, PRINTNUM_LEADINGZEROS | 1, 2
@@ -626,6 +627,9 @@ HOF_AnimatePlayerPic:
 	call WaitBGMap
 	farcall ProfOaksPCRating
 	ret
+
+.Colon:
+	db ":@"
 
 .PlayTime:
 	db "PLAY TIME@"

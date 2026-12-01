@@ -206,7 +206,8 @@ TrainerCard_PrintTopHalfOfCard:
 	ld de, wGameTimeHours
 	lb bc, 2, 3
 	call PrintNum
-	ld [hl], "<COLON>"
+	ld de, .Colon
+	call PlaceString
 	inc hl
 	ld de, wGameTimeMinutes
 	lb bc, PRINTNUM_LEADINGZEROS | 1, 2
@@ -217,6 +218,9 @@ TrainerCard_PrintTopHalfOfCard:
 	ldh [hGraphicStartTile], a
 	predef PlaceGraphic
 	ret
+
+.Colon:
+	db ":@"
 
 .Name:
 	db "NAME@"

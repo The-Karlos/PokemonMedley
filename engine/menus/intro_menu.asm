@@ -528,7 +528,7 @@ Continue_LoadMenuHeader:
 .MenuData_NoDex:
 	db 0 ; flags
 	db 4 ; items
-	db "PLAYER <PLAYER>@"
+	db "PLAYER@"
 	db "BADGES@"
 	db " @"
 	db "TIME@"
@@ -609,11 +609,15 @@ Continue_DisplayGameTime:
 	ld de, wGameTimeHours
 	lb bc, 2, 3
 	call PrintNum
-	ld [hl], "<COLON>"
+	ld de, .Colon
+	call PlaceString
 	inc hl
 	ld de, wGameTimeMinutes
 	lb bc, PRINTNUM_LEADINGZEROS | 1, 2
 	jp PrintNum
+
+.Colon:
+	db ":@"
 
 OakSpeech:
 	call ClearTilemap

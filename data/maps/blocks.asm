@@ -80,6 +80,12 @@ SECTION "Map Blocks 4", ROMX
 HeraldHouse_Blocks:
 	INCBIN "maps/House.ablk"
 
+TestHouse_Blocks:
+	INCBIN "maps/TestHouse.ablk"
+
+TestHouseTrainers_Blocks:
+	INCBIN "maps/TestHouseTrainers.ablk"
+
 HeraldPokecenter_Blocks:
 	INCBIN "maps/Pokecenter1F.ablk"
 

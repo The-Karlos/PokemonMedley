@@ -371,8 +371,6 @@ Script_repeattext:
 	ret
 
 MapScriptTextbox:
-	newfarcall TryOverworldVWFTextbox
-	ret c
 	jp MapTextbox
 
 Script_waitbutton:

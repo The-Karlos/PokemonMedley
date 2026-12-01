@@ -742,7 +742,10 @@ InitializeIRCommunicationInterrupts:
 	xor a
 	ldh [rIF], a
 	call BeginIRCommunication
-; waits for ~$40400 cycles = ~0.25 seconds
+; Keep the startup delay at approximately 0.25 seconds at double speed.
+	push bc
+	ld c, 2
+.wait_half
 	xor a
 	ld b, a
 .busy_wait
@@ -750,13 +753,16 @@ InitializeIRCommunicationInterrupts:
 	jr nz, .busy_wait
 	inc b
 	jr nz, .busy_wait
+	dec c
+	jr nz, .wait_half
+	pop bc
 	ret
 
 StartFastIRTimer:
-; Starts a 65,536 Hz timer that interrupts every 3 increments (21,845 Hz).
+; Double the timer increments to retain the normal-speed IR pulse timing.
 	xor a
 	ldh [rTAC], a
-	ld a, -2
+	ld a, -4
 	ldh [rTMA], a
 	ldh [rTIMA], a
 	ld a, rTAC_65536_HZ
@@ -766,7 +772,7 @@ StartFastIRTimer:
 	ret
 
 StartSlowIRTimer:
-; Starts a 65,536 Hz timer that interrupts every 256 increments (256 Hz).
+; Starts a 131,072 Hz timer that interrupts every 256 increments (512 Hz).
 	xor a
 	ldh [rTAC], a
 	ldh [rTMA], a
@@ -1019,7 +1025,7 @@ SendIRDataMessage:
 	cpl
 	ld b, a
 
-	ld a, -12
+	ld a, -24
 	ldh [rTMA], a
 .byte_loop
 	inc b
@@ -1053,7 +1059,7 @@ SendIRDataMessage:
 	inc d
 .wait
 	ldh a, [rTIMA]
-	cp -8
+	cp -16
 	jr c, .wait
 	ld a, rRP_ENABLE_READ_MASK
 	ldh [rRP], a
@@ -1071,7 +1077,7 @@ SendIRDataMessage:
 	jr .bit_loop
 
 .done
-	ld a, -2
+	ld a, -4
 	ldh [rTMA], a
 	xor a
 	ldh [rIF], a
@@ -1209,7 +1215,8 @@ ReceiveIRDataMessage:
 	ldh a, [rTIMA]
 	ldh [hMGPrevTIMA], a
 	sub d
-	cp $12
+	; The timer advances twice as fast in double-speed mode.
+	cp $24
 	jr c, .zero
 	set 0, e
 	jr .ok

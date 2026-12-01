@@ -2,6 +2,26 @@
 
 Defined in [macros/scripts/text.asm](https://github.com/pret/pokecrystal/blob/master/macros/scripts/text.asm) and [home/text.asm:TextCommands](https://github.com/pret/pokecrystal/blob/master/home/text.asm).
 
+All text is proportional font5. `PlaceString`, `PrintNum` and the text box
+commands place each character through `TextPoolPlaceChar`
+(`engine/gfx/text_pool.asm`), which composes the glyphs into a pool of tiles
+`$80`-`$DF` of VRAM bank 0. Each tilemap cell that holds text gets a pool tile;
+spaces use the shared blank tile `$7f`. `TextPoolFlush` uploads the changed
+tiles. Tiles `$E0`-`$FF` hold fixed symbols, and the frame pieces keep their
+own tiles. Characters without a font5 width are placed as raw fixed tiles.
+
+Because pool tile numbers are not character codes, never write characters
+directly into the tilemap or read them back from it. Print a string with
+`PlaceString` instead.
+
+Grids that need one glyph per 8 pixel cell (the naming screen keyboard) use
+`TextPoolPlaceFixedChar`, which also records the character so that
+`TextPoolReadFixedChar` can return it for a tilemap cell.
+
+Bill's PC renders held-item names into its own tile buffer with
+`PlaceNextFont5VWFChar` (`engine/gfx/vwf.asm`), using the same font5 glyphs and
+widths.
+
 
 ## `$00`: `text_start`
 

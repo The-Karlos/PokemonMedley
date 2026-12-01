@@ -7,6 +7,7 @@ LoadBattleMenu:
 	ld a, [wMenuCursorPosition]
 	ld [wBattleMenuCursorPosition], a
 	call ExitMenu
+	call CGBOnly_CopyTilemapAtOnce
 	ret
 
 SafariBattleMenu: ; unreferenced
@@ -26,6 +27,7 @@ CommonBattleMenu:
 	ld a, [wMenuCursorPosition]
 	ld [wBattleMenuCursorPosition], a
 	call ExitMenu
+	call CGBOnly_CopyTilemapAtOnce
 	ret
 
 BattleMenuHeader:

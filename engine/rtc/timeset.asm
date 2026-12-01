@@ -339,7 +339,8 @@ OakText_ResponseToSetTime:
 	ld a, [wInitHourBuffer]
 	ld c, a
 	call PrintHour
-	ld [hl], ":"
+	ld de, .Colon
+	call PlaceString
 	inc hl
 	ld de, wInitMinuteBuffer
 	lb bc, PRINTNUM_LEADINGZEROS | 1, 2
@@ -374,6 +375,9 @@ OakText_ResponseToSetTime:
 .OakTimeSoDarkText:
 	text_far _OakTimeSoDarkText
 	text_end
+
+.Colon:
+	db ":@"
 
 TimeSetBackgroundGFX:
 INCBIN "gfx/new_game/timeset_bg.1bpp"

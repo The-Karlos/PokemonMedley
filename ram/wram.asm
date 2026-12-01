@@ -200,6 +200,15 @@ wTilePermissions::
 	db
 
 
+SECTION "Text Pool", WRAM0
+
+wTextPoolEnabled:: db
+wTextPoolDirty:: db
+wTextPoolChar:: db
+wAttrSyncPending:: db ; nonzero: UpdateBGMap mode 1 also uploads wAttrmap
+wTextPoolSpare:: ds 2
+
+
 SECTION "wSpriteAnims", WRAM0
 
 UNION
@@ -1679,6 +1688,7 @@ wDebugTilesetCurColor:: db
 NEXTU
 ; stats screen
 wStatsScreenFlags:: db
+wSummaryMoveCursor:: db
 
 NEXTU
 ; battle tower
@@ -3713,22 +3723,36 @@ ENDU
 
 SECTION "Overworld VWF", WRAMX, BANK[2], ALIGN[4]
 
-wOverworldVWFText:: ds 256
-wOverworldVWFTiles:: ds (2 * TEXTBOX_INNERW + 1) tiles
-wOverworldVWFTextBank:: db
-wOverworldVWFLine:: db
-wOverworldVWFPreviousBank:: db
-wOverworldVWFSourceBank:: db
-wOverworldVWFRamAddress:: dw
-wOverworldVWFNumberFlags:: db
-wOverworldVWFNumberBytes:: ds 7
-wOverworldVWFNumberText:: ds 16
-wOverworldVWFDotsCount:: db
-wOverworldVWFFarDepth:: db
-wOverworldVWFFarBank:: db
-wOverworldVWFFarReturn:: dw
-wOverworldVWFFarStack:: ds 3 * 4
 wStatsScreenFrontpicTileCount:: db
+
+SECTION "Text Pool RAM", WRAMX, BANK[5], ALIGN[4]
+
+wTextPoolFirst:: db
+wTextPoolCount:: db
+wTextPoolPx:: db
+wTextPoolOpen:: db
+wTextPoolCell:: dw
+wTextPoolWidth:: db
+wTextPoolGlyph:: dw
+wTextPoolSlot:: db
+wTextPoolAcquireCell:: dw
+wTextPoolNumFlags:: db
+wTextPoolNumStart:: dw
+wTextPoolNumLength:: db
+wTextPoolNumSrc:: dw
+wTextPoolNumRemain:: db
+wTextPoolNumWidth:: db
+wTextPoolNumBuffer:: ds 16
+wTextPoolStageSlot:: ds 16
+wTextPoolStageDirty:: ds 16
+wTextPoolStageLast:: db
+wTextPoolNext:: db
+wTextPoolUsed:: ds 120
+wTextPoolScratch:: ds 2 tiles
+wTextPoolFixed:: db
+wTextPoolShadow:: ds SCREEN_WIDTH * SCREEN_HEIGHT
+	ds ALIGN[4] ; HDMA sources must be 16-byte aligned
+wTextPoolStage:: ds 16 tiles
 
 SECTION "Stack RAM", WRAMX
 

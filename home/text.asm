@@ -1,17 +1,7 @@
 ClearBox::
-; Fill a c*b box at hl with blank tiles and return it to VRAM bank 0.
-	push de
-	push hl
-	push bc
+; Fill a c*b box at hl with blank tiles.
 	ld a, " "
-	call FillBoxWithByte
-	pop bc
-	pop hl
-	push hl
-	newfarcall ResetBoxVRAMBank
-	pop hl
-	pop de
-	ret
+	jr FillBoxWithByte
 
 FillBoxWithByte::
 .row
@@ -157,12 +147,6 @@ RadioTerminator::
 	text_end
 
 PrintOverworldText::
-	push bc
-	ldh a, [hROMBank]
-	ld b, a
-	newfarcall TryOverworldVWFTextbox
-	pop bc
-	ret c
 	newfarcall PrepareOverworldTextFallback
 	ld a, [wOverworldWeatherTransition]
 	push af
@@ -174,10 +158,6 @@ PrintOverworldText::
 	jp BuenaPrintText
 
 PrintText::
-	ldh a, [hROMBank]
-	ld b, a
-	newfarcall TryBattleVWFTextbox
-	ret c
 	call SetUpTextbox
 	; fallthrough
 
@@ -215,32 +195,9 @@ FarPlaceString::
 	rst Bankswitch
 	ret
 
-PlaceVWFString::
-; Place string de at hl with offset in c.
-; Read while in ROM0 so [de] can be from any ROMX bank.
-.loop
-	ld a, [de]
-	newfarcall PlaceNextVWFChar
-	jr nz, .loop
-	ret
-
-GetVWFLength::
-; Returns length of string de in a.
-; Read while in ROM0 so [de] can be from any ROMX bank.
-	push de
-	push bc
-	ld c, 0
-.loop
-	ld a, [de]
-	newfarcall _GetNextVWFLength
-	jr nz, .loop
-	ld a, c
-	pop bc
-	pop de
-	ret
-
 PlaceString::
 	push hl
+	newfarcall TextPoolBeginString
 	; fallthrough
 
 PlaceNextChar::
@@ -249,6 +206,15 @@ PlaceNextChar::
 	jr nz, CheckDict
 	ld b, h
 	ld c, l
+	ld a, [wTextPoolDirty]
+	and a
+	jr z, .done
+	push bc
+	push hl
+	newfarcall TextPoolFlush
+	pop hl
+	pop bc
+.done
 	pop hl
 	ret
 
@@ -314,7 +280,7 @@ ENDM
 	dict "<ENEMY>",   PlaceEnemysName
 	dict "<PLAY_G>",  PlaceGenderedPlayerName
 
-	ld [hli], a
+	newfarcall TextPoolPlaceChar
 	call PrintLetterDelay
 	jp NextChar
 
@@ -640,6 +606,7 @@ TextScroll::
 
 Text_WaitBGMap::
 	push bc
+	newfarcall TextPoolFlush
 	ldh a, [hOAMUpdate]
 	push af
 	ld a, 1
@@ -683,6 +650,7 @@ PokeFluteTerminator::
 	text_end
 
 PrintTextboxTextAt::
+	newfarcall TextPoolBeginTextbox
 	ld a, [wTextboxFlags]
 	push af
 	set TEXT_DELAY_F, a

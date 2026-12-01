@@ -17,7 +17,6 @@ INCLUDE "engine/events/haircut.asm"
 
 SECTION "bank2", ROMX
 
-INCLUDE "engine/overworld/player_object.asm"
 INCLUDE "engine/math/sine.asm"
 INCLUDE "engine/predef.asm"
 INCLUDE "engine/gfx/color.asm"
@@ -25,6 +24,7 @@ INCLUDE "engine/gfx/color.asm"
 
 SECTION "bank3", ROMX
 
+INCLUDE "engine/overworld/player_object.asm"
 INCLUDE "engine/events/checktime.asm"
 INCLUDE "engine/events/specials.asm"
 INCLUDE "engine/math/print_num.asm"
@@ -212,6 +212,7 @@ INCLUDE "engine/events/lucky_number.asm"
 INCLUDE "engine/pokemon/caught_data.asm"
 INCLUDE "engine/pokemon/search_party.asm"
 INCLUDE "engine/pokemon/stats_screen.asm"
+INCLUDE "data/pokemon/summary_maps.asm"
 INCLUDE "engine/events/catch_tutorial.asm"
 INCLUDE "engine/movie/evolution_animation.asm"
 INCLUDE "engine/movie/init_hof_credits.asm"
@@ -697,6 +698,14 @@ INCLUDE "engine/gfx/copy_tilemap_at_once.asm"
 
 SECTION "VWF", ROMX
 INCLUDE "engine/gfx/vwf.asm"
+
+
+SECTION "Summary Bars", ROMX, ALIGN[4] ; GDMA sources must be 16-byte aligned
+TypeBarsGFX:
+INCBIN "gfx/stats/type_bars.2bpp"
+
+StatusBarsGFX:
+INCBIN "gfx/stats/status_bars.2bpp"
 
 
 SECTION "Stadium 2 Checksums", ROMX[$7DE0], BANK[$7F]

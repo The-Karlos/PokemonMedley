@@ -1,5 +1,5 @@
 Font:
-INCBIN "gfx/font/font.1bpp"
+INCBIN "gfx/font/font5.1bpp"
 
 FontBattleExtra:
 INCBIN "gfx/font/font_battle_extra.2bpp"
@@ -19,6 +19,9 @@ INCBIN "gfx/frames/9.1bpp" ; unused
 
 StatsScreenPageTilesGFX:
 INCBIN "gfx/stats/stats_tiles.2bpp"
+
+SummaryScreenTilesGFX:
+INCBIN "gfx/stats/summary.2bpp"
 
 EnemyHPBarBorderGFX:
 INCBIN "gfx/battle/enemy_hp_bar_border.1bpp"

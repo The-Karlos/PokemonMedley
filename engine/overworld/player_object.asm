@@ -175,7 +175,7 @@ CopyMapObjectToObjectStruct:
 	call GetSpriteVTile
 	ld [wTempObjectCopySpriteVTile], a
 
-	call GetObjectColorSlot
+	newfarcall GetObjectColorSlot
 	ld [wTempObjectCopyPalette], a
 
 	ld hl, MAPOBJECT_MOVEMENT

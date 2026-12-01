@@ -582,6 +582,7 @@ HeraldRoute_MapEvents:
 	def_warp_events
 	warp_event 26,  5, REGISTRATION_CENTER, 1
 	warp_event 4,   4, HERALD_GROTTO, 1
+	warp_event 35, 17, TEST_HOUSE, 1
 
 	def_coord_events
 	coord_event 36, 2, SCENE_HERALD_ROUTE_ROCKETS, BlockingRocket3Script

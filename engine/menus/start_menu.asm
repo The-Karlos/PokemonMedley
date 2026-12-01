@@ -100,6 +100,7 @@ StartMenu::
 	call SetUpMenu
 	ld a, $ff
 	ld [wMenuSelection], a
+	ld [wTextPoolSpare], a ; force the clock to be drawn
 .loop
 	call .PrintMenuClock
 	call GetScrollingMenuJoypad
@@ -329,8 +330,23 @@ endr
 .PrintMenuClock:
 	call .IsMenuClockOn
 	ret z
+	call UpdateTime
+	ldh a, [hMinutes]
+	ld hl, wTextPoolSpare
+	cp [hl]
+	jr nz, .clock_changed
+	ldh a, [hHours]
+	inc hl
+	cp [hl]
+	ret z
+.clock_changed
 	call ._DrawMenuClockTextBox
-	jp .MenuClockText
+	call .MenuClockText
+	ldh a, [hMinutes]
+	ld [wTextPoolSpare], a
+	ldh a, [hHours]
+	ld [wTextPoolSpare + 1], a
+	ret
 
 ._DrawMenuClockTextBox:
 	call .IsMenuClockOn

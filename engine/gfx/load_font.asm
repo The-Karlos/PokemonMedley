@@ -16,23 +16,12 @@ Get2bppOptionalHDMA: ; unreferenced
 	jp Get2bpp
 
 _LoadStandardFont::
-	ld de, Font
-	ld hl, vTiles1
-	lb bc, BANK(Font), 32 ; "A" to "]"
-	call Get1bppViaHDMA
-	ld de, Font + 32 * LEN_1BPP_TILE
-	ld hl, vTiles1 tile $20
-	lb bc, BANK(Font), 26 ; "a" to "z" (skip "┌" to "┘")
-	call Get1bppViaHDMA
-	ld de, Font + 64 * LEN_1BPP_TILE
-	ld hl, vTiles1 tile $40
-	lb bc, BANK(Font), 32 ; $c0 to "←"
-	call Get1bppViaHDMA
-	ld de, Font + 96 * LEN_1BPP_TILE
+; Text is composed into pool tiles ($80-$df) at print time. Only the symbols
+; that are written directly to the tilemap ($e0-$ff) need fixed tiles.
+	ld de, Font5VWFCharacterGFX + ($e0 - FIRST_VWF_CHAR) * LEN_1BPP_TILE
 	ld hl, vTiles1 tile $60
-	lb bc, BANK(Font), 32 ; "'" to "9"
-	call Get1bppViaHDMA
-	ret
+	lb bc, BANK(Font5VWFCharacterGFX), 32
+	jp Get1bppViaHDMA
 
 _LoadFontsExtra1::
 	jr LoadFrame
@@ -112,6 +101,18 @@ StatsScreen_LoadFont:
 	ld hl, vTiles2 tile $55
 	lb bc, BANK(ExpBarGFX), 8
 	call Get2bppViaHDMA
+	call LoadStatsScreenPageTilesGFX
+	; the summary tiles skip $3f-$41 (shiny icon and EXP bar end caps)
+	ld de, SummaryScreenTilesGFX
+	ld hl, vTiles2 tile $31
+	lb bc, BANK(SummaryScreenTilesGFX), 14
+	call Get2bppViaHDMA
+	ld de, SummaryScreenTilesGFX + 14 tiles
+	ld hl, vTiles2 tile $42
+	lb bc, BANK(SummaryScreenTilesGFX), NUM_SUMMARY_SCREEN_TILES - 14
+	call Get2bppViaHDMA
+	ret
+
 LoadStatsScreenPageTilesGFX:
 	ld de, StatsScreenPageTilesGFX
 	ld hl, vTiles2 tile $31

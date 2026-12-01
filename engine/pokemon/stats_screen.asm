@@ -1,15 +1,19 @@
 	const_def
-	const PINK_PAGE   ; 0
-	const GREEN_PAGE  ; 1
-	const BLUE_PAGE   ; 2
-	const ORANGE_PAGE ; 3
+	const INFO_PAGE  ; 0
+	const MOVES_PAGE ; 1
+	const STATS_PAGE ; 2
 DEF NUM_STAT_PAGES EQU const_value
+DEF LAST_STAT_PAGE EQU STATS_PAGE
 
 DEF STAT_PAGE_MASK EQU %00000011
+DEF STAT_SUBMODE_MASK EQU %00001100 ; Stats page: 0 stats, 1 DVs, 2 EVs
+DEF STAT_SUBMODE_STEP EQU %00000100
+DEF STAT_SUBMODE_EVS EQU 2 * STAT_SUBMODE_STEP
 	const_def 4
 	const STATS_SCREEN_PLACE_FRONTPIC ; 4
 	const STATS_SCREEN_ANIMATE_MON    ; 5
 	const STATS_SCREEN_ANIMATE_EGG    ; 6
+	const STATS_SCREEN_MOVE_SELECT    ; 7
 
 BattleStatsScreenInit:
 	ld a, [wLinkMode]
@@ -69,7 +73,7 @@ StatsScreenMain:
 	ld [wJumptableIndex], a
 	ld [wStatsScreenFlags], a
 
-	ld [wStatsScreenFlags], a ; PINK_PAGE
+	ld [wStatsScreenFlags], a ; INFO_PAGE
 
 .loop
 	ld a, [wJumptableIndex]
@@ -87,7 +91,7 @@ StatsScreenMobile:
 	ld [wJumptableIndex], a
 	ld [wStatsScreenFlags], a
 
-	ld [wStatsScreenFlags], a ; PINK_PAGE
+	ld [wStatsScreenFlags], a ; INFO_PAGE
 
 .loop
 	farcall Mobile_SetOverworldDelay
@@ -286,29 +290,30 @@ StatsScreen_GetJoypad:
 	ret
 
 StatsScreen_JoypadAction:
-	push af
+	ld b, a
 	ld a, [wStatsScreenFlags]
+	bit STATS_SCREEN_MOVE_SELECT, a
+	jp nz, .select_mode
 	maskbits NUM_STAT_PAGES
 	ld c, a
-	pop af
-	bit B_BUTTON_F, a
+	bit B_BUTTON_F, b
 	jp nz, .b_button
-	bit D_LEFT_F, a
-	jr nz, .d_left
-	bit D_RIGHT_F, a
-	jr nz, .d_right
-	bit A_BUTTON_F, a
-	jr nz, .a_button
-	bit D_UP_F, a
-	jr nz, .d_up
-	bit D_DOWN_F, a
-	jr nz, .d_down
-	jr .done
+	bit D_LEFT_F, b
+	jp nz, .d_left
+	bit D_RIGHT_F, b
+	jp nz, .d_right
+	bit A_BUTTON_F, b
+	jp nz, .a_button
+	bit D_UP_F, b
+	jp nz, .d_up
+	bit D_DOWN_F, b
+	jp nz, .d_down
+	ret
 
 .d_down
 	ld a, [wMonType]
 	cp BUFFERMON
-	jr z, .next_storage
+	jp z, .next_storage
 	cp BOXMON
 	jr nc, .done
 	and a
@@ -351,22 +356,30 @@ StatsScreen_JoypadAction:
 
 .a_button
 	ld a, c
-	cp ORANGE_PAGE ; last page
-	jr z, .b_button
+	cp STATS_PAGE
+	jp z, .cycle_submode
+	cp MOVES_PAGE
+	jr nz, .done
+	ld hl, wStatsScreenFlags
+	set STATS_SCREEN_MOVE_SELECT, [hl]
+	xor a
+	ld [wSummaryMoveCursor], a
+	jp StatsScreen_RefreshMovesText
+
 .d_right
 	inc c
-	ld a, ORANGE_PAGE ; last page
+	ld a, LAST_STAT_PAGE
 	cp c
 	jr nc, .set_page
-	ld c, PINK_PAGE ; first page
+	ld c, INFO_PAGE ; first page
 	jr .set_page
 
 .d_left
 	ld a, c
 	dec c
-	and a ; PINK_PAGE is the first page
+	and a ; INFO_PAGE is the first page
 	jr nz, .set_page
-	ld c, ORANGE_PAGE ; last page
+	ld c, LAST_STAT_PAGE
 	jr .set_page
 
 .prev_storage
@@ -377,7 +390,7 @@ StatsScreen_JoypadAction:
 
 .set_page
 	ld a, [wStatsScreenFlags]
-	and ~STAT_PAGE_MASK
+	and (1 << STATS_SCREEN_PLACE_FRONTPIC) | (1 << STATS_SCREEN_ANIMATE_MON) | (1 << STATS_SCREEN_ANIMATE_EGG)
 	or c
 	ld [wStatsScreenFlags], a
 	ld h, 4
@@ -392,6 +405,8 @@ StatsScreen_JoypadAction:
 	ld [wCurPartySpecies], a
 	ld [wCurSpecies], a
 .load_mon
+	ld hl, wStatsScreenFlags
+	res STATS_SCREEN_MOVE_SELECT, [hl]
 	ld h, 0
 	call StatsScreen_SetJumptableIndex
 	ret
@@ -401,49 +416,64 @@ StatsScreen_JoypadAction:
 	call StatsScreen_SetJumptableIndex
 	ret
 
+.cycle_submode
+	ld a, [wStatsScreenFlags]
+	ld b, a
+	and STAT_SUBMODE_MASK
+	cp STAT_SUBMODE_EVS
+	ld a, b
+	jr nz, .next_submode
+	and ~STAT_SUBMODE_MASK
+	jr .store_submode
+.next_submode
+	add STAT_SUBMODE_STEP
+.store_submode
+	ld [wStatsScreenFlags], a
+	ld h, 4
+	jp StatsScreen_SetJumptableIndex
+
+.select_mode
+	ld a, b
+	and A_BUTTON | B_BUTTON
+	jr nz, .exit_select
+	bit D_UP_F, b
+	jr nz, .select_up
+	bit D_DOWN_F, b
+	ret z
+	ld a, [wSummaryMoveCursor]
+	inc a
+	cp NUM_MOVES
+	ret nc
+	ld e, a
+	ld d, 0
+	ld hl, wTempMonMoves
+	add hl, de
+	ld a, [hl]
+	and a
+	ret z
+	ld a, e
+	jr .store_cursor
+
+.select_up
+	ld a, [wSummaryMoveCursor]
+	and a
+	ret z
+	dec a
+.store_cursor
+	ld [wSummaryMoveCursor], a
+	jp StatsScreen_RefreshMovesText
+
+.exit_select
+	ld hl, wStatsScreenFlags
+	res STATS_SCREEN_MOVE_SELECT, [hl]
+	jp StatsScreen_RefreshMovesText
+
 StatsScreen_InitUpperHalf:
-	call .PlaceHPBar
 	xor a
 	ldh [hBGMapMode], a
 	ld a, [wBaseSpecies]
 	ld [wCurSpecies], a
-	call GetPokemonIndexFromID
-	ld a, h
-	ld h, l
-	ld l, a
-	push hl
-	ld hl, sp + 0
-	ld d, h
-	ld e, l
-	hlcoord 8, 0
-	ld a, "№"
-	ld [hli], a
-	ld a, "."
-	ld [hli], a
-	lb bc, PRINTNUM_LEADINGZEROS | 2, 3
-	call PrintNum
-	add sp, 2
-	hlcoord 14, 0
-	call PrintLevel
-	ld hl, .NicknamePointers
-	call GetNicknamePointer
-	call CopyNickname
-	hlcoord 8, 2
-	call PlaceString
-	hlcoord 18, 0
-	call .PlaceGenderChar
-	hlcoord 9, 4
-	ld a, "/"
-	ld [hli], a
-	ld a, [wBaseSpecies]
-	ld [wNamedObjectIndex], a
-	call GetPokemonName
-	call PlaceString
-	call StatsScreen_PlaceHorizontalDivider
-	call StatsScreen_PlacePageSwitchArrows
-	call StatsScreen_PlaceShinyIcon
-	ret
-
+	; fall through to PlaceHPBar
 .PlaceHPBar:
 	ld hl, wTempMonHP
 	ld a, [hli]
@@ -456,24 +486,43 @@ StatsScreen_InitUpperHalf:
 	farcall ComputeHPBarPixels
 	ld hl, wCurHPPal
 	call SetHPPal
-	ld b, SCGB_STATS_SCREEN_HP_PALS
-	call GetSGBLayout
-	call DelayFrame
 	ret
 
-.PlaceGenderChar:
+StatsScreen_PlaceLeftColumn:
+; The part of the card shared by every page, below the portrait.
+	ld a, [wBaseSpecies]
+	call GetPokemonIndexFromID
+	ld a, h
+	ld h, l
+	ld l, a
+	push hl
+	ld hl, sp + 0
+	ld d, h
+	ld e, l
+	hlcoord 1, 8
+	ld a, "№"
+	ld [hli], a
+	ld a, "."
+	ld [hli], a
+	lb bc, PRINTNUM_LEADINGZEROS | 2, 3
+	call PrintNum
+	add sp, 2
+	hlcoord 2, 10
+	call PrintLevel
+	hlcoord 6, 10
 	push hl
 	farcall GetGender
 	pop hl
-	ret c
+	jr c, .no_gender
 	ld a, "♂"
 	jr nz, .got_gender
 	ld a, "♀"
 .got_gender
 	ld [hl], a
-	ret
+.no_gender
+	jp StatsScreen_PlaceShinyIcon
 
-.NicknamePointers:
+StatsScreenNicknamePointers:
 	dw wPartyMonNicknames
 	dw wOTPartyMonNicknames
 	dw wBufferMonNickname ; unused
@@ -481,18 +530,13 @@ StatsScreen_InitUpperHalf:
 	dw wBufferMonNickname ; unused
 	dw wBufferMonNickname
 
-StatsScreen_PlaceVerticalDivider: ; unreferenced
-; The Japanese stats screen has a vertical divider.
-	hlcoord 7, 0
-	ld bc, SCREEN_WIDTH
-	ld d, SCREEN_HEIGHT
-.loop
-	ld a, $31 ; vertical divider
-	ld [hl], a
-	add hl, bc
-	dec d
-	jr nz, .loop
-	ret
+StatsScreenOTNamePointers:
+	dw wPartyMonOTs
+	dw wOTPartyMonOTs
+	dw wBufferMonOT ; unused
+	dw wBufferMonOT ; unused
+	dw wBufferMonOT ; unused
+	dw wBufferMonOT
 
 StatsScreen_PlaceHorizontalDivider:
 	hlcoord 0, 7
@@ -504,60 +548,82 @@ StatsScreen_PlaceHorizontalDivider:
 	jr nz, .loop
 	ret
 
-StatsScreen_PlacePageSwitchArrows:
-	hlcoord 10, 6
-	ld [hl], "◀"
-	hlcoord 19, 6
-	ld [hl], "▶"
-	ret
-
 StatsScreen_PlaceShinyIcon:
 	ld bc, wTempMonDVs
 	farcall CheckShininess
 	ret nc
-	hlcoord 19, 0
+	hlcoord 6, 8
 	ld [hl], "⁂"
 	ret
 
 StatsScreen_LoadGFX:
+; Build the whole page while the screen is blank, then show it at once.
 	ld a, [wBaseSpecies]
 	ld [wTempSpecies], a
 	ld [wCurSpecies], a
 	xor a
 	ldh [hBGMapMode], a
-	call .ClearBox
-	call .PageTilemap
+	call ClearBGPalettes
+	xor a
+	ldh [hBGMapMode], a
+	call .PlaceMap
+	call StatsScreen_PlaceLeftColumn
 	call .LoadPals
+	call .PageTilemap
 	ld hl, wStatsScreenFlags
 	bit STATS_SCREEN_PLACE_FRONTPIC, [hl]
-	jr nz, .place_frontpic
-	call SetDefaultBGPAndOBP
-	jr .render_text
-
-.place_frontpic
+	jr z, .show
 	call StatsScreen_PlaceFrontpic
-	newfarcall RenderStatsScreenUpperVWF
-.render_text
-	newfarcall RenderStatsScreenPageVWF
+	call ClearBGPalettes
+	xor a
+	ldh [hBGMapMode], a
+.show
+	call CopyTilemapAtOnce
+	farcall FinishSummaryPals
 	ret
 
-.ClearBox:
-	newfarcall ClearStatsScreenVWFAttributes
+.PlaceMap:
+; Draw the page background, leaving the portrait cells untouched.
 	ld a, [wStatsScreenFlags]
 	maskbits NUM_STAT_PAGES
-	ld c, a
-	call StatsScreen_LoadPageIndicators
-	hlcoord 0, 8
-	lb bc, 10, 20
-	call ClearBox
+	ld hl, SummaryPageMaps
+	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
+	call AddNTimes
+	ld d, h
+	ld e, l
+	hlcoord 0, 0
+	ld b, SCREEN_HEIGHT
+.row
+	ld a, b
+	cp SCREEN_HEIGHT - 7
+	jr c, .full_row
+	cp SCREEN_HEIGHT
+	jr z, .full_row
+	ld c, 7
+.skip
+	inc hl
+	inc de
+	dec c
+	jr nz, .skip
+	ld c, SCREEN_WIDTH - 7
+	jr .copy
+.full_row
+	ld c, SCREEN_WIDTH
+.copy
+	ld a, [de]
+	inc de
+	ld [hli], a
+	dec c
+	jr nz, .copy
+	dec b
+	jr nz, .row
 	ret
 
 .LoadPals:
 	ld a, [wStatsScreenFlags]
 	maskbits NUM_STAT_PAGES
 	ld c, a
-	farcall LoadStatsScreenPals
-	call DelayFrame
+	farcall LoadSummaryPagePals
 	ld hl, wStatsScreenFlags
 	set STATS_SCREEN_ANIMATE_MON, [hl]
 	ret
@@ -572,90 +638,702 @@ StatsScreen_LoadGFX:
 .Jumptable:
 ; entries correspond to *_PAGE constants
 	table_width 2
-	dw LoadPinkPage
-	dw LoadGreenPage
-	dw LoadBluePage
-	dw LoadOrangePage
+	dw LoadInfoPage
+	dw LoadMovesPage
+	dw LoadStatsPage
 	assert_table_length NUM_STAT_PAGES
 
-LoadPinkPage:
-	hlcoord 0, 9
-	ld b, $0
-	predef DrawPlayerHP
-	hlcoord 8, 9
-	ld [hl], $41 ; right HP/exp bar end cap
-	ld de, .Status_Type
-	hlcoord 0, 12
-	call PlaceString
-	ld a, [wTempMonPokerusStatus]
-	ld b, a
-	and $f
-	jr nz, .HasPokerus
+StatsScreen_BadgeAttr:
+; Colour b cells at hl with palette c.
+	ld de, wAttrmap - wTilemap
+	add hl, de
+	ld a, c
+	ld c, b
+	ld b, 0
+	jp ByteFill
+
+StatsScreen_PlaceTypeBar:
+; Place the bar of type b at hl, coloured with palette c.
+	push hl
+	push bc
+	farcall SetSummaryTypePal
 	ld a, b
-	and $f0
-	jr z, .NotImmuneToPkrs
-	hlcoord 8, 8
-	ld [hl], "." ; Pokérus immunity dot
-.NotImmuneToPkrs:
+	ld e, a
+	ld d, 0
+	ld hl, SummaryTypeBarRows
+	add hl, de
+	ld a, [hl]
+	ld l, a
+	ld h, 0
+rept 6
+	add hl, hl
+endr
+	ld de, TypeBarsGFX
+	add hl, de
+	ld d, h
+	ld e, l
+	pop bc
+	pop hl
+	ld b, 4
+	jr StatsScreen_PlaceBar
+
+StatsScreen_PlaceStatusBar:
+; Place the bar of status index b at hl, coloured with palette c.
+	push hl
+	push bc
+	farcall SetSummaryStatusPal
+	ld a, b
+	ld l, a
+	ld h, 0
+rept 5
+	add hl, hl
+endr
+	ld de, StatusBarsGFX
+	add hl, de
+	ld d, h
+	ld e, l
+	pop bc
+	pop hl
+	ld b, 2
+	; fallthrough
+
+StatsScreen_PlaceBar:
+; Place a bar of b tiles from de at hl, using palette c. Its tiles live in
+; VRAM bank 1 ($80 and up), where the text pool never goes.
+	push hl
+	push bc
+	ld a, c
+	cp 5
+	jr c, .got_slot
+	dec a
+.got_slot
+	sub 2 ; palettes 2, 3, 5, 6 -> slots 0-3
+	push af
+	swap a
+	add a
+	add a
+	ld l, a
+	ld h, HIGH(vTiles1)
+	ld c, b
+	ld b, BANK(TypeBarsGFX)
+	di
+	ld a, 1
+	ldh [rVBK], a
+	call SafeHDMATransfer
+	xor a
+	ldh [rVBK], a
+	ei
+	pop af
+	add a
+	add a
+	add $80
+	ld d, a
+	pop bc
+	pop hl
+	push hl
+	push bc
+.tile
+	ld a, d
+	ld [hli], a
+	inc d
+	dec b
+	jr nz, .tile
+	pop bc
+	pop hl
+	ld de, wAttrmap - wTilemap
+	add hl, de
+	ld a, c
+	or VRAM_BANK_1
+	ld c, b
+	ld b, 0
+	jp ByteFill
+
+SummaryTypeBarRows:
+; entries correspond to types; the row of each type in gfx/stats/type_bars.png
+	table_width 1
+	db 0  ; NORMAL
+	db 5  ; FIGHTING
+	db 10 ; FLYING
+	db 15 ; POISON
+	db 1  ; GROUND
+	db 6  ; ROCK
+	db 7  ; BIRD
+	db 11 ; BUG
+	db 9  ; DARK
+	db 2  ; STEEL
+	assert_table_length UNUSED_TYPES
+	rept UNUSED_TYPES_END - UNUSED_TYPES - 1
+		db 7 ; ???
+	endr
+	db 7  ; CURSE_TYPE
+	assert_table_length UNUSED_TYPES_END
+	db 12 ; FIRE
+	db 17 ; WATER
+	db 3  ; GRASS
+	db 8  ; ELECTRIC
+	db 13 ; PSYCHIC_TYPE
+	db 18 ; ICE
+	db 4  ; DRAGON
+	db 16 ; GHOST
+	db 14 ; FAIRY
+	assert_table_length TYPES_END
+
+LoadInfoPage:
+	ld de, IDNoString
+	hlcoord 9, 1
+	call PlaceString
+	hlcoord 12, 1
+	lb bc, PRINTNUM_LEADINGZEROS | 2, 5
+	ld de, wTempMonID
+	call PrintNum
+	call .PlaceStatus
+
+	ld hl, StatsScreenNicknamePointers
+	call GetNicknamePointer
+	call CopyNickname
+	hlcoord 9, 3
+	call PlaceString
+	hlcoord 9, 4
+	ld a, "/"
+	ld [hli], a
+	ld a, [wBaseSpecies]
+	ld [wNamedObjectIndex], a
+	call GetPokemonName
+	call PlaceString
+
+	ld de, OTString
+	hlcoord 9, 6
+	call PlaceString
+	ld hl, StatsScreenOTNamePointers
+	call GetNicknamePointer
+	call CopyNickname
+	farcall CorrectNickErrors
+	hlcoord 12, 6
+	call PlaceString
+
+	ld a, [wBaseSpecies]
+	ld [wCurSpecies], a
+	call GetBaseData
+	ld a, [wBaseType1]
+	ld b, a
+	ld c, 2
+	hlcoord 9, 8
+	call StatsScreen_PlaceTypeBar
+	ld a, [wBaseType1]
+	ld b, a
+	ld a, [wBaseType2]
+	cp b
+	jr z, .item
+	ld b, a
+	ld c, 3
+	hlcoord 14, 8
+	call StatsScreen_PlaceTypeBar
+.item
+	ld de, .ItemString
+	hlcoord 9, 10
+	call PlaceString
+	call .GetItemName
+	hlcoord 9, 11
+	ld a, "/"
+	ld [hli], a
+	call PlaceString
+
+	ld de, .InfoTabString
+	hlcoord 1, 12
+	call PlaceString
+	call .PlaceLocation
+	jp .PlaceMetLevel
+
+.PlaceStatus:
+	ld a, [wTempMonPokerusStatus]
+	and $f
+	ld b, 5 ; PKRS
+	jr nz, .place_status
 	ld a, [wMonType]
 	cp BOXMON
-	jr z, .StatusOK
-	hlcoord 6, 13
-	push hl
-	ld de, wTempMonStatus
-	predef PlaceStatusString
-	pop hl
-	jr nz, .done_status
-	jr .StatusOK
-.HasPokerus:
-	ld de, .PkrsStr
-	hlcoord 1, 13
+	ret z
+	ld hl, wTempMonHP
+	ld a, [hli]
+	or [hl]
+	ld b, 6 ; FNT
+	jr z, .place_status
+	ld a, [wTempMonStatus]
+	ld b, 0 ; PSN
+	bit PSN, a
+	jr nz, .place_status
+	inc b ; PAR
+	bit PAR, a
+	jr nz, .place_status
+	inc b ; SLP
+	push af
+	and SLP_MASK
+	jr nz, .sleeping
+	pop af
+	inc b ; FRZ
+	bit FRZ, a
+	jr nz, .place_status
+	inc b ; BRN
+	bit BRN, a
+	ret z
+	jr .place_status
+.sleeping
+	pop af
+.place_status
+	ld c, 6
+	hlcoord 17, 1
+	jp StatsScreen_PlaceStatusBar
+
+.GetItemName:
+	ld de, .ThreeDashes
+	ld a, [wTempMonItem]
+	and a
+	ret z
+	ld b, a
+	farcall TimeCapsule_ReplaceTeruSama
+	ld a, b
+	ld [wNamedObjectIndex], a
+	jp GetItemName
+
+.PlaceLocation:
+	ld a, [wTempMonCaughtLocation]
+	and CAUGHT_LOCATION_MASK
+	ld de, .UnknownString
+	jr z, .place_location
+	cp LANDMARK_EVENT
+	ld de, .EventString
+	jr z, .place_location
+	cp LANDMARK_GIFT
+	jr z, .place_location
+	ld e, a
+	farcall GetLandmarkName
+	ld de, wStringBuffer1
+.place_location
+	hlcoord 1, 14
+	jp PlaceString
+
+.PlaceMetLevel:
+	ld a, [wTempMonCaughtLevel]
+	and CAUGHT_LEVEL_MASK
+	ret z
+	cp CAUGHT_EGG_LEVEL
+	jr nz, .got_level
+	ld a, EGG_LEVEL
+.got_level
+	ld [wTextDecimalByte], a
+	ld de, .MetString
+	hlcoord 1, 16
 	call PlaceString
-	jr .done_status
-.StatusOK:
-	ld de, .OK_str
+	hlcoord 7, 16
+	ld [hl], "<LV>"
+	inc hl
+	ld de, wTextDecimalByte
+	lb bc, PRINTNUM_LEFTALIGN | 1, 3
+	jp PrintNum
+
+.InfoTabString:
+	db "INFO@"
+.ItemString:
+	db "Item@"
+.ThreeDashes:
+	db "---@"
+.UnknownString:
+	db "Unknown@"
+.EventString:
+	db "Event@"
+.MetString:
+	db "Met at@"
+
+LoadMovesPage:
+	ld a, [wMenuCursorY]
+	push af
+	xor a
+	ld [wMenuCursorY], a
+.loop
+	ld a, [wMenuCursorY]
+	ld c, a
+	ld b, 0
+	ld hl, wTempMonMoves
+	add hl, bc
+	ld a, [hl]
+	and a
+	jr z, .empty
+	call .PlaceMove
+	jr .next
+.empty
+	call .RowCoord
+	ld de, .EmptyString
 	call PlaceString
-.done_status
-	hlcoord 1, 15
-	predef PrintMonTypes
-	hlcoord 9, 8
+.next
+	ld hl, wMenuCursorY
+	inc [hl]
+	ld a, [hl]
+	cp NUM_MOVES
+	jr c, .loop
+	pop af
+	ld [wMenuCursorY], a
+	jp StatsScreen_PlaceMovesText
+
+.RowCoord:
+; hl = column 10 of the first row of the move slot in wMenuCursorY
+	ld a, [wMenuCursorY]
+	hlcoord 10, 1
+	ld bc, SCREEN_WIDTH * 3
+	jp AddNTimes
+
+.PlaceMove:
+	ld [wNamedObjectIndex], a
+	push af
+	call GetMoveName
+	call .RowCoord
+	call PlaceString
+	pop af
+	ld de, wStringBuffer1
+	call GetMoveData
+	call .RowCoord
 	ld de, SCREEN_WIDTH
-	ld b, 10
-	ld a, $31 ; vertical divider
-.vertical_divider
-	ld [hl], a
 	add hl, de
-	dec b
-	jr nz, .vertical_divider
-	ld de, .ExpPointStr
-	hlcoord 10, 9
+	ld a, [wMenuCursorY]
+	add 2
+	cp 4
+	jr c, .got_slot
+	inc a
+.got_slot
+	ld c, a
+	ld a, [wStringBuffer1 + MOVE_TYPE]
+	ld b, a
+	call StatsScreen_PlaceTypeBar
+	farcall GetMaxPPOfMove
+	ld a, [wMenuCursorY]
+	ld c, a
+	ld b, 0
+	ld hl, wTempMonPP
+	add hl, bc
+	ld a, [hl]
+	and PP_MASK
+	ld [wStringBuffer2], a
+	call .RowCoord
+	ld bc, SCREEN_WIDTH + 5
+	add hl, bc
+	ld de, wStringBuffer2
+	lb bc, 1, 2
+	call PrintNum
+	ld a, "/"
+	ld [hli], a
+	ld de, wTempPP
+	lb bc, 1, 2
+	jp PrintNum
+
+.PlaceMoveInfo:
+; Power and accuracy of the selected move, on the tab.
+	ld a, [wSummaryMoveCursor]
+	ld c, a
+	ld b, 0
+	ld hl, wTempMonMoves
+	add hl, bc
+	ld a, [hl]
+	and a
+	ret z
+	ld de, wStringBuffer1
+	call GetMoveData
+	ld hl, wStringBuffer2
+	ld a, [wStringBuffer1 + MOVE_POWER]
+	and a
+	jr nz, .has_power
+	ld a, "-"
+	ld [hli], a
+	jr .power_done
+.has_power
+	ld de, wStringBuffer1 + MOVE_POWER
+	lb bc, PRINTNUM_LEFTALIGN | 1, 3
+	call PrintNum
+.power_done
+	ld a, "P"
+	ld [hli], a
+	ld a, "/"
+	ld [hli], a
+	ld a, [wStringBuffer1 + MOVE_ACC]
+	and a
+	jr nz, .has_acc
+	ld a, "-"
+	ld [hli], a
+	jr .acc_done
+.has_acc
+	push hl
+	ld l, a
+	ld h, 0
+	inc hl
+	xor a
+	ldh [hMultiplicand + 0], a
+	ld a, h
+	ldh [hMultiplicand + 1], a
+	ld a, l
+	ldh [hMultiplicand + 2], a
+	ld a, 100
+	ldh [hMultiplier], a
+	call Multiply
+	ld a, 255
+	ldh [hDivisor], a
+	ld b, 4
+	call Divide
+	ldh a, [hQuotient + 3]
+	ld [wTextDecimalByte], a
+	pop hl
+	ld de, wTextDecimalByte
+	lb bc, PRINTNUM_LEFTALIGN | 1, 3
+	call PrintNum
+.acc_done
+	ld [hl], "@"
+	ld de, wStringBuffer2
+	hlcoord 1, 12
+	jp PlaceString
+
+.EmptyString:
+	db "-@"
+.PPString:
+	db "PP@"
+.PressAString:
+	db "Press A for move info@"
+.StartString:
+	db "START to relearn moves@"
+.MovesTabString:
+	db "MOVES@"
+
+StatsScreen_PlaceMovesText:
+; The tab and bottom text of the Moves page, which depend on the mode.
+	ld hl, wStatsScreenFlags
+	bit STATS_SCREEN_MOVE_SELECT, [hl]
+	jr nz, .select
+	ld de, LoadMovesPage.MovesTabString
+	hlcoord 1, 12
 	call PlaceString
-	hlcoord 17, 14
-	call .PrintNextLevel
-	hlcoord 13, 10
+	ld de, LoadMovesPage.PressAString
+	hlcoord 1, 14
+	call PlaceString
+	ld de, LoadMovesPage.StartString
+	hlcoord 1, 16
+	jp PlaceString
+
+.select
+	call LoadMovesPage.PlaceMoveInfo
+	ld a, [wSummaryMoveCursor]
+	ld c, a
+	ld b, 0
+	ld hl, wTempMonMoves
+	add hl, bc
+	ld a, [hl]
+	ld [wCurSpecies], a
+	hlcoord 1, 14
+	predef PrintMoveDescription
+	ld a, [wSummaryMoveCursor]
+	hlcoord 8, 1
+	ld bc, SCREEN_WIDTH * 3
+	call AddNTimes
+	ld [hl], "▶"
+	ret
+
+StatsScreen_RefreshMovesText:
+; Redraw only what changes with the selection. The old text is cleared
+; and shown first so that new pool tiles never overwrite visible ones.
+	xor a
+	ldh [hBGMapMode], a
+	ld a, " "
+	hlcoord 8, 1
+	ld [hl], a
+	hlcoord 8, 4
+	ld [hl], a
+	hlcoord 8, 7
+	ld [hl], a
+	hlcoord 8, 10
+	ld [hl], a
+	hlcoord 1, 12
+	lb bc, 1, 6
+	call ClearBox
+	hlcoord 1, 14
+	lb bc, 3, 18
+	call ClearBox
+	call CopyTilemapAtOnce
+	call StatsScreen_PlaceMovesText
+	jp CopyTilemapAtOnce
+
+LoadStatsPage:
+	ld a, [wStatsScreenFlags]
+	and STAT_SUBMODE_MASK
+	jr nz, .sub_title
+	hlcoord 9, 1
+	ld b, 0
+	predef DrawPlayerHP
+	hlcoord 9, 1
+	ld b, 9
+	ld c, 2
+	call StatsScreen_BadgeAttr
+	jr .labels
+
+.sub_title
+	ld de, .HPString
+	hlcoord 9, 1
+	call PlaceString
+.labels
+	ld de, .AttackString
+	hlcoord 9, 3
+	call PlaceString
+	ld de, .DefenseString
+	hlcoord 9, 5
+	call PlaceString
+	ld de, .SpAtkString
+	hlcoord 9, 7
+	call PlaceString
+	ld de, .SpDefString
+	hlcoord 9, 9
+	call PlaceString
+	ld de, .SpeedString
+	hlcoord 9, 11
+	call PlaceString
+	ld a, [wStatsScreenFlags]
+	and STAT_SUBMODE_MASK
+	jr nz, .sub_values
+	hlcoord 15, 3
+	ld de, wTempMonAttack
+	call .PrintStat
+	ld de, wTempMonDefense
+	call .PrintStat
+	ld de, wTempMonSpclAtk
+	call .PrintStat
+	ld de, wTempMonSpclDef
+	call .PrintStat
+	ld de, wTempMonSpeed
+	call .PrintStat
+	ld de, .StatsTabString
+	jr .bottom
+
+.sub_values
+	cp STAT_SUBMODE_EVS
+	jr z, .evs
+	call .PlaceDVs
+	ld de, .DVsTabString
+	jr .bottom
+
+.evs
+	call .PlaceEVs
+	ld de, .EVsTabString
+.bottom
+	hlcoord 1, 12
+	call PlaceString
+	hlcoord 1, 14
+	call PlaceString
+	hlcoord 13, 14
 	lb bc, 3, 7
 	ld de, wTempMonExp
 	call PrintNum
+	ld de, .ToStr
+	hlcoord 1, 16
+	call PlaceString
+	hlcoord 3, 16
+	call .PrintNextLevel
 	call .CalcExpToNextLevel
-	hlcoord 13, 13
+	hlcoord 13, 16
 	lb bc, 3, 7
 	ld de, wExpToNextLevel
 	call PrintNum
-	ld de, .LevelUpStr
-	hlcoord 10, 12
-	call PlaceString
-	ld de, .ToStr
-	hlcoord 14, 14
-	call PlaceString
-	hlcoord 11, 16
+	hlcoord 11, 17
 	ld a, [wTempMonLevel]
 	ld b, a
 	ld de, wTempMonExp + 2
 	predef FillInExpBar
-	hlcoord 10, 16
+	hlcoord 10, 17
 	ld [hl], $40 ; left exp bar end cap
-	hlcoord 19, 16
+	hlcoord 19, 17
 	ld [hl], $41 ; right exp bar end cap
+	hlcoord 10, 17
+	ld b, 10
+	ld c, 3
+	jp StatsScreen_BadgeAttr
+
+.PrintStat:
+	push hl
+	lb bc, 2, 3
+	call PrintNum
+	pop hl
+	ld bc, SCREEN_WIDTH * 2
+	add hl, bc
+	ret
+
+.PlaceDVs:
+	ld hl, wTempMonDVs
+	ld a, [hli]
+	ld b, a
+	ld a, [hl]
+	ld c, a
+; the HP DV is made of the lowest bit of each other DV
+	ld a, b
+	and $10
+	srl a
+	ld d, a
+	ld a, b
+	and 1
+	add a
+	add a
+	or d
+	ld d, a
+	ld a, c
+	and $10
+	swap a
+	add a
+	or d
+	ld d, a
+	ld a, c
+	and 1
+	or d
+	hlcoord 15, 1
+	call .PrintDV
+	ld a, b
+	swap a
+	and $f
+	call .PrintDV
+	ld a, b
+	and $f
+	call .PrintDV
+	ld a, c
+	and $f
+	call .PrintDV
+	ld a, c
+	and $f
+	call .PrintDV
+	ld a, c
+	swap a
+	and $f
+.PrintDV:
+	push bc
+	push hl
+	ld [wStringBuffer2], a
+	ld de, wStringBuffer2
+	lb bc, 1, 2
+	call PrintNum
+	pop hl
+	ld de, SCREEN_WIDTH * 2
+	add hl, de
+	pop bc
+	ret
+
+.PlaceEVs:
+	hlcoord 15, 1
+	ld de, wTempMonHPEV
+	call .PrintEV
+	ld de, wTempMonAtkEV
+	call .PrintEV
+	ld de, wTempMonDefEV
+	call .PrintEV
+	ld de, wTempMonSpclAtkEV
+	call .PrintEV
+	ld de, wTempMonSpclDefEV
+	call .PrintEV
+	ld de, wTempMonSpdEV
+.PrintEV:
+	push hl
+	lb bc, 1, 3
+	call PrintNum
+	pop hl
+	ld bc, SCREEN_WIDTH * 2
+	add hl, bc
 	ret
 
 .PrintNextLevel:
@@ -679,7 +1357,6 @@ LoadPinkPage:
 	ld d, a
 	farcall CalcExpAtLevel
 	ld hl, wTempMonExp + 2
-	ld hl, wTempMonExp + 2
 	ldh a, [hQuotient + 3]
 	sub [hl]
 	dec hl
@@ -701,261 +1378,28 @@ LoadPinkPage:
 	ld [hl], a
 	ret
 
-.Status_Type:
-	db   "STATUS/"
-	next "TYPE/@"
-
-.OK_str:
-	db "OK @"
-
+.StatsTabString:
+	db "STATS@"
+.DVsTabString:
+	db "DVS@"
+.EVsTabString:
+	db "EVS@"
+.HPString:
+	db "HP@"
+.AttackString:
+	db "ATTACK@"
+.DefenseString:
+	db "DEFENSE@"
+.SpAtkString:
+	db "SP.ATK@"
+.SpDefString:
+	db "SP.DEF@"
+.SpeedString:
+	db "SPEED@"
 .ExpPointStr:
-	db "EXP POINTS@"
-
-.LevelUpStr:
-	db "LEVEL UP@"
-
+	db "EXP. POINTS@"
 .ToStr:
 	db "TO@"
-
-.PkrsStr:
-	db "#RUS@"
-
-LoadGreenPage:
-	ld de, .Item
-	hlcoord 0, 8
-	call PlaceString
-	call .GetItemName
-	hlcoord 8, 8
-	call PlaceString
-	ld de, .Move
-	hlcoord 0, 10
-	call PlaceString
-	ld hl, wTempMonMoves
-	ld de, wListMoves_MoveIndicesBuffer
-	ld bc, NUM_MOVES
-	call CopyBytes
-	hlcoord 8, 10
-	ld a, SCREEN_WIDTH * 2
-	ld [wListMovesLineSpacing], a
-	predef ListMoves
-	hlcoord 12, 11
-	ld a, SCREEN_WIDTH * 2
-	ld [wListMovesLineSpacing], a
-	predef ListMovePP
-	ret
-
-.GetItemName:
-	ld de, .ThreeDashes
-	ld a, [wTempMonItem]
-	and a
-	ret z
-	ld b, a
-	farcall TimeCapsule_ReplaceTeruSama
-	ld a, b
-	ld [wNamedObjectIndex], a
-	call GetItemName
-	ret
-
-.Item:
-	db "ITEM@"
-
-.ThreeDashes:
-	db "---@"
-
-.Move:
-	db "MOVE@"
-
-LoadBluePage:
-	call .PlaceOTInfo
-	hlcoord 10, 8
-	ld de, SCREEN_WIDTH
-	ld b, 10
-	ld a, $31 ; vertical divider
-.vertical_divider
-	ld [hl], a
-	add hl, de
-	dec b
-	jr nz, .vertical_divider
-	hlcoord 11, 8
-	ld bc, 6
-	predef PrintTempMonStats
-	ret
-
-.PlaceOTInfo:
-	ld de, IDNoString
-	hlcoord 0, 9
-	call PlaceString
-	ld de, OTString
-	hlcoord 0, 12
-	call PlaceString
-	hlcoord 2, 10
-	lb bc, PRINTNUM_LEADINGZEROS | 2, 5
-	ld de, wTempMonID
-	call PrintNum
-	ld hl, .OTNamePointers
-	call GetNicknamePointer
-	call CopyNickname
-	farcall CorrectNickErrors
-	hlcoord 2, 13
-	call PlaceString
-	ld a, [wTempMonCaughtGender]
-	and a
-	jr z, .done
-	cp $7f
-	jr z, .done
-	and CAUGHT_GENDER_MASK
-	ld a, "♂"
-	jr z, .got_gender
-	ld a, "♀"
-.got_gender
-	hlcoord 9, 13
-	ld [hl], a
-.done
-	ret
-
-.OTNamePointers:
-	dw wPartyMonOTs
-	dw wOTPartyMonOTs
-	dw wBufferMonOT ; unused
-	dw wBufferMonOT ; unused
-	dw wBufferMonOT ; unused
-	dw wBufferMonOT
-
-LoadOrangePage:
-	hlcoord 0, 8
-	ld de, .StatHeading
-	call PlaceString
-	hlcoord 9, 8
-	ld de, .DVHeading
-	call PlaceString
-	hlcoord 14, 8
-	ld de, .EVHeading
-	call PlaceString
-
-	hlcoord 0, 9
-	ld de, .HPLabel
-	call .PlaceLabel
-	call .GetHPDV
-	hlcoord 9, 9
-	call StatsScreen_PrintDV
-	hlcoord 14, 9
-	ld de, wTempMonHPEV
-	call StatsScreen_PrintEV
-
-	hlcoord 0, 10
-	ld de, .AttackLabel
-	call .PlaceLabel
-	ld a, [wTempMonDVs]
-	swap a
-	and $f
-	hlcoord 9, 10
-	call StatsScreen_PrintDV
-	hlcoord 14, 10
-	ld de, wTempMonAtkEV
-	call StatsScreen_PrintEV
-
-	hlcoord 0, 11
-	ld de, .DefenseLabel
-	call .PlaceLabel
-	ld a, [wTempMonDVs]
-	and $f
-	hlcoord 9, 11
-	call StatsScreen_PrintDV
-	hlcoord 14, 11
-	ld de, wTempMonDefEV
-	call StatsScreen_PrintEV
-
-	hlcoord 0, 12
-	ld de, .SpeedLabel
-	call .PlaceLabel
-	ld a, [wTempMonDVs + 1]
-	swap a
-	and $f
-	hlcoord 9, 12
-	call StatsScreen_PrintDV
-	hlcoord 14, 12
-	ld de, wTempMonSpdEV
-	call StatsScreen_PrintEV
-
-	hlcoord 0, 13
-	ld de, .SpAttackLabel
-	call .PlaceLabel
-	ld a, [wTempMonDVs + 1]
-	and $f
-	hlcoord 9, 13
-	call StatsScreen_PrintDV
-	hlcoord 14, 13
-	ld de, wTempMonSpclAtkEV
-	call StatsScreen_PrintEV
-
-	hlcoord 0, 14
-	ld de, .SpDefenseLabel
-	call .PlaceLabel
-	ld a, [wTempMonDVs + 1]
-	and $f
-	hlcoord 9, 14
-	call StatsScreen_PrintDV
-	hlcoord 14, 14
-	ld de, wTempMonSpclDefEV
-	call StatsScreen_PrintEV
-	ret
-
-.PlaceLabel:
-	jp PlaceString
-
-.StatHeading:
-	db "STAT@"
-.DVHeading:
-	db "DV@"
-.EVHeading:
-	db "EV@"
-.HPLabel:
-	db "HP@"
-.AttackLabel:
-	db "ATTACK@"
-.DefenseLabel:
-	db "DEFENSE@"
-.SpeedLabel:
-	db "SPEED@"
-.SpAttackLabel:
-	db "SP.ATK@"
-.SpDefenseLabel:
-	db "SP.DEF@"
-
-.GetHPDV:
-	ld a, [wTempMonDVs]
-	and $10
-	swap a
-	sla a
-	sla a
-	sla a
-	ld b, a
-	ld a, [wTempMonDVs]
-	and $01
-	sla a
-	sla a
-	or b
-	ld b, a
-	ld a, [wTempMonDVs + 1]
-	and $10
-	swap a
-	sla a
-	or b
-	ld b, a
-	ld a, [wTempMonDVs + 1]
-	and $01
-	or b
-	ret
-
-StatsScreen_PrintDV:
-	ld [wTextDecimalByte], a
-	ld de, wTextDecimalByte
-	lb bc, PRINTNUM_LEADINGZEROS | 1, 2
-	jp PrintNum
-
-StatsScreen_PrintEV:
-	lb bc, PRINTNUM_LEADINGZEROS | 1, 3
-	jp PrintNum
 
 IDNoString:
 	db "<ID>№.@"
@@ -997,7 +1441,7 @@ StatsScreen_PlaceFrontpic:
 	ld a, l
 	cp LOW(UNOWN)
 	ld a, h
-	hlcoord 0, 0
+	hlcoord 0, 1
 	jp nz, PrepMonFrontpic
 	if HIGH(UNOWN) == 0
 		and a
@@ -1187,7 +1631,6 @@ endc
 	call PrepMonFrontpic
 	farcall HDMATransferTilemapToWRAMBank3
 	call StatsScreen_AnimateEgg
-	newfarcall RenderEggStatsScreenVWF
 
 	ld a, [wTempMonHappiness]
 	cp 6
@@ -1248,50 +1691,6 @@ StatsScreen_AnimateEgg:
 	predef LoadMonAnimation
 	ld hl, wStatsScreenFlags
 	set STATS_SCREEN_ANIMATE_EGG, [hl]
-	ret
-
-StatsScreen_LoadPageIndicators:
-	hlcoord 11, 5
-	ld a, $36 ; first of 4 small square tiles
-	call .load_square
-	hlcoord 13, 5
-	ld a, $36 ; " " " "
-	call .load_square
-	hlcoord 15, 5
-	ld a, $36 ; " " " "
-	call .load_square
-	hlcoord 17, 5
-	ld a, $36 ; " " " "
-	call .load_square
-	ld a, c
-	cp PINK_PAGE
-	ld a, $3a ; first of 4 large square tiles
-	hlcoord 11, 5
-	jr z, .load_square
-	ld a, c
-	cp GREEN_PAGE
-	ld a, $3a
-	hlcoord 13, 5
-	jr z, .load_square
-	ld a, c
-	cp BLUE_PAGE
-	ld a, $3a
-	hlcoord 15, 5
-	jr z, .load_square
-	ld a, $3a
-	hlcoord 17, 5
-.load_square
-	push bc
-	ld [hli], a
-	inc a
-	ld [hld], a
-	ld bc, SCREEN_WIDTH
-	add hl, bc
-	inc a
-	ld [hli], a
-	inc a
-	ld [hl], a
-	pop bc
 	ret
 
 CopyNickname:

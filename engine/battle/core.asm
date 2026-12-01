@@ -862,7 +862,10 @@ ParsePlayerAction:
 	call MoveSelectionScreen
 	push af
 	call SafeLoadTempTilemapToTilemap
+	ld b, SCGB_BATTLE_COLORS
+	call GetSGBLayout
 	call UpdateBattleHuds
+	call CGBOnly_CopyTilemapAtOnce
 	ld a, [wCurPlayerMove]
 	call GetMoveIndexFromID
 	ld a, h
@@ -5027,7 +5030,7 @@ DrawPlayerHUD:
 	lb bc, 5, 11
 	call ClearBox
 
-	farcall DrawPlayerHUDBorder
+	newfarcall DrawPlayerHUDBorder
 
 	hlcoord 18, 9
 	ld [hl], $73 ; vertical bar
@@ -5164,7 +5167,7 @@ DrawEnemyHUD:
 	lb bc, 4, 11
 	call ClearBox
 
-	farcall DrawEnemyHUDBorder
+	newfarcall DrawEnemyHUDBorder
 
 	ld a, [wTempEnemyMonSpecies]
 	ld [wCurSpecies], a
@@ -5309,6 +5312,9 @@ BattleMenu:
 	xor a
 	ldh [hBGMapMode], a
 	call LoadTempTilemapToTilemap
+; The move info box and party menu leave their text palette in the attrmap.
+	ld b, SCGB_BATTLE_COLORS
+	call GetSGBLayout
 
 	ld a, [wBattleType]
 	cp BATTLETYPE_DEBUG
@@ -5904,7 +5910,7 @@ MoveSelectionScreen:
 	jr nz, .not_enemy_moves_process_b
 
 	pop af
-	ret
+	jr .finish_move_selection
 
 .not_enemy_moves_process_b
 	dec a
@@ -5917,8 +5923,7 @@ MoveSelectionScreen:
 
 .use_move
 	pop af
-	ret nz
-
+	jr nz, .finish_move_selection
 	ld hl, wBattleMonPP
 	ld a, [wMenuCursorY]
 	ld c, a
@@ -5946,6 +5951,7 @@ MoveSelectionScreen:
 .skip2
 	ld [wCurPlayerMove], a
 	xor a
+.finish_move_selection
 	ret
 
 .move_disabled

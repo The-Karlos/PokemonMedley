@@ -271,7 +271,6 @@ TMHM_ShowTMMoveDescription:
 	ld [wCurSpecies], a
 	hlcoord 1, 14
 	call PrintMoveDescription
-	newfarcall TryMenuDescriptionVWF
 	jp TMHM_JoypadLoop
 
 TMHM_ChooseTMorHM:
@@ -349,7 +348,6 @@ TMHM_ScrollPocket:
 	jp TMHM_ShowTMMoveDescription
 
 TMHM_DisplayPocketItems:
-	newfarcall ClearPackNameAttributes
 	ld a, [wBattleType]
 	cp BATTLETYPE_TUTORIAL
 	jp z, Tutorial_TMHMPocket
@@ -388,7 +386,8 @@ TMHM_DisplayPocketItems:
 	push af
 	sub NUM_TMS
 	ld [wTempTMHM], a
-	ld [hl], "H"
+	ld de, TMHMPocket_HMPrefix
+	call PlaceString
 	inc hl
 	ld de, wTempTMHM
 	lb bc, PRINTNUM_LEFTALIGN | 1, 2
@@ -572,3 +571,6 @@ CountTMsHMs:
 	ld a, b
 	ld [wTempTMHM], a
 	ret
+
+TMHMPocket_HMPrefix:
+	db "H@"

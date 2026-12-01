@@ -328,6 +328,7 @@ NamingScreen_ApplyTextInputMode:
 	lb bc, 1, 18
 	call ClearBox
 	pop de
+	newfarcall TextPoolBeginString
 	hlcoord 2, 8
 	ld b, $5
 	call NamingScreen_IsTargetBox
@@ -339,7 +340,7 @@ NamingScreen_ApplyTextInputMode:
 	ld c, $11
 .col
 	ld a, [de]
-	ld [hli], a
+	newfarcall TextPoolPlaceFixedChar
 	inc de
 	dec c
 	jr nz, .col
@@ -349,6 +350,7 @@ NamingScreen_ApplyTextInputMode:
 	pop de
 	dec b
 	jr nz, .row
+	newfarcall TextPoolFlush
 	ret
 
 NamingScreenJoypadLoop:
@@ -843,7 +845,7 @@ NamingScreen_GetLastCharacter:
 
 .done
 	add hl, de
-	ld a, [hl]
+	newfarcall TextPoolReadFixedChar
 	ld [wNamingScreenLastCharacter], a
 	ret
 
@@ -1003,13 +1005,14 @@ INCBIN "gfx/naming_screen/mail.2bpp"
 	ld de, MailEntry_Uppercase
 
 .PlaceMailCharset:
+	newfarcall TextPoolBeginString
 	hlcoord 1, 7
 	ld b, 6
 .next
 	ld c, SCREEN_WIDTH - 1
 .loop_
 	ld a, [de]
-	ld [hli], a
+	newfarcall TextPoolPlaceFixedChar
 	inc de
 	dec c
 	jr nz, .loop_
@@ -1019,6 +1022,7 @@ INCBIN "gfx/naming_screen/mail.2bpp"
 	pop de
 	dec b
 	jr nz, .next
+	newfarcall TextPoolFlush
 	ret
 
 .DoMailEntry:

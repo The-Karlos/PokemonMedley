@@ -82,6 +82,8 @@ ENDM
 	map_const FIRST_GYM_BEACH, 16, 16 ; 16
 	map_const HERALD_BAY_OCEAN, 16, 14
 	map_const HERALD_COVE_OCEAN, 20, 18
+	map_const TEST_HOUSE, 8, 4
+	map_const TEST_HOUSE_TRAINERS, 8, 4
 	endgroup
 
 	newgroup CRAGGY_COAST																					; 6

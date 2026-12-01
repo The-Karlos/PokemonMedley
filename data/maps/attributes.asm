@@ -236,6 +236,8 @@ ENDM
 	map_attributes HeraldLab, HERALD_LAB, $00, 0
 	map_attributes HeraldPokecenter, HERALD_POKECENTER, $00, 0
 	map_attributes HeraldHouse, HERALD_HOUSE, $00, 0
+	map_attributes TestHouse, TEST_HOUSE, $00, 0
+	map_attributes TestHouseTrainers, TEST_HOUSE_TRAINERS, $00, 0
 	map_attributes EdwardsHouse, EDWARDS_HOUSE, $00, 0
 	map_attributes HeraldPort, HERALD_PORT, $00, 0
 	map_attributes RegistrationCenter, REGISTRATION_CENTER, $00, 0

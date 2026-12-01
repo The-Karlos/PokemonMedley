@@ -21,8 +21,16 @@ _Option:
 	ld b, SCREEN_HEIGHT - 2
 	ld c, SCREEN_WIDTH - 2
 	call Textbox
+	ld b, SCGB_DIPLOMA
+	call GetSGBLayout ; the layout wipes the attrmap, so it must precede the text
+	ld a, $80
+	ld c, 120
+	newfarcall TextPoolBegin
 	hlcoord 2, 2
 	ld de, StringOptions
+	call PlaceString
+	hlcoord 10, 3
+	ld de, StringOptionsColons
 	call PlaceString
 	xor a
 	ld [wJumptableIndex], a
@@ -46,8 +54,6 @@ _Option:
 	inc a
 	ldh [hBGMapMode], a
 	call WaitBGMap
-	ld b, SCGB_DIPLOMA
-	call GetSGBLayout
 	call SetDefaultBGPAndOBP
 
 .joypad_loop
@@ -67,6 +73,7 @@ _Option:
 	jr .joypad_loop
 
 .ExitOptions:
+	newfarcall TextPoolEnd
 	ld de, SFX_TRANSACTION
 	call PlaySFX
 	call WaitSFX
@@ -76,20 +83,35 @@ _Option:
 
 StringOptions:
 	db "TEXT SPEED<LF>"
-	db "        :<LF>"
+	db "<LF>"
 	db "BATTLE SCENE<LF>"
-	db "        :<LF>"
+	db "<LF>"
 	db "BATTLE STYLE<LF>"
-	db "        :<LF>"
+	db "<LF>"
 	db "SOUND<LF>"
-	db "        :<LF>"
+	db "<LF>"
 	db "PRINT<LF>"
-	db "        :<LF>"
+	db "<LF>"
 	db "MENU CLOCK<LF>"
-	db "        :<LF>"
+	db "<LF>"
 	db "FRAME<LF>"
-	db "        :TYPE<LF>"
+	db "<LF>"
 	db "CANCEL@"
+
+StringOptionsColons:
+	db ":<LF>"
+	db "<LF>"
+	db ":<LF>"
+	db "<LF>"
+	db ":<LF>"
+	db "<LF>"
+	db ":<LF>"
+	db "<LF>"
+	db ":<LF>"
+	db "<LF>"
+	db ":<LF>"
+	db "<LF>"
+	db ":TYPE@"
 
 GetOptionPointer:
 	jumptable .Pointers, wJumptableIndex

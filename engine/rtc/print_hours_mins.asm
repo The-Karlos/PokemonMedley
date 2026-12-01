@@ -40,7 +40,8 @@ PrintHoursMins:
 	ld [hl], " "
 	lb bc, 1, 2
 	call PrintNum
-	ld [hl], ":"
+	ld de, .Colon
+	call PlaceString
 	inc hl
 	ld d, h
 	ld e, l
@@ -60,6 +61,8 @@ PrintHoursMins:
 	inc hl
 	call PlaceString
 	ret
+
+.Colon: db ":@"
 
 String_AM: db "AM@"
 String_PM: db "PM@"

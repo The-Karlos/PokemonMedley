@@ -1,39 +1,7 @@
-PlaceNextVWFChar::
-; Place character a (just read from [de]) at hl with offset in c.
-; Advances de to the next character.
-; Returns z if the character is the string terminator.
-; The destination must include a writable tile after the last visible tile.
-	inc de
-	cp "@"
-	ret z
-
-	push bc
-	push de
-
-	push hl
-	sub FIRST_VWF_CHAR
-	jr nc, .valid
-	ld a, FAILSAFE_VWF_CHAR - FIRST_VWF_CHAR
-.valid
-	; get VWFWidths + a
-	ld e, a
-	ld d, 0
-	ld hl, VWFWidths
-	add hl, de
-	ld b, [hl] ; b = width in pixels
-	; get VWFCharacterGFX + a * LEN_1BPP_TILE
-	ld h, d
-	ld l, e
-	add hl, hl ; * 2
-	add hl, hl ; * 4
-	add hl, hl ; * 8
-	ld de, VWFCharacterGFX
-	add hl, de
-	ld d, h ; de = 1bpp tile gfx
-	ld e, l
-	pop hl
-
 VWFComposeGlyph:
+; Composes the 1bpp glyph at de into the tile row at hl, with pixel offset
+; in c and width in b. Advances c by the glyph width.
+; The destination must include a writable tile after the last visible tile.
 	push hl
 
 	push bc
@@ -102,7 +70,9 @@ VWFComposeGlyph:
 	ret
 
 PlaceNextFont5VWFChar::
-; Same interface as PlaceNextVWFChar, using font5.
+; Place character a (just read from [de]) at hl with offset in c.
+; Advances de to the next character.
+; Returns z if the character is the string terminator.
 	inc de
 	cp "@"
 	ret z
@@ -131,25 +101,6 @@ PlaceNextFont5VWFChar::
 	pop hl
 	jr VWFComposeGlyph
 
-_GetNextVWFLength::
-; Returns length of character a (just read from [de]) in c.
-; Advances de to the next character.
-	inc de
-	cp "@"
-	ret z
-
-	push hl
-	push de
-	sub FIRST_VWF_CHAR
-	jr nc, .valid
-	ld a, FAILSAFE_VWF_CHAR - FIRST_VWF_CHAR
-.valid
-	; get VWFWidths + a
-	ld e, a
-	ld d, 0
-	ld hl, VWFWidths
-	jr VWFAddWidth
-
 _GetNextFont5VWFLength::
 	inc de
 	cp "@"
@@ -176,5 +127,5 @@ VWFAddWidth:
 
 INCLUDE "gfx/vwf.asm"
 
-INCLUDE "engine/gfx/overworld_vwf.asm"
-INCLUDE "engine/gfx/menu_vwf.asm"
+INCLUDE "engine/gfx/text_support.asm"
+INCLUDE "engine/gfx/text_pool.asm"

@@ -391,7 +391,7 @@ MartUnderground:
 	db -1 ; end
 
 MartHeraldCove:
-	db 20 ; # items
+	db 31 ; # items
 	db POKE_BALL
 	db POTION
 	db ANTIDOTE
@@ -405,13 +405,24 @@ MartHeraldCove:
 	db FORTUNE_BALL
 	db METRONOME_I
 	db DREAM_BERRY
-	db CHOICE_BAND
 	db FOCUS_SASH
 	db LIFE_ORB
 	db ROCKY_HELMET
 	db LOADED_DICE
 	db SHELL_BELL
 	db WKNESSPOLICY
+	db CHOICE_BAND
+	db CHOICE_SCARF
+	db CHOICE_SPECS
+	db WIDE_LENS
+	db SMOOTH_ROCK
+	db DAMP_ROCK
+	db HEAT_ROCK
+	db ICY_ROCK
+	db LIGHT_CLAY
+	db BLACK_SLUDGE
+	db MUSCLE_BAND
+	db WISE_GLASSES
 	db -1 ; end
 
 MartHeraldBerries:

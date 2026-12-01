@@ -624,8 +624,10 @@ GetCallerName:
 	push hl
 	push bc
 	call PlaceString
-	ld a, ":"
-	ld [bc], a
+	ld h, b
+	ld l, c
+	ld de, .Colon
+	call PlaceString
 	pop bc
 	pop hl
 	ld de, SCREEN_WIDTH + 3
@@ -647,6 +649,9 @@ GetCallerName:
 	pop hl
 	call PlaceString
 	ret
+
+.Colon:
+	db ":@"
 
 INCLUDE "data/phone/non_trainer_names.asm"
 

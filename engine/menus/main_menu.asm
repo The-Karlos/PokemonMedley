@@ -309,12 +309,16 @@ MainMenu_PrintCurrentTimeAndDay:
 	ldh a, [hHours]
 	ld c, a
 	farcall PrintHour
-	ld [hl], ":"
+	ld de, .Colon
+	call PlaceString
 	inc hl
 	ld de, hMinutes
 	lb bc, PRINTNUM_LEADINGZEROS | 1, 2
 	call PrintNum
 	ret
+
+.Colon:
+	db ":@"
 
 .minString: ; unreferenced
 	db "min.@"

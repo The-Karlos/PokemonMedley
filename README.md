@@ -1,6 +1,10 @@
 # Pokemon Medley (Unfinished)
 A brand new pokemon adventure! Set five years after the events of Pokemon Crystal, Professor Oak has gathered a band of trainers from neighboring regions to help explore and document a new region! This hack aims to be a fresh experience that still feels like Generation 2. A mixed cast of pokemon up to gen 9, fully reworked and rebalanced, is waiting for you to find them! Will feature tons of QOL, new pokedex, new regional forms, and exciting twists on the normal formula. This romhack uses the 16-bit index expansion created by AX6 below.
 
+For sprite and animation editing on Windows, see the [Pokémon sprite editor guide](docs/pokemon_sprite_editor.md).
+
+On Game Boy Color, the game runs in double-speed CPU mode throughout gameplay. Display and frame-based timing remain unchanged.
+
 # 16-bit index expansion for Crystal
 
 This repository is a modernized and rebased version of [AX6](https://github.com/aaaaaa123456789)'s work found at https://github.com/aaaaaa123456789/pokecrystal16.

@@ -52,7 +52,7 @@ Init::
 	ldh [rTAC], a
 	ld [wBetaTitleSequenceOpeningType], a
 
-	ld a, %100 ; Start timer at 4096Hz
+	ld a, %100 ; 4096 Hz at normal speed, 8192 Hz at double speed
 	ldh [rTAC], a
 
 .wait
@@ -159,7 +159,7 @@ Init::
 	ldh a, [hCGB]
 	and a
 	jr z, .no_double_speed
-	call NormalSpeed
+	call DoubleSpeed
 .no_double_speed
 
 	xor a

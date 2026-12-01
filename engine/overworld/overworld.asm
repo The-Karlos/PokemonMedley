@@ -152,6 +152,7 @@ _PrintLetterDelay::
 	push hl
 	push de
 	push bc
+	newfarcall TextPoolFlush
 	ld a, [wTextboxFlags]
 	bit FAST_TEXT_DELAY_F, a
 	jr z, .fast

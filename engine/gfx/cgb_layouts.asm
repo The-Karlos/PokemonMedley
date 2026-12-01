@@ -258,9 +258,6 @@ _CGB_StatsScreenHPPals:
 StatsScreenPagePals:
 INCLUDE "gfx/stats/pages.pal"
 
-StatsScreenPals:
-INCLUDE "gfx/stats/stats.pal"
-
 _CGB_Pokedex:
 	ld de, wBGPals1
 	ld a, PREDEFPAL_POKEDEX
@@ -718,8 +715,6 @@ _CGB_TrainerCard:
 	lb bc, 4, 5
 	ld a, $3
 	call FillBoxCGB
-	; Finish updating text tiles while the cleared palettes still hide the card.
-	newfarcall RenderTrainerCardText
 	call ApplyAttrmap
 	call ApplyPals
 	ld a, TRUE

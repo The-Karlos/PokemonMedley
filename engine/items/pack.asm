@@ -1377,15 +1377,12 @@ Pack_UpdateItemDescription:
 	and a
 	jr nz, .switching
 	newfarcall UpdateItemDescription
-	newfarcall RenderPackItemNames
-	newfarcall TryPackDescriptionVWF
 	ld a, [wMenuSelection]
 	cp -1
 	jp z, ClearPackItemImage
 	jp DrawPackItemImage
 
 .switching
-	newfarcall RenderPackItemNames
 	jp CGBOnly_CopyTilemapAtOnce
 
 Pack_VerticalMenu:
@@ -1741,7 +1738,6 @@ Pack_ClearTilemap: ; unreferenced
 	ret
 
 ClearPocketList:
-	newfarcall ClearPackNameAttributes
 	hlcoord 5, 2
 	lb bc, 10, SCREEN_WIDTH - 5
 	call ClearBox

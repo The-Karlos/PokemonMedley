@@ -9,7 +9,6 @@ MonSubmenu:
 	call LoadMenuHeader
 	call .GetTopCoord
 	call PopulateMonMenu
-	newfarcall RenderMonSubmenuVWF
 
 	ld a, 1
 	ldh [hBGMapMode], a
