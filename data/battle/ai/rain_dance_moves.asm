@@ -13,4 +13,8 @@ RainDanceMoves:
 	dw WATER_PULSE
 	dw BRINE
 	dw AQUA_JET
+	dw BUBBLE
+	dw BUBBLEBEAM
+	dw OCTAZOOKA
+	dw WATER_SPOUT
 	dw -1 ; end

@@ -1,7 +1,6 @@
 ; AI_SMART encourages these moves with Encore.
 
 EncoreMoves:
-	dw SWORDS_DANCE
 	dw WHIRLWIND
 	dw LEER
 	dw ROAR
@@ -24,4 +23,8 @@ EncoreMoves:
 	dw TRICK_ROOM
 	dw HOWL
 	dw TAIL_WHIP
+	dw PROTECT
+	dw ENDURE
+	dw COTTON_SPORE
+	dw WITHDRAW
 	dw -1 ; end
