@@ -5,12 +5,12 @@ TrainerGroups:
 	table_width 3
 	dba EdwardGroup
 	dba KenjiGroup
-	dba BugsyGroup
-	dba MortyGroup
-	dba PryceGroup
-	dba JasmineGroup
-	dba ChuckGroup
-	dba ClairGroup
+	dba BonnieGroup
+	dba JasonGroup
+	dba SotenGroup
+	dba CaraGroup
+	dba TanamiGroup
+	dba MarkGroup
 	dba Rival1Group
 	dba PokemonProfGroup
 	dba WillGroup
@@ -93,4 +93,5 @@ TrainerGroups:
 	dba FarmerGroup
 	dba GardenerGroup
   dba DancerGroup
+	dba AdamVossGroup
 	assert_table_length NUM_TRAINER_CLASSES

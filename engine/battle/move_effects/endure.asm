@@ -1,7 +1,7 @@
 BattleCommand_Endure:
 ; Endure shares code with Protect. See protect.asm.
 
-	call ProtectChance
+	newfarcall ProtectChance
 	ret c
 
 	ld a, BATTLE_VARS_SUBSTATUS1

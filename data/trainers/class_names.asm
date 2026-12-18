@@ -91,4 +91,5 @@ TrainerClassNames::
 	li "FARMER"
 	li "GARDENER"
 	li "DANCER"
+	li "ADAM VOSS"
 	assert_list_length NUM_TRAINER_CLASSES

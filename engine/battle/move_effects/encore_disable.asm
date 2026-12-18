@@ -20,6 +20,11 @@ BattleCommand_Disable:
 	ld hl, wBattleMonMoves
 
 DoEncoreDisable:
+	ld a, [wAttackMissed]
+	and a
+	jp nz, .failed
+	call CheckSubstituteOpp
+	jp nz, .failed
 	ld a, [de]
 	and $f
 	jp nz, .failed
@@ -57,7 +62,7 @@ DoEncoreDisable:
 	ld bc, ENCORE
 	call CompareMove
 	pop bc
-	jr z, .failed
+	jp z, .failed
 
 .find_move
 	ld a, [wNamedObjectIndex]
@@ -88,6 +93,8 @@ DoEncoreDisable:
 	pop hl
 	jr z, .failed
 
+	newfarcall BlockStarchyCondition
+	ret c
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
 	push bc

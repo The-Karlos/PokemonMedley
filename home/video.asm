@@ -135,9 +135,8 @@ UpdateBGMap::
 	call .Attr
 	pop af
 	ldh [hBGMapThird], a
-	cp 2
-	jr nz, .Tiles
-	xor a
+	ld a, [wAttrSyncPending]
+	dec a
 	ld [wAttrSyncPending], a
 	jr .Tiles
 

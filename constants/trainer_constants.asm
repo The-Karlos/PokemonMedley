@@ -34,23 +34,23 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	trainerclass KENJI ; 2
 	const KENJI1
 
-	trainerclass BUGSY ; 3
-	const BUGSY1
+	trainerclass BONNIE ; 3
+	const BONNIE1
 
-	trainerclass MORTY ; 4
-	const MORTY1
+	trainerclass JASON ; 4
+	const JASON1
 
-	trainerclass PRYCE ; 5
-	const PRYCE1
+	trainerclass SOTEN ; 5
+	const SOTEN1
 
-	trainerclass JASMINE ; 6
-	const JASMINE1
+	trainerclass CARA ; 6
+	const CARA1
 
-	trainerclass CHUCK ; 7
-	const CHUCK1
+	trainerclass TANAMI ; 7
+	const TANAMI1
 
-	trainerclass CLAIR ; 8
-	const CLAIR1
+	trainerclass MARK ; 8
+	const MARK1
 
 	trainerclass RIVAL1 ; 9
 
@@ -347,23 +347,23 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const EUSINE
 
 	trainerclass BLAIRE ; 44
-	const BLAIRE_1_TRAPINCH
-	const BLAIRE_1_TOGEPI
 	const BLAIRE_1_ARON
-	const BLAIRE_2_TRAPINCH
-	const BLAIRE_2_TOGEPI
+	const BLAIRE_1_PAWMI
+	const BLAIRE_1_RALTS
 	const BLAIRE_2_ARON
-	const BLAIRE_3_TRAPINCH
-	const BLAIRE_3_TOGEPI
+	const BLAIRE_2_PAWMI
+	const BLAIRE_2_RALTS
 	const BLAIRE_3_ARON
+	const BLAIRE_3_PAWMI
+	const BLAIRE_3_RALTS
 
 	trainerclass PERCY ; 45
-	const PERCY_1_TRAPINCH
-	const PERCY_1_TOGEPI
 	const PERCY_1_ARON
-	const PERCY_2_TRAPINCH
-	const PERCY_2_TOGEPI
+	const PERCY_1_PAWMI
+	const PERCY_1_RALTS
 	const PERCY_2_ARON
+	const PERCY_2_PAWMI
+	const PERCY_2_RALTS
 
 	trainerclass BREEDER ; 46
 	const DAWN
@@ -470,6 +470,9 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 
 	const DANCER_RUMBA
 	const DANCER_SAMBA
+
+	trainerclass ADAM_VOSS ; 5b
+	const ADAM_VOSS1
 
 	DEF KRIS EQU __trainer_class__
 DEF NUM_TRAINER_CLASSES EQU __trainer_class__ - 1

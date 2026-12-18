@@ -70,22 +70,22 @@ PackItemIconData::
 	pack_item_icon EXP_SHARE          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon OLD_ROD            , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon GOOD_ROD           , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon SILVER_LEAF        , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon TRICK_BERRY        , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon SUPER_ROD          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon PP_UP              , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon ETHER              , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon MAX_ETHER          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon ELIXER             , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon RED_SCALE          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon SECRETPOTION       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon S_S_TICKET         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon MYSTERY_EGG        , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon TANGY_BERRY          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon HOLLOW_BERRY       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon SALTY_BERRY         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon SCARY_BERRY        , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon CLEAR_BELL         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon SILVER_WING        , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon SPIKY_BERRY        , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon MOOMOO_MILK        , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon QUICK_CLAW         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon PSNCUREBERRY       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon GOLD_LEAF          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon BLOOD_BERRY          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon SOFT_SAND          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon SHARP_BEAK         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon PRZCUREBERRY       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
@@ -95,28 +95,28 @@ PackItemIconData::
 	pack_item_icon KINGS_ROCK         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon BITTER_BERRY       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon MINT_BERRY         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon RED_APRICORN       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon CHEWY_BERRY       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon TINYMUSHROOM       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon BIG_MUSHROOM       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon SILVERPOWDER       , PowderItemImage   , 21, 31, 18, 24, 24, 24
-	pack_item_icon BLU_APRICORN       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon CRUNCHY_BERRY       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon CANDY_BAG          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon AMULET_COIN        , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon YLW_APRICORN       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon PINK_RIBBON        , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon GRN_APRICORN       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon CLEANSE_TAG        , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon MYSTIC_WATER       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon TWISTEDSPOON       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon WHT_APRICORN       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon IRON_BALL          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon BLACKBELT_I        , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon BLK_APRICORN       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon JUICY_BERRY       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon RESCUE_BALL        , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon PNK_APRICORN       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon PLUMP_BERRY       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon BLACKGLASSES       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon SLOWPOKETAIL       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon PINK_BOW           , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon BIG_ROOT       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon SILK_SCARF         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon STICK              , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon SMOKE_BALL         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon SAFETY_GOGGLES         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon NEVERMELTICE       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon MAGNET             , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon MIRACLEBERRY       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
@@ -124,7 +124,7 @@ PackItemIconData::
 	pack_item_icon BIG_PEARL          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon EVERSTONE          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon SPELL_TAG          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon BLUE_CARD          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon BINDING_BAND          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon MIRACLE_SEED       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon THICK_CLUB         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon FOCUS_BAND         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
@@ -135,15 +135,15 @@ PackItemIconData::
 	pack_item_icon REVIVAL_HERB       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon HARD_STONE         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon LUCKY_EGG          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon CARD_KEY           , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon MACHINE_PART       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon EGG_TICKET         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon BUBBLE_BERRY       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon POWER_BERRY       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon STARCHY_BERRY      , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon DAWN_BALL          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon STARDUST           , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon STAR_PIECE         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon BASEMENT_KEY       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon PASS               , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon CAMPING_KIT        , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon RAINBOW_BERRY      , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon THIN_BERRY         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon SPICY_BERRY        , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon TIMER_BALL         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon SPEED_BALL         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon CHARCOAL           , PokeBallItemImage , 31, 16, 16, 31, 7, 1
@@ -157,20 +157,20 @@ PackItemIconData::
 	pack_item_icon LEFTOVERS          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon DREAM_BERRY        , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon TEACHY_TV          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon LIGHT_CLAY         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon PRISM_BERRY         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon MYSTERYBERRY       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon DRAGON_SCALE       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon BERSERK_GENE       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon ICY_ROCK           , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon HEAT_ROCK          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon SMOOTH_ROCK        , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon COLD_BERRY           , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon HOT_BERRY          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon SMOOTH_BERRY        , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon SACRED_ASH         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon HEAVY_BALL         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon EXPERT_BELT        , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon LEVEL_BALL         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon LURE_BALL          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon FAST_BALL          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon DAMP_ROCK          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon WET_BERRY          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon LIGHT_BALL         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon FRIEND_BALL        , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon MOON_BALL          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
@@ -186,14 +186,14 @@ PackItemIconData::
 	pack_item_icon SQUIRTBOTTLE       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon BLACK_SLUDGE       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon PARK_BALL          , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon RAINBOW_WING       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon SOUR_BERRY       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon ROCKY_HELMET       , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon BRICK_PIECE        , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon FOCUS_SASH         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon BALLOON_BERRY        , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon SERENE_BERRY         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon LIFE_ORB           , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon METRONOME_I        , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon LOADED_DICE        , PokeBallItemImage , 31, 16, 16, 31, 7, 1
-	pack_item_icon WHITE_HERB         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
+	pack_item_icon SHRIVELED_BERRY         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon MUSCLE_BAND        , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon SHELL_BELL         , PokeBallItemImage , 31, 16, 16, 31, 7, 1
 	pack_item_icon WISE_GLASSES       , PokeBallItemImage , 31, 16, 16, 31, 7, 1

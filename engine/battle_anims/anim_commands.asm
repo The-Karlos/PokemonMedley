@@ -98,6 +98,10 @@ BattleAnimRunScript:
 	ret
 
 RunBattleAnimScript:
+; Dark Void puts the target to sleep and its own animation just played,
+; so skip the immediate sleep animation.
+	farcall CheckJustSlept
+	ret z
 	call ClearBattleAnims
 
 .playframe
@@ -146,6 +150,13 @@ BattleAnimClearHud:
 	call BattleAnimDelayFrame
 	call WaitTop
 	call ClearActorHud
+; Dark Void hides the opponent's HUD too, so the mon can sink freely.
+	ld a, BATTLE_VARS_MOVE
+	call GetBattleVar
+	cp DARK_VOID
+	jr nz, .hud_done
+	farcall ClearOpponentHUD
+.hud_done
 	ld a, $1
 	ldh [hBGMapMode], a
 	call BattleAnimDelayFrame
@@ -222,25 +233,6 @@ ClearActorHud:
 	hlcoord 9, 7
 	lb bc, 5, 11
 	call ClearBox
-	ret
-
-PlaceWindowOverBattleTextbox: ; unreferenced
-	xor a
-	ldh [hBGMapMode], a
-	; bgcoord hBGMapAddress, 0, 20
-	ld a, LOW(vBGMap0 + 20 * BG_MAP_WIDTH)
-	ldh [hBGMapAddress], a
-	ld a, HIGH(vBGMap0 + 20 * BG_MAP_WIDTH)
-	ldh [hBGMapAddress + 1], a
-	call WaitBGMap2
-	ld a, (SCREEN_HEIGHT - TEXTBOX_HEIGHT) * TILE_WIDTH
-	ldh [hWY], a
-	; bgcoord hBGMapAddress, 0, 0
-	xor a ; LOW(vBGMap0)
-	ldh [hBGMapAddress], a
-	ld a, HIGH(vBGMap0)
-	ldh [hBGMapAddress + 1], a
-	call BattleAnimDelayFrame
 	ret
 
 BattleAnim_ClearOAM:

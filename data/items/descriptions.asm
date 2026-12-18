@@ -60,22 +60,22 @@ ItemDescriptions:
 	dw ExpShareDesc
 	dw OldRodDesc
 	dw GoodRodDesc
-	dw SilverLeafDesc
+	dw TrickBerryDesc
 	dw SuperRodDesc
 	dw PPUpDesc
 	dw EtherDesc
 	dw MaxEtherDesc
 	dw ElixerDesc
-	dw RedScaleDesc
-	dw SecretPotionDesc
-	dw SSTicketDesc
-	dw MysteryEggDesc
+	dw TangyBerryDesc
+	dw HollowBerryDesc
+	dw SaltyBerryDesc
+	dw ScaryBerryDesc
 	dw ClearBellDesc
-	dw SilverWingDesc
+	dw SpikyBerryDesc
 	dw MoomooMilkDesc
 	dw QuickClawDesc
 	dw PsnCureBerryDesc
-	dw GoldLeafDesc
+	dw BloodBerryDesc
 	dw SoftSandDesc
 	dw SharpBeakDesc
 	dw PrzCureBerryDesc
@@ -85,28 +85,28 @@ ItemDescriptions:
 	dw KingsRockDesc
 	dw BitterBerryDesc
 	dw MintBerryDesc
-	dw RedApricornDesc
+	dw ChewyBerryDesc
 	dw TinyMushroomDesc
 	dw BigMushroomDesc
 	dw SilverPowderDesc
-	dw BluApricornDesc
+	dw CrunchyBerryDesc
 	dw CandyBagDesc
 	dw AmuletCoinDesc
-	dw YlwApricornDesc
+	dw PinkRibbonDesc
 	dw GrnApricornDesc
 	dw CleanseTagDesc
 	dw MysticWaterDesc
 	dw TwistedSpoonDesc
-	dw WhtApricornDesc
+	dw IronBallDesc
 	dw BlackbeltDesc
-	dw BlkApricornDesc
+	dw JuicyBerryDesc
 	dw RescueBallDesc
-	dw PnkApricornDesc
+	dw PlumpBerryDesc
 	dw BlackGlassesDesc
-	dw SlowpokeTailDesc
-	dw PinkBowDesc
+	dw BigRootDesc
+	dw SilkScarfDesc
 	dw StickDesc
-	dw SmokeBallDesc
+	dw SafetyGogglesDesc
 	dw NeverMeltIceDesc
 	dw MagnetDesc
 	dw MiracleBerryDesc
@@ -114,7 +114,7 @@ ItemDescriptions:
 	dw BigPearlDesc
 	dw EverStoneDesc
 	dw SpellTagDesc
-	dw BlueCardDesc
+	dw BindingBandDesc
 	dw MiracleSeedDesc
 	dw ThickClubDesc
 	dw FocusBandDesc
@@ -125,15 +125,15 @@ ItemDescriptions:
 	dw RevivalHerbDesc
 	dw HardStoneDesc
 	dw LuckyEggDesc
-	dw CardKeyDesc
-	dw MachinePartDesc
-	dw EggTicketDesc
+	dw BubbleBerryDesc
+	dw PowerBerryDesc
+	dw StarchyBerryDesc
 	dw DawnBallDesc
 	dw StardustDesc
 	dw StarPieceDesc
-	dw BasementKeyDesc
-	dw PassDesc
-	dw CampingKitDesc
+	dw RainbowBerryDesc
+	dw ThinBerryDesc
+	dw SpicyBerryDesc
 	dw TimerBallDesc
 	dw SpeedBallDesc
 	dw CharcoalDesc
@@ -147,20 +147,20 @@ ItemDescriptions:
 	dw LeftoversDesc
 	dw DreamBerryDesc
 	dw TeachyTVDesc
-	dw LightClayDesc
+	dw PrismBerryDesc
 	dw MysteryBerryDesc
 	dw DragonScaleDesc
 	dw BerserkGeneDesc
-	dw IcyRockDesc
-	dw HeatRockDesc
-	dw SmoothRockDesc
+	dw ColdBerryDesc
+	dw HotBerryDesc
+	dw SmoothBerryDesc
 	dw SacredAshDesc
 	dw HeavyBallDesc
 	dw FlowerMailDesc
 	dw LevelBallDesc
 	dw LureBallDesc
 	dw FastBallDesc
-	dw DampRockDesc
+	dw WetBerryDesc
 	dw LightBallDesc
 	dw FriendBallDesc
 	dw MoonBallDesc
@@ -176,14 +176,14 @@ ItemDescriptions:
 	dw SquirtBottleDesc
 	dw BlackSludgeDesc
 	dw ParkBallDesc
-	dw RainbowWingDesc
+	dw SourBerryDesc
 	dw RockyHelmetDesc
-	dw BrickPieceDesc
-	dw FocusSashDesc
+	dw BalloonBerryDesc
+	dw SereneBerryDesc
 	dw LifeOrbDesc
 	dw MetronomeDesc
 	dw LoadedDiceDesc
-	dw WhiteHerbDesc
+	dw ShriveledBerryDesc
 	dw MuscleBandDesc
 	dw ShellBellDesc
 	dw WiseGlassesDesc
@@ -619,8 +619,9 @@ AmuletCoinDesc:
 	db   "Doubles monetary"
 	next "earnings. (HOLD)@"
 
-YlwApricornDesc:
-	db   "A yellow APRICORN.@"
+PinkRibbonDesc:
+	db   "Powers up fairy-"
+	next "type moves. (HOLD)@"
 
 GrnApricornDesc:
 	db   "A green APRICORN.@"
@@ -637,8 +638,9 @@ TwistedSpoonDesc:
 	db   "Powers up psychic-"
 	next "type moves. (HOLD)@"
 
-WhtApricornDesc:
-	db   "A white APRICORN.@"
+IronBallDesc:
+	db   "Halves the holder's"
+	next "SPEED. (HOLD)@"
 
 BlackbeltDesc:
 	db   "Boosts fighting-"
@@ -664,7 +666,7 @@ SlowpokeTailDesc:
 	db   "Very tasty. Sell"
 	next "high.@"
 
-PinkBowDesc:
+SilkScarfDesc:
 	db   "Powers up normal-"
 	next "type moves. (HOLD)@"
 
@@ -756,17 +758,17 @@ LuckyEggDesc:
 	db   "Earns extra EXP."
 	next "points. (HOLD)@"
 
-CardKeyDesc:
-	db   "Opens shutters in"
-	next "the RADIO TOWER.@"
+BubbleBerryDesc:
+	db   "Stops move recoil"
+	next "once. (HOLD)@"
 
 MachinePartDesc:
 	db   "A machine part for"
 	next "the POWER PLANT.@"
 
-EggTicketDesc:
-	db   "May use at Golden-"
-	next "rod trade corner.@"
+StarchyBerryDesc:
+	db   "Blocks a volatile"
+	next "condition. (HOLD)@"
 
 DawnBallDesc:
 	db   "A BALL that works"
@@ -780,15 +782,17 @@ StarPieceDesc:
 	db   "A hunk of red gem."
 	next "Sell very high.@"
 
-BasementKeyDesc:
-	db   "Opens doors.@"
+RainbowBerryDesc:
+	db   "Changes type when"
+	next "attacked. (HOLD)@"
 
-PassDesc:
-	db   "A ticket for the"
-	next "MAGNET TRAIN.@"
+ThinBerryDesc:
+	db   "Boosts priority,"
+	next "lowers accuracy.@"
 
-CampingKitDesc:
-	db   "?@"
+SpicyBerryDesc:
+	db   "Boosts damage 50%"
+	next "but has recoil.@"
 
 TimerBallDesc:
 	db   "A BALL for really"
@@ -1033,3 +1037,99 @@ TeruSama33Desc:
 
 TeruSama5Desc:
 	db   "?@"
+
+TrickBerryDesc:
+	db   "Slow moves go first,"
+	next "then confuses. (HOLD)@"
+
+TangyBerryDesc:
+	db   "Below 1/2 HP, +2 to"
+	next "a random stat.@"
+
+HollowBerryDesc:
+	db   "Hit above 1/2 HP:"
+	next "makes a SUBSTITUTE.@"
+
+SaltyBerryDesc:
+	db   "Below 1/2 HP, next"
+	next "move goes first.@"
+
+ScaryBerryDesc:
+	db   "Forces holder to"
+	next "switch when hit.@"
+
+SpikyBerryDesc:
+	db   "Next critical hit"
+	next "does 2x damage.@"
+
+BloodBerryDesc:
+	db   "+1 ATTACK after"
+	next "a KO. (HOLD)@"
+
+BigRootDesc:
+	db   "Drain moves heal"
+	next "30% more. (HOLD)@"
+
+SafetyGogglesDesc:
+	db   "Blocks weather chip"
+	next "and powders. (HOLD)@"
+
+BindingBandDesc:
+	db   "Binding moves do 2x"
+	next "damage. (HOLD)@"
+
+PowerBerryDesc:
+	db   "Charge moves take"
+	next "1 turn. (HOLD)@"
+
+SourBerryDesc:
+	db   "Foe stat drops raise"
+	next "stats instead.@"
+
+BalloonBerryDesc:
+	db   "Immune to GROUND"
+	next "until hit. (HOLD)@"
+
+ChewyBerryDesc:
+	db   "Below 1/2 HP, heals"
+	next "1/8 for 3 turns.@"
+
+CrunchyBerryDesc:
+	db   "Cuts super-effective"
+	next "damage by 25%.@"
+
+JuicyBerryDesc:
+	db   "SP.DEF up 1 when"
+	next "hit by special.@"
+
+PlumpBerryDesc:
+	db   "DEFENSE up 1 when"
+	next "hit by physical.@"
+
+PrismBerryDesc:
+	db   "Extends screens."
+	next "Eaten on use.@"
+
+ColdBerryDesc:
+	db   "Extends hail."
+	next "Eaten on use.@"
+
+HotBerryDesc:
+	db   "Extends sun."
+	next "Eaten on use.@"
+
+SmoothBerryDesc:
+	db   "Extends sandstorm."
+	next "Eaten on use.@"
+
+WetBerryDesc:
+	db   "Extends rain."
+	next "Eaten on use.@"
+
+SereneBerryDesc:
+	db   "Prevents fainting"
+	next "1 time. (HOLD)@"
+
+ShriveledBerryDesc:
+	db   "Restores lowered"
+	next "stats. (HOLD)@"

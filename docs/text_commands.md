@@ -23,6 +23,20 @@ Bill's PC renders held-item names into its own tile buffer with
 widths.
 
 
+## Number printing
+
+`PrintNum` (`home/print_text.asm`) forwards to `TextPoolPrintNum`
+(`engine/gfx/text_pool.asm`). Inside `wTilemap` the number is re-composed
+through the proportional pool; outside it (string buffers, printer, mobile) it
+falls back to the fixed-width `_PrintNum`.
+
+Two older paths stay fixed-width on purpose: `MobilePrintNum`
+(`_MobilePrintNum`) for the mobile adapter's text, and `PrintBCDNumber`
+(`home/print_bcd.asm`) for BCD values such as mart prices. Both write character
+codes straight to the destination, so they must not share tilemap cells with
+pool-composed text.
+
+
 ## `$00`: `text_start`
 
 Start writing text until `"@"`. The text can use [control characters](#control-characters).

@@ -337,5 +337,9 @@ INCBIN "gfx/footprints/suicune.1bpp"
 INCBIN "gfx/footprints/larvitar.1bpp"
 INCBIN "gfx/footprints/pupitar.1bpp"
 INCBIN "gfx/footprints/tyranitar.1bpp"
+INCBIN "gfx/footprints/ralts.1bpp"
+INCBIN "gfx/footprints/kirlia.1bpp"
+INCBIN "gfx/footprints/gardevoir.1bpp"
+INCBIN "gfx/footprints/gallade.1bpp"
 
 	assert_table_length NUM_POKEMON

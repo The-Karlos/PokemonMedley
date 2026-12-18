@@ -48,6 +48,7 @@ OpenText::
 	ret
 
 HDMATransferTilemapAndAttrmap_Menu::
+	newfarcall TextPoolFlush
 	ldh a, [hOAMUpdate]
 	push af
 	ld a, $1

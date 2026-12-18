@@ -96,6 +96,10 @@ EvosAttacksPointers2::
 	dw HoundoomEvosAttacks
 	dw SneaselEvosAttacks
 	dw WeavileEvosAttacks
+	dw RaltsEvosAttacks
+	dw KirliaEvosAttacks
+	dw GardevoirEvosAttacks
+	dw GalladeEvosAttacks
 	dw AbsolEvosAttacks
 	dw GastlyEvosAttacks
 	dw HaunterEvosAttacks
@@ -353,6 +357,18 @@ ManectricEvosAttacks:
 PawmiEvosAttacks:
 	dbbw EVOLVE_LEVEL, 18, PAWMO
 	db 0 ; no more evolutions
+	dbw 1, DARK_PULSE
+	dbw 1, BANEFULBUNKR
+	dbw 1, DARK_VOID
+	dbw 1, NIGHT_SLASH
+	dbw 1, DRAGON_PULSE
+	dbw 1, DRAGON_RUSH
+	dbw 1, CHARGE_BEAM
+	dbw 1, MUDDY_WATER
+	dbw 1, BULK_UP
+	dbw 1, SCRATCH
+
+
 	dbw 1, SCRATCH
 	dbw 1, GROWL
 	dbw 3, THUNDERSHOCK
@@ -2103,6 +2119,71 @@ WeavileEvosAttacks:
 	dbw 48, DARK_PULSE
 	dbw 54, BLIZZARD
 	dbw 59, NASTY_PLOT
+	db 0 ; no more level-up moves
+
+RaltsEvosAttacks:
+	dbbw EVOLVE_LEVEL, 20, KIRLIA
+	db 0 ; no more evolutions
+	dbw 1, GROWL
+	dbw 1, CONFUSION
+	dbw 6, DOUBLE_TEAM
+	dbw 10, DISABLE
+	dbw 14, CHARM
+	dbw 18, PSYBEAM
+	dbw 23, HYPNOSIS
+	dbw 28, DREAM_EATER
+	dbw 33, CALM_MIND
+	dbw 38, PSYCHIC_M
+	dbw 43, MOONBLAST
+	db 0 ; no more level-up moves
+
+KirliaEvosAttacks:
+	dbbw EVOLVE_LEVEL, 30, GARDEVOIR
+	dbbw EVOLVE_ITEM, MOON_STONE, GALLADE
+	db 0 ; no more evolutions
+	dbw 1, GROWL
+	dbw 1, CONFUSION
+	dbw 6, DOUBLE_TEAM
+	dbw 10, DISABLE
+	dbw 14, CHARM
+	dbw 18, PSYBEAM
+	dbw 23, HYPNOSIS
+	dbw 28, DREAM_EATER
+	dbw 33, CALM_MIND
+	dbw 38, PSYCHIC_M
+	dbw 43, MOONBLAST
+	db 0 ; no more level-up moves
+
+GardevoirEvosAttacks:
+	db 0 ; no more evolutions
+	dbw 1, CONFUSION
+	dbw 1, DOUBLE_TEAM
+	dbw 1, CHARM
+	dbw 18, PSYBEAM
+	dbw 23, HYPNOSIS
+	dbw 28, DREAM_EATER
+	dbw 33, CALM_MIND
+	dbw 38, PSYCHIC_M
+	dbw 43, MOONBLAST
+	dbw 50, FUTURE_SIGHT
+	dbw 55, RECOVER
+	db 0 ; no more level-up moves
+
+GalladeEvosAttacks:
+	db 0 ; no more evolutions
+	dbw 1, POUND
+	dbw 1, CONFUSION
+	dbw 1, DOUBLE_TEAM
+	dbw 1, FOCUS_ENERGY
+	dbw 15, SLASH
+	dbw 20, AURA_SPHERE
+	dbw 25, NIGHT_SLASH
+	dbw 30, SWORDS_DANCE
+	dbw 35, ZEN_HEADBUTT
+	dbw 40, DRAIN_PUNCH
+	dbw 45, PSYCHIC_M
+	dbw 50, SHADOW_BALL
+	dbw 55, PROTECT
 	db 0 ; no more level-up moves
 
 AbsolEvosAttacks:

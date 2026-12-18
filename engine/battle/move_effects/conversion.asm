@@ -1,4 +1,18 @@
 BattleCommand_Conversion:
+	newfarcall TryConversion
+	jr c, .fail
+	farcall GetTypeName
+	call AnimateCurrentMove
+	ld hl, TransformedTypeText
+	jp StdBattleTextbox
+.fail
+	call AnimateFailedMove
+	jp PrintButItFailed
+
+PUSHS
+SECTION "Berry Conversion", ROMX
+
+TryConversion:
 	ld hl, wBattleMonMoves
 	ld de, wBattleMonType1
 	ldh a, [hBattleTurn]
@@ -59,8 +73,8 @@ BattleCommand_Conversion:
 	jr .loop2
 
 .fail
-	call AnimateFailedMove
-	jp PrintButItFailed
+	scf
+	ret
 
 .done
 .loop3
@@ -88,7 +102,7 @@ BattleCommand_Conversion:
 	inc de
 	ld [de], a
 	ld [wNamedObjectIndex], a
-	farcall GetTypeName
-	call AnimateCurrentMove
-	ld hl, TransformedTypeText
-	jp StdBattleTextbox
+	and a
+	ret
+
+POPS

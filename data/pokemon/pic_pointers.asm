@@ -521,6 +521,14 @@ PokemonPicPointers::
 	dba SneaselBackpic
 	dba WeavileFrontpic
 	dba WeavileBackpic
+	dba RaltsFrontpic
+	dba RaltsBackpic
+	dba KirliaFrontpic
+	dba KirliaBackpic
+	dba GardevoirFrontpic
+	dba GardevoirBackpic
+	dba GalladeFrontpic
+	dba GalladeBackpic
 	dba AbsolFrontpic
 	dba AbsolBackpic
 	dba GastlyFrontpic

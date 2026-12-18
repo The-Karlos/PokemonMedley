@@ -24,6 +24,8 @@ BattleCommand_LeechSeed:
 	call GetBattleVarAddr
 	bit SUBSTATUS_LEECH_SEED, [hl]
 	jr nz, .evaded
+	newfarcall BlockStarchyCondition
+	ret c
 	set SUBSTATUS_LEECH_SEED, [hl]
 	call AnimateCurrentMove
 	ld hl, WasSeededText

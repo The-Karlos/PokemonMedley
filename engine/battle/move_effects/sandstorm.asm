@@ -15,7 +15,7 @@ BattleCommand_StartSandstorm:
 	ld hl, wEnemyMonItem
 .got_item
 	ld a, [hl]
-	cp SMOOTH_ROCK
+	cp SMOOTH_BERRY
 	ld a, 5
 	jr nz, .no_rock
 ; Smooth Rock sets Sandstorm to 8 turns
@@ -26,7 +26,9 @@ BattleCommand_StartSandstorm:
 	ld [wWeatherCount], a
 	call AnimateCurrentMove
 	ld hl, SandstormBrewedText
-	jp StdBattleTextbox
+	call StdBattleTextbox
+	ld a, SMOOTH_BERRY
+	jp UseUserBerryIfHeld
 
 .failed
 	call AnimateFailedMove

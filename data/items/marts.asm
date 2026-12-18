@@ -195,7 +195,7 @@ MartEcruteak:
 MartMahogany1:
 	db 4 ; # items
 	db TINYMUSHROOM
-	db SLOWPOKETAIL
+	db BIG_ROOT
 	db POKE_BALL
 	db POTION
 	db -1 ; end
@@ -391,7 +391,8 @@ MartUnderground:
 	db -1 ; end
 
 MartHeraldCove:
-	db 31 ; # items
+	db .End - .Items ; # items
+.Items:
 	db POKE_BALL
 	db POTION
 	db ANTIDOTE
@@ -405,7 +406,7 @@ MartHeraldCove:
 	db FORTUNE_BALL
 	db METRONOME_I
 	db DREAM_BERRY
-	db FOCUS_SASH
+	db SERENE_BERRY
 	db LIFE_ORB
 	db ROCKY_HELMET
 	db LOADED_DICE
@@ -415,14 +416,33 @@ MartHeraldCove:
 	db CHOICE_SCARF
 	db CHOICE_SPECS
 	db WIDE_LENS
-	db SMOOTH_ROCK
-	db DAMP_ROCK
-	db HEAT_ROCK
-	db ICY_ROCK
-	db LIGHT_CLAY
+	db SMOOTH_BERRY
+	db WET_BERRY
+	db HOT_BERRY
+	db COLD_BERRY
+	db PRISM_BERRY
 	db BLACK_SLUDGE
 	db MUSCLE_BAND
 	db WISE_GLASSES
+	db TRICK_BERRY
+	db TANGY_BERRY
+	db HOLLOW_BERRY
+	db SALTY_BERRY
+	db SCARY_BERRY
+	db CHEWY_BERRY
+	db CRUNCHY_BERRY
+	db JUICY_BERRY
+	db PLUMP_BERRY
+	db POWER_BERRY
+	db SOUR_BERRY
+	db BALLOON_BERRY
+	db SHRIVELED_BERRY
+	db BUBBLE_BERRY
+	db STARCHY_BERRY
+	db RAINBOW_BERRY
+	db THIN_BERRY
+	db SPICY_BERRY
+.End:
 	db -1 ; end
 
 MartHeraldBerries:

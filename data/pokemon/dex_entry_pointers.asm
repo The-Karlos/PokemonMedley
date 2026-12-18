@@ -254,6 +254,10 @@ PokedexDataPointerTable:
 	dba HoundoomPokedexEntry
 	dba SneaselPokedexEntry
 	dba WeavilePokedexEntry
+	dba RaltsPokedexEntry
+	dba KirliaPokedexEntry
+	dba GardevoirPokedexEntry
+	dba GalladePokedexEntry
 	dba AbsolPokedexEntry
 	dba GastlyPokedexEntry
 	dba HaunterPokedexEntry

@@ -4,7 +4,7 @@
 	evs  0,   0,   0,   0,   0,   0
 	;   hp  atk  def  spd  sat  sdf
 
-	db GRASS, POISON ; type
+	db FIRE, FIRE ; type
 	db 255 ; catch rate
 	db 78 ; base exp
 	db NO_ITEM, NO_ITEM ; items

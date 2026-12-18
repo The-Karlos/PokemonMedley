@@ -7,12 +7,12 @@
 GymLeaders:
 	db EDWARD
 	db KENJI
-	db BUGSY
-	db MORTY
-	db PRYCE
-	db JASMINE
-	db CHUCK
-	db CLAIR
+	db BONNIE
+	db JASON
+	db SOTEN
+	db CARA
+	db TANAMI
+	db MARK
 	db WILL
 	db BRUNO
 	db KAREN

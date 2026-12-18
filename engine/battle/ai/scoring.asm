@@ -278,9 +278,12 @@ AI_Types:
 	push hl
 	push de
 	push bc
+	call GetMoveIndexFromID
+	ld b, h
+	ld c, l
 	ld hl, RainDanceMoves
-	ld de, 1
-	call IsInArray
+	ld de, 2
+	call IsInWordArray
 
 	pop bc
 	pop de
@@ -311,9 +314,12 @@ AI_Types:
 	push hl
 	push de
 	push bc
+	call GetMoveIndexFromID
+	ld b, h
+	ld c, l
 	ld hl, SunnyDayMoves
-	ld de, 1
-	call IsInArray
+	ld de, 2
+	call IsInWordArray
 
 	pop bc
 	pop de
@@ -2243,9 +2249,9 @@ AI_Smart_RainDance:
 
 	ld a, [wBattleMonType2]
 	cp WATER
-	jr z, AIBadWeatherType
+	jp z, AIBadWeatherType
 	cp FIRE
-	jr z, AIGoodWeatherType
+	jp z, AIGoodWeatherType
 
 	push hl
 	ld hl, RainDanceMoves
@@ -2270,8 +2276,7 @@ AI_Smart_SunnyDay:
 
 	push hl
 	ld hl, SunnyDayMoves
-
-	; fallthrough
+	jp AI_Smart_WeatherMove
 
 AI_Smart_Hail:
 	; Greatly discourage this move if the player is immune to Hail damage.
@@ -2309,9 +2314,9 @@ AI_Smart_Hail:
 		ret
 
 	.GoodHailMoves
-		db BLIZZARD
-		db AVALANCHE
-		db -1 ; end
+		dw BLIZZARD
+		dw AVALANCHE
+		dw -1 ; end
 
 AI_Smart_WeatherMove:
 ; Rain Dance, Sunny Day

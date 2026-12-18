@@ -1,5 +1,6 @@
 ClearBox::
 ; Fill a c*b box at hl with blank tiles.
+	newfarcall TextPoolClearBoxAttributes
 	ld a, " "
 	jr FillBoxWithByte
 
@@ -23,6 +24,8 @@ ClearTilemap::
 ; Fill wTilemap with blank tiles.
 
 	hlcoord 0, 0
+	lb bc, SCREEN_HEIGHT, SCREEN_WIDTH
+	newfarcall TextPoolClearBoxAttributes
 	ld a, " "
 	ld bc, wTilemapEnd - wTilemap
 	call ByteFill
@@ -197,7 +200,6 @@ FarPlaceString::
 
 PlaceString::
 	push hl
-	newfarcall TextPoolBeginString
 	; fallthrough
 
 PlaceNextChar::
@@ -223,6 +225,10 @@ NextChar::
 	jp PlaceNextChar
 
 CheckDict::
+	; Every control character is below $60 (the last is <DEXEND> = $5f),
+	; so printable text skips the whole comparison chain.
+	cp $60
+	jp nc, .print
 MACRO dict
 	assert CHARLEN(\1) == 1
 	if \1 == 0
@@ -280,6 +286,7 @@ ENDM
 	dict "<ENEMY>",   PlaceEnemysName
 	dict "<PLAY_G>",  PlaceGenderedPlayerName
 
+.print
 	newfarcall TextPoolPlaceChar
 	call PrintLetterDelay
 	jp NextChar
@@ -343,6 +350,10 @@ PlaceBattlersName:
 PlaceEnemysName::
 	push de
 
+	ld a, [wBattleType]
+	cp BATTLETYPE_MIRROR
+	jr z, .mirror
+
 	ld a, [wLinkMode]
 	and a
 	jr nz, .linkbattle
@@ -367,6 +378,10 @@ PlaceEnemysName::
 
 .rival
 	ld de, wRivalName
+	jr PlaceCommandCharacter
+
+.mirror
+	ld de, wPlayerName
 	jr PlaceCommandCharacter
 
 .linkbattle

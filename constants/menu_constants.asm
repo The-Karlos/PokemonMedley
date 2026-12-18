@@ -35,6 +35,7 @@
 	const_def 1
 	const SCROLLINGMENU_ITEMS_NORMAL   ; 1
 	const SCROLLINGMENU_ITEMS_QUANTITY ; 2
+DEF SCROLLINGMENU_KEEP_PAGE EQU 1 << 7 ; item-format flag; no enclosing text overlay
 
 ; _2DMenu more flags
 	const_def

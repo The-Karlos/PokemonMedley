@@ -131,23 +131,19 @@ BattleText_MonsReflectFaded:
 	prompt
 
 BattleText_RainContinuesToFall:
-	text "Rain continues to"
-	line "fall."
+	text "Rain continues to fall."
 	prompt
 
 BattleText_TheSunlightIsStrong:
-	text "The sunlight is"
-	line "strong."
+	text "The sunlight is strong."
 	prompt
 
 BattleText_TheSandstormRages:
-	text "The SANDSTORM"
-	line "rages."
+	text "The SANDSTORM rages."
 	prompt
 
 BattleText_HailContinuesToFall:
-	text "Hail continues to"
-	line "fall."
+	text "Hail continues to fall."
 	prompt
 
 BattleText_TheRainStopped:
@@ -155,13 +151,11 @@ BattleText_TheRainStopped:
 	prompt
 
 BattleText_TheSunlightFaded:
-	text "The sunlight"
-	line "faded."
+	text "The sunlight faded."
 	prompt
 
 BattleText_TheSandstormSubsided:
-	text "The SANDSTORM"
-	line "subsided."
+	text "The SANDSTORM subsided."
 	prompt
 
 BattleText_TheHailStopped:
@@ -255,13 +249,11 @@ BattleText_EnemySentOut:
 	done
 
 BattleText_TheresNoWillToBattle:
-	text "There's no will to"
-	line "battle!"
+	text "There's no will to battle!"
 	prompt
 
 BattleText_AnEGGCantBattle:
-	text "An EGG can't"
-	line "battle!"
+	text "An EGG can't battle!"
 	prompt
 
 BattleText_CantEscape2:
@@ -311,9 +303,16 @@ BattleText_UsersStringBuffer1Activated:
 	cont "activated!"
 	prompt
 
+BattleText_UsersStringBuffer1Popped:
+	text "<USER>'s"
+	line "@"
+	text_ram wStringBuffer1
+	text_start
+	cont "popped!"
+	prompt
+
 BattleText_ItemsCantBeUsedHere:
-	text "Items can't be"
-	line "used here."
+	text "Items can't be used here."
 	prompt
 
 BattleText_MonIsAlreadyOut:
@@ -334,8 +333,7 @@ BattleText_TheresNoPPLeftForThisMove:
 	prompt
 
 BattleText_TheMoveIsDisabled:
-	text "The move is"
-	line "DISABLED!"
+	text "The move is DISABLED!"
 	prompt
 
 BattleText_MonHasNoMovesLeft:
@@ -636,13 +634,11 @@ OneHitKOText:
 	prompt
 
 SuperEffectiveText:
-	text "It's super-"
-	line "effective!"
+	text "It's super-effective!"
 	prompt
 
 NotVeryEffectiveText:
-	text "It's not very"
-	line "effective…"
+	text "It's not very effective…"
 	prompt
 
 TookDownWithItText:
@@ -662,8 +658,7 @@ GotAnEncoreText:
 	prompt
 
 SharedPainText:
-	text "The battlers"
-	line "shared pain!"
+	text "The battlers shared pain!"
 	prompt
 
 TookAimText:
@@ -903,8 +898,7 @@ ReflectEffectText:
 	prompt
 
 NothingHappenedText:
-	text "But nothing"
-	line "happened."
+	text "But nothing happened."
 	prompt
 
 ButItFailedText:
@@ -1044,8 +1038,7 @@ StartPerishText:
 	prompt
 
 SandstormBrewedText:
-	text "A SANDSTORM"
-	line "brewed!"
+	text "A SANDSTORM brewed!"
 	prompt
 
 BracedItselfText:
@@ -1092,13 +1085,11 @@ BlewSpikesText:
 	prompt
 
 DownpourText:
-	text "A downpour"
-	line "started!"
+	text "A downpour started!"
 	prompt
 
 SunGotBrightText:
-	text "The sunlight got"
-	line "bright!"
+	text "The sunlight got bright!"
 	prompt
 
 BellyDrumText:
@@ -1149,8 +1140,7 @@ BattleText_NoTimeLeftToday: ; unreferenced
 	done
 
 ItStartedToHailText:
-	text "It started"
-	line "to hail!"
+	text "It started to hail!"
 	prompt
 
 PeltedByHailText:
@@ -1159,8 +1149,7 @@ PeltedByHailText:
 	prompt
 
 WeatherStoppedText:
-	text "The weather"
-	line "stopped!"
+	text "The weather stopped!"
 	prompt
 
 KnockOffText:

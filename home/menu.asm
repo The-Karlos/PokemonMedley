@@ -167,8 +167,6 @@ GetWindowStackTop::
 	ret
 
 PlaceVerticalMenuItems::
-	ld a, $80
-	ld c, 96
 	newfarcall TextPoolBegin
 	call .place
 	newfarjp TextPoolEnd
@@ -520,8 +518,6 @@ MenuWriteText::
 	xor a
 	ldh [hBGMapMode], a
 	call GetMenuIndexSet ; sort out the text
-	ld a, $80
-	ld c, 96
 	newfarcall TextPoolBegin
 	call RunMenuItemPrintingFunction ; actually write it
 	newfarcall TextPoolEnd

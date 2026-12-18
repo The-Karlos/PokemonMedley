@@ -89,11 +89,15 @@ DoBattleAnimFrame:
 	dw BattleAnimFunc_RapidSpin
 	dw BattleAnimFunc_BetaPursuit
 	dw BattleAnimFunc_RainSandstorm
-	dw BattleAnimFunc_AnimObjB0
+	dw BattleAnimFunc_Null
 	dw BattleAnimFunc_PsychUp
 	dw BattleAnimFunc_AncientPower
 	dw BattleAnimFunc_RockSmash
 	dw BattleAnimFunc_Cotton
+	dw BattleAnimFunc_ExpandRing
+	dw BattleAnimFunc_BrineDrop
+	dw BattleAnimFunc_MeteorDrop
+	dw BattleAnimFunc_FlyOffScreen
 	assert_table_length NUM_BATTLE_ANIM_FUNCS
 
 BattleAnimFunc_Null:
@@ -4146,39 +4150,6 @@ BattleAnimFunc_RainSandstorm:
 	ld [hl], a
 	ret
 
-BattleAnimFunc_AnimObjB0: ; unused
-; Used by object BATTLE_ANIM_OBJ_B0, with itself is not used in any animation
-; Obj Param: Lower nybble is added to VAR1 while upper nybble is added to XCOORD
-	ld hl, BATTLEANIMSTRUCT_XCOORD
-	add hl, bc
-	ld d, [hl]
-	ld hl, BATTLEANIMSTRUCT_VAR1
-	add hl, bc
-	ld e, [hl]
-	ld hl, BATTLEANIMSTRUCT_PARAM
-	add hl, bc
-	ld a, [hl]
-	ld l, a
-	and $f0
-	ld h, a
-	swap a
-	or h
-	ld h, a
-	ld a, l
-	and $f
-	swap a
-	ld l, a
-	add hl, de
-	ld e, l
-	ld d, h
-	ld hl, BATTLEANIMSTRUCT_XCOORD
-	add hl, bc
-	ld [hl], d
-	ld hl, BATTLEANIMSTRUCT_VAR1
-	add hl, bc
-	ld [hl], e
-	ret
-
 BattleAnimFunc_PsychUp:
 ; Object moves in a circle
 ; Obj Param: Defines starting position in the circle
@@ -4303,19 +4274,188 @@ BattleAnim_Cosine_e:
 	ld e, a
 	ret
 
-BattleAnim_AbsSinePrecise: ; unreferenced
-	ld a, e
+BattleAnimFunc_ExpandRing:
+; Ring starts at the center and moves outwards, then disappears.
+; Obj Param: Lower nybble defines how much to increase from base frameset,
+; upper nybble defines the angle of movement (as in LockOnMindReader).
+	call BattleAnim_AnonJumptable
+.anon_dw
+	dw .zero
+	dw .one
+	dw .two
+
+.zero
+	call BattleAnim_IncAnonJumptableIndex
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	and $f
+	ld hl, BATTLEANIMSTRUCT_FRAMESET_ID
+	add hl, bc
+	assert BATTLE_ANIM_FRAMESET_MIND_READER_1 + 1 == BATTLE_ANIM_FRAMESET_MIND_READER_2 \
+		&& BATTLE_ANIM_FRAMESET_MIND_READER_2 + 1 == BATTLE_ANIM_FRAMESET_MIND_READER_3 \
+		&& BATTLE_ANIM_FRAMESET_MIND_READER_3 + 1 == BATTLE_ANIM_FRAMESET_MIND_READER_4
+	add [hl]
+	call ReinitBattleAnimFrameset
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	and $f0
+	or $8
+	ld [hl], a
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld [hl], $0
+.one
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	cp $28
+	jr nc, .done
+	ld d, a
+	inc [hl]
+	inc [hl]
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	push af
+	push de
 	call BattleAnim_Sine
-	ld e, l
-	ld d, h
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
+	pop de
+	pop af
+	call BattleAnim_Cosine
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], a
 	ret
 
-BattleAnim_AbsCosinePrecise: ; unreferenced
-	ld a, e
-	call BattleAnim_Cosine
-	ld e, l
-	ld d, h
+.done
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld [hl], $8
+	call BattleAnim_IncAnonJumptableIndex
+.two
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	and a
+	jr z, .delete
+	dec [hl]
 	ret
+.delete
+	call DeinitBattleAnimation
+	ret
+
+BattleAnimFunc_BrineDrop:
+; Falls from the top of the screen to a fixed level, then splashes.
+	call BattleAnim_AnonJumptable
+.anon_dw
+	dw .zero
+	dw .one
+	dw .two
+
+.zero
+	call BattleAnim_IncAnonJumptableIndex
+	ld a, BATTLE_ANIM_FRAMESET_WATER_GUN_2
+	call ReinitBattleAnimFrameset
+.one
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld a, [hl]
+	cp $48
+	jr nc, .splash
+	add $3
+	ld [hl], a
+	ret
+
+.splash
+	call BattleAnim_IncAnonJumptableIndex
+	ld a, BATTLE_ANIM_FRAMESET_WATER_GUN_3
+	call ReinitBattleAnimFrameset
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld [hl], 12
+.two
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	and a
+	jr z, .done
+	dec [hl]
+	ret
+.done
+	call DeinitBattleAnimation
+	ret
+
+BattleAnimFunc_MeteorDrop:
+; Falls diagonally down-right and disappears at the impact Y coordinate
+; stored in BATTLEANIMSTRUCT_PARAM.
+	ld hl, BATTLEANIMSTRUCT_YCOORD
+	add hl, bc
+	ld a, [hl]
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	cp [hl]
+	jr nc, .done
+	ld hl, BATTLEANIMSTRUCT_YCOORD
+	add hl, bc
+	add $2
+	ld [hl], a
+	ld hl, BATTLEANIMSTRUCT_XCOORD
+	add hl, bc
+	inc [hl]
+	ret
+.done
+	call DeinitBattleAnimation
+	ret
+
+BattleAnimFunc_FlyOffScreen:
+; Flies in a straight line for 30 frames, by which time it has left the screen.
+; Obj Param: direction (0: n, 1: s, 2: e, 3: w, 4: ne, 5: se, 6: nw, 7: sw)
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	cp 30
+	jr nc, .done
+	inc [hl]
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	and $7
+	ld e, a
+	ld d, 0
+	ld hl, .DirectionTable
+	add hl, de
+	add hl, de
+	ld a, [hli] ; dx
+	ld d, [hl]  ; dy
+	ld hl, BATTLEANIMSTRUCT_XCOORD
+	add hl, bc
+	add [hl]
+	ld [hl], a
+	ld hl, BATTLEANIMSTRUCT_YCOORD
+	add hl, bc
+	ld a, [hl]
+	add d
+	ld [hl], a
+	ret
+.done
+	call DeinitBattleAnimation
+	ret
+
+.DirectionTable:
+; dx, dy
+	db $00, $fd ; n
+	db $00, $03 ; s
+	db $03, $00 ; e
+	db $fd, $00 ; w
+	db $02, $fe ; ne
+	db $02, $02 ; se
+	db $fe, $fe ; nw
+	db $fe, $02 ; sw
 
 BattleAnimSineWave:
 	sine_table 32

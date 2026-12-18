@@ -229,6 +229,15 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
   const BATTLE_ANIM_OBJ_DEFOG
   const BATTLE_ANIM_OBJ_MIND_READER_GREEN
 	const BATTLE_ANIM_OBJ_HAIL
+	const BATTLE_ANIM_OBJ_WILL_O_WISP
+	const BATTLE_ANIM_OBJ_BUG_RING
+	const BATTLE_ANIM_OBJ_QUIVER_SPARKLE
+	const BATTLE_ANIM_OBJ_CALM_MIND_RING
+	const BATTLE_ANIM_OBJ_BRINE_DROP
+	const BATTLE_ANIM_OBJ_METEOR_SMALL
+	const BATTLE_ANIM_OBJ_METEOR_BIG
+	const BATTLE_ANIM_OBJ_POISON_BUBBLE
+	const BATTLE_ANIM_OBJ_MUDDY_SURF
 
 DEF NUM_BATTLE_ANIM_OBJS EQU const_value
 
@@ -314,6 +323,10 @@ DEF NUM_BATTLE_ANIM_OBJS EQU const_value
 	const BATTLE_ANIM_FUNC_ANCIENT_POWER             ; 4d
 	const BATTLE_ANIM_FUNC_ROCK_SMASH                ; 4e
 	const BATTLE_ANIM_FUNC_COTTON                    ; 4f
+	const BATTLE_ANIM_FUNC_EXPAND_RING               ; 50
+	const BATTLE_ANIM_FUNC_BRINE_DROP                ; 51
+	const BATTLE_ANIM_FUNC_METEOR_DROP               ; 52
+	const BATTLE_ANIM_FUNC_FLY_OFF_SCREEN            ; 53
 DEF NUM_BATTLE_ANIM_FUNCS EQU const_value
 
 ; BattleAnimFrameData indexes (see data/battle_anims/framesets.asm)

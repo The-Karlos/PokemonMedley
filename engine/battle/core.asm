@@ -297,6 +297,7 @@ HandleBetweenTurnEffects:
 .NoMoreFaintingConditions:
 	farcall HandleBattleMoveTimers
 	call HandleLeftovers
+	callfar BerryBetweenTurns
 	call HandleMysteryberry
 	call HandleDefrost
 	call HandleSafeguard
@@ -327,7 +328,11 @@ HandleBattleMoveTimers:
 	jr z, .next_team_timer
 	dec [hl]
 	jr nz, .next_team_timer
+	push bc
+	push hl
 	farcall RecalculateBattleSpeeds
+	pop hl
+	pop bc
 .next_team_timer
 	inc hl
 	dec b
@@ -447,10 +452,14 @@ HandleBattleMoveTimers:
 
 .heal_player_ring
 	farcall SetPlayerTurn
+	farcall HasUserFainted
+	ret z
 	farcall CheckFullHP
 	jr z, .player_ring_done
 	farcall GetSixteenthMaxHP
+	farcall SwitchTurnCore ; RestoreHP heals the opponent of hBattleTurn
 	farcall RestoreHP
+	farcall SetPlayerTurn
 	farcall UpdateBattleMonInParty
 	farcall UpdatePlayerHUD
 .player_ring_done
@@ -458,10 +467,14 @@ HandleBattleMoveTimers:
 
 .heal_enemy_ring
 	farcall SetEnemyTurn
+	farcall HasUserFainted
+	ret z
 	farcall CheckFullHP
 	jr z, .enemy_ring_done
 	farcall GetSixteenthMaxHP
+	farcall SwitchTurnCore
 	farcall RestoreHP
+	farcall SetEnemyTurn
 	farcall UpdateEnemyMonInParty
 	farcall UpdateEnemyHUD
 .enemy_ring_done
@@ -675,13 +688,25 @@ DetermineMoveOrder:
 	ld a, [wBattlePlayerAction]
 	and a ; BATTLEPLAYERACTION_USEMOVE?
 	jp nz, .player_first
-	call CompareMovePriority
+	callfar BerryPrepareOrder
+	callfar CompareMovePriority
 	jr z, .equal_priority
 	jp c, .player_first ; player goes first
 	jp .enemy_first
 
 .equal_priority
 	call SetPlayerTurn
+	ld a, [wBerryFirst]
+	and 1
+	ld b, a
+	ld a, [wBerryFirst + 1]
+	and 1
+	cp b
+	jr z, .no_berry_first
+	jp c, .player_first
+	jp .enemy_first
+
+.no_berry_first
 	callfar GetUserItem
 	push bc
 	callfar GetOpponentItem
@@ -733,10 +758,16 @@ DetermineMoveOrder:
 	ld c, 2
 	call CompareBytes
 	jr z, .speed_tie
+	push af ; keep the comparison result across the Trick Room check
 	ld a, [wTrickRoom]
-	ld d, a
-	and d ; Is Trick Room active?
-	jp nz, .trick_room
+	and a
+	jr z, .normal_speed
+	pop af
+	jp nc, .enemy_first ; Trick Room: the slower mon goes first
+	jp .player_first
+
+.normal_speed
+	pop af
 	jp nc, .player_first
 	jp .enemy_first
 
@@ -761,11 +792,6 @@ DetermineMoveOrder:
 .enemy_first
 	and a
 	ret
-
-.trick_room
-	ld hl, wTrickRoom
-	jp nc, .enemy_first
-	jp .player_first
 
 
 HandleTrickRoom:
@@ -843,10 +869,10 @@ ParsePlayerAction:
 	cp BATTLEPLAYERACTION_SWITCH
 	jp z, .reset_rage
 	and a
-	jr nz, .reset_bide
+	jp nz, .reset_bide
 	ld a, [wPlayerSubStatus3]
 	and 1 << SUBSTATUS_BIDE
-	jr nz, .locked_in
+	jp nz, .locked_in
 	xor a
 	ld [wMoveSelectionMenuType], a
 	if HIGH(POUND)
@@ -859,13 +885,16 @@ ParsePlayerAction:
 		ld a, LOW(POUND)
 	endc
 	ld [wFXAnimID], a
+	newfarcall TextPoolSaveScreen
+	call LoadTilemapToTempTilemap
 	call MoveSelectionScreen
 	push af
-	call SafeLoadTempTilemapToTilemap
-	ld b, SCGB_BATTLE_COLORS
-	call GetSGBLayout
-	call UpdateBattleHuds
-	call CGBOnly_CopyTilemapAtOnce
+	xor a
+	ldh [hBGMapMode], a
+	call LoadTempTilemapToTilemap
+	newfarcall TextPoolRestoreScreen
+; The temporary map must refer to the restored bank-0 glyphs too.
+	call LoadTilemapToTempTilemap
 	ld a, [wCurPlayerMove]
 	call GetMoveIndexFromID
 	ld a, h
@@ -1054,58 +1083,6 @@ TryEnemyFlee:
 	ret
 
 INCLUDE "data/wild/flee_mons.asm"
-
-CompareMovePriority:
-; Compare the priority of the player and enemy's moves.
-; Return carry if the player goes first, or z if they match.
-
-	ld a, [wCurPlayerMove]
-	call GetMovePriority
-	ld b, a
-	push bc
-	ld a, [wCurEnemyMove]
-	call GetMovePriority
-	pop bc
-	cp b
-	ret
-
-GetMovePriority:
-; Return the priority (0-3) of move a.
-
-	ld b, a
-
-	; Trick Room goes last.
-	call GetMoveIndexFromID
-	ld a, h
-	if HIGH(TRICK_ROOM)
-		cp HIGH(TRICK_ROOM)
-	else
-		and a
-	endc
-	jr nz, .not_trick_room
-	ld a, l
-	sub LOW(TRICK_ROOM)
-	ret z
-
-.not_trick_room
-	call GetMoveEffect
-	ld hl, MoveEffectPriorities
-.loop
-	ld a, [hli]
-	cp b
-	jr z, .done
-	inc hl
-	cp -1
-	jr nz, .loop
-
-	ld a, BASE_PRIORITY
-	ret
-
-.done
-	ld a, [hl]
-	ret
-
-INCLUDE "data/moves/effects_priorities.asm"
 
 GetMoveEffect:
 	ld l, b
@@ -1847,7 +1824,7 @@ HandleDefrost:
 	ret nz
 
 	call BattleRandom
-	cp 10 percent
+	cp 20 percent
 	ret nc
 	xor a
 	ld [wBattleMonStatus], a
@@ -2045,6 +2022,11 @@ HandleWeather:
 	bit SUBSTATUS_UNDERGROUND, a
 	ret nz
 
+	callfar GetUserItem
+	ld a, b
+	cp HELD_GOGGLES
+	ret z
+
 	ld hl, wBattleMonType1
 	ldh a, [hBattleTurn]
 	and a
@@ -2104,6 +2086,11 @@ HandleWeather:
 		call GetBattleVar
 		bit SUBSTATUS_UNDERGROUND, a
 		ret nz
+
+		callfar GetUserItem
+		ld a, b
+		cp HELD_GOGGLES
+		ret z
 
 		ld hl, wBattleMonType1
 		ldh a, [hBattleTurn]
@@ -3110,6 +3097,7 @@ ForcePlayerMonChoice:
 	call ClearBGPalettes
 	call _LoadHPBar
 	call ExitMenu
+	call RestoreBattleText
 	call LoadTilemapToTempTilemap
 	call WaitBGMap
 	call GetMemSGBLayout
@@ -3131,6 +3119,8 @@ ForcePlayerMonChoice:
 	call DelayFrame
 	call _LoadHPBar
 	call CloseWindow
+	call RestoreBattleText
+	call WaitBGMap
 	call GetMemSGBLayout
 	call SetDefaultBGPAndOBP
 	call SendOutMonText
@@ -3198,6 +3188,7 @@ JumpToPartyMenuAndPrintText:
 	farcall WritePartyMenuTilemap
 	farcall PlacePartyMenuText
 	call WaitBGMap
+	farcall PlaySpriteAnimations
 	call SetDefaultBGPAndOBP
 	call DelayFrame
 	ret
@@ -3381,6 +3372,12 @@ PlayerMonFaintedAnimation:
 	jp MonFaintedAnimation
 
 MonFaintedAnimation:
+	newfarjp MonFaintedAnimationCore
+
+PUSHS
+SECTION "Battle Faint Animation", ROMX
+
+MonFaintedAnimationCore:
 	ld a, [wJoypadDisable]
 	push af
 	set JOYPAD_DISABLE_MON_FAINT_F, a
@@ -3417,8 +3414,9 @@ MonFaintedAnimation:
 
 	ld bc, 20
 	add hl, bc
-	ld de, .Spaces
-	call PlaceString
+	ld bc, 7
+	ld a, " "
+	call ByteFill
 	ld c, 2
 	call DelayFrames
 	pop hl
@@ -3431,8 +3429,7 @@ MonFaintedAnimation:
 	ld [wJoypadDisable], a
 	ret
 
-.Spaces:
-	db "       @"
+POPS
 
 SlideBattlePicOut:
 	ldh [hMapObjectIndex], a
@@ -3505,7 +3502,9 @@ EnemySwitch:
 	call LoadEnemyMonToSwitchTo
 	call OfferSwitch
 	push af
-	call ClearEnemyMonBox
+	ld a, 0
+	rla
+	newfarcall ClearEnemyMonBoxForShift
 	call ShowBattleTextEnemySentOut
 	call ShowSetEnemyMonAndSendOutAnimation
 	pop af
@@ -3907,6 +3906,8 @@ OfferSwitch:
 	ret
 
 ClearEnemyMonBox:
+	call ClearPalettes
+	call DelayFrame
 	xor a
 	ldh [hBGMapMode], a
 	call ExitMenu
@@ -3914,6 +3915,14 @@ ClearEnemyMonBox:
 	hlcoord 1, 0
 	lb bc, 4, 10
 	call ClearBox
+	hlcoord 9, 7
+	lb bc, 5, 11
+	call ClearBox
+	ld hl, wBattleMonHP
+	ld a, [hli]
+	or [hl]
+	call nz, DrawPlayerHUD
+	call EmptyBattleTextbox
 	call WaitBGMap
 	jp FinishBattleAnim
 
@@ -4000,6 +4009,11 @@ endr
 	ld [wPlayerWrapCount], a
 	ld [wEnemyWrapCount], a
 	ld [wEnemyTurnsTaken], a
+	ld [wBerryChewy + 1], a
+	ld [wBerryFirst + 1], a
+	ld hl, wBerryFlags
+	res 1, [hl]
+	res 3, [hl]
 	ld hl, wEnemyTauntCount
 	ld [hli], a
 	ld [hli], a
@@ -4502,6 +4516,11 @@ endr
 	ld [wEnemyWrapCount], a
 	ld [wPlayerWrapCount], a
 	ld [wPlayerTurnsTaken], a
+	ld [wBerryChewy], a
+	ld [wBerryFirst], a
+	ld hl, wBerryFlags
+	res 0, [hl]
+	res 2, [hl]
 	ld hl, wPlayerTauntCount
 	ld [hli], a
 	ld [hli], a
@@ -5130,20 +5149,11 @@ PrintPlayerHUD:
 .got_gender_char
 	hlcoord 17, 8
 	ld [hl], a
+	ld a, [wBattleMonStatus]
+	hlcoord 11, 8
+	ld c, 6
+	newfarcall PlaceBattleStatusBadge
 	hlcoord 14, 8
-	push af ; back up gender
-	push hl
-	ld de, wBattleMonStatus
-	predef PlaceNonFaintStatus
-	pop hl
-	pop bc
-	ret nz
-	ld a, b
-	cp " "
-	jr nz, .copy_level ; male or female
-	dec hl ; genderless
-
-.copy_level
 	ld a, [wBattleMonLevel]
 	ld [wTempMonLevel], a
 	jp PrintLevel
@@ -5207,23 +5217,14 @@ DrawEnemyHUD:
 	hlcoord 9, 1
 	ld [hl], a
 
+	ld a, [wEnemyMonStatus]
+	hlcoord 3, 1
+	ld c, 5
+	newfarcall PlaceBattleStatusBadge
 	hlcoord 6, 1
-	push af
-	push hl
-	ld de, wEnemyMonStatus
-	predef PlaceNonFaintStatus
-	pop hl
-	pop bc
-	jr nz, .skip_level
-	ld a, b
-	cp " "
-	jr nz, .print_level
-	dec hl
-.print_level
 	ld a, [wEnemyMonLevel]
 	ld [wTempMonLevel], a
 	call PrintLevel
-.skip_level
 
 	ld hl, wEnemyMonHP
 	ld a, [hli]
@@ -5307,6 +5308,54 @@ UpdateHPPal:
 Battle_DummyFunction:
 ; called before placing either battler's nickname in the HUD
 	ret
+
+RestoreBattleText:
+	newfarjp RestoreBattleTextCore
+
+PUSHS
+SECTION "Battle Text Restoration", ROMX
+
+ClearEnemyMonBoxForShift:
+; The chosen slot is already current, but the outgoing mon is still on screen.
+	and a ; nonzero if the switch offer was cancelled
+	ld a, [wCurBattleMon]
+	push af
+	jr nz, .draw
+	ld a, [wLastPlayerMon]
+	ld [wCurBattleMon], a
+.draw
+	farcall ClearEnemyMonBox
+	pop af
+	ld [wCurBattleMon], a
+	ret
+
+RestoreBattleTextCore:
+; Menu backups contain tile IDs, not the pool graphics the submenu replaced.
+	call ClearPalettes
+	call DelayFrame
+	xor a
+	ldh [hBGMapMode], a
+	hlcoord 1, 0
+	lb bc, 4, 11
+	call ClearBox
+	hlcoord 9, 7
+	lb bc, 5, 11
+	call ClearBox
+	farcall EmptyBattleTextbox
+	ld hl, wBattleMonHP
+	ld a, [hli]
+	or [hl]
+	jr z, .enemy
+	farcall DrawPlayerHUD
+.enemy
+	ld hl, wEnemyMonHP
+	ld a, [hli]
+	or [hl]
+	ret z
+	farcall DrawEnemyHUD
+	ret
+
+POPS
 
 BattleMenu:
 	xor a
@@ -5436,6 +5485,7 @@ BattleMenu_Pack:
 	call GetBattleMonBackpic
 	call GetEnemyMonFrontpic
 	call ExitMenu
+	call RestoreBattleText
 	call WaitBGMap
 	call FinishBattleAnim
 	call LoadTilemapToTempTilemap
@@ -5471,7 +5521,7 @@ BattleMenu_Pack:
 	ld a, $1
 	ld [wMenuCursorY], a
 	call ExitMenu
-	call UpdateBattleHUDs
+	call RestoreBattleText
 	call WaitBGMap
 	call LoadTilemapToTempTilemap
 	call ClearWindowData
@@ -5534,6 +5584,8 @@ BattleMenuPKMN_Loop:
 	call DelayFrame
 	call _LoadHPBar
 	call CloseWindow
+	call RestoreBattleText
+	call WaitBGMap
 	call LoadTilemapToTempTilemap
 	call GetMemSGBLayout
 	call SetDefaultBGPAndOBP
@@ -5552,13 +5604,16 @@ BattleMenuPKMN_Loop:
 Battle_StatsScreen:
 	call DisableLCD
 
+; Preserve vTiles2 $00-$48 across the summary screen: the summary screen
+; loads its font and page tiles over the player's back portrait ($31-$48).
+; The portrait is saved first, then the battle tiles below it.
 	ld hl, vTiles2 tile $31
 	ld de, vTiles0
-	ld bc, $11 tiles
+	ld bc, $18 tiles
 	call CopyBytes
 
 	ld hl, vTiles2
-	ld de, vTiles0 tile $11
+	ld de, vTiles0 tile $18
 	ld bc, $31 tiles
 	call CopyBytes
 
@@ -5575,10 +5630,10 @@ Battle_StatsScreen:
 
 	ld hl, vTiles0
 	ld de, vTiles2 tile $31
-	ld bc, $11 tiles
+	ld bc, $18 tiles
 	call CopyBytes
 
-	ld hl, vTiles0 tile $11
+	ld hl, vTiles0 tile $18
 	ld de, vTiles2
 	ld bc, $31 tiles
 	call CopyBytes
@@ -5621,6 +5676,8 @@ TryPlayerSwitch:
 	call ClearSprites
 	call _LoadHPBar
 	call CloseWindow
+	call RestoreBattleText
+	call WaitBGMap
 	call GetMemSGBLayout
 	call SetDefaultBGPAndOBP
 	ld a, [wCurPartyMon]
@@ -6448,6 +6505,10 @@ LoadEnemyMon:
 	bit IN_BATTLE_TOWER_BATTLE_F, a
 	jp nz, InitEnemyMon
 
+	ld a, [wBattleType]
+	cp BATTLETYPE_MIRROR
+	jp z, InitEnemyMon
+
 ; Make sure everything knows what species we're working with
 	ld a, [wTempEnemyMonSpecies]
 	ld [wEnemyMonSpecies], a
@@ -7006,6 +7067,10 @@ BattleWinSlideInEnemyTrainerFrontpic:
 	xor a
 	ld [wTempEnemyMonSpecies], a
 	call FinishBattleAnim
+	hlcoord 10, 0
+	lb bc, 7, 10
+	call ClearBox
+	call WaitBGMap
 	ld a, [wOtherTrainerClass]
 	ld [wTrainerClass], a
 	ld de, vTiles2
@@ -7348,10 +7413,12 @@ BoostStat:
 
 _LoadBattleFontsHPBar:
 	callfar LoadBattleFontsHPBar
+	newfarcall LoadStatusBadges
 	ret
 
 _LoadHPBar:
 	callfar LoadHPBar
+	newfarcall LoadStatusBadges
 	ret
 
 LoadHPExpBarGFX: ; unreferenced

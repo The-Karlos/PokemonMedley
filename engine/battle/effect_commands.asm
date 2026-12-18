@@ -74,7 +74,6 @@ INCLUDE "data/moves/contact_moves.asm"
 	POPS
 INCLUDE "data/moves/critical_hit_moves.asm"
 INCLUDE "data/moves/flail_reversal_power.asm"
-INCLUDE "engine/battle/ai/switch.asm"
 
 DoPlayerTurn:
 	call SetPlayerTurn
@@ -103,6 +102,8 @@ DoEnemyTurn:
 DoTurn:
 ; Read in and execute the user's move effects for this turn.
 
+	call BerrySideHL
+	res 2, [hl]
 	xor a
 	ld [wTurnEnded], a
 
@@ -167,12 +168,14 @@ DoMove:
 	jr nz, .check_endturn
 	push af
 	farcall HandleWhiteHerb
+	farcall BerryEndMove
 	pop af
 .check_endturn
 	cp endturn_command
 	ret nc
 
 ; The rest of the commands (01-af) are read from BattleCommandPointers.
+	push af
 	push bc
 	dec a
 	ld c, a
@@ -186,6 +189,17 @@ DoMove:
 	call GetFarWord
 
 	call .DoMoveEffectCommand
+	pop af
+	cp doturn_command
+	jr nz, .ReadMoveEffectCommand
+	ld a, [wBattleScriptBufferAddress]
+	ld l, a
+	ld a, [wBattleScriptBufferAddress + 1]
+	ld h, a
+	ld a, [hl]
+	cp endmove_command
+	jr z, .ReadMoveEffectCommand
+	farcall BerryMoveStarted
 
 	jr .ReadMoveEffectCommand
 
@@ -1730,6 +1744,9 @@ BattleCommand_DamageVariation:
 	ret
 
 BattleCommand_CheckHit:
+	call BerryImmune
+	jp nz, .Miss
+
 	call .DreamEater
 	jp z, .Miss
 
@@ -1967,6 +1984,19 @@ BattleCommand_CheckHit:
 	ld c, a
 
 .got_acc_eva
+	push hl
+	push bc
+	call BerrySideHL
+	bit 2, [hl]
+	pop bc
+	pop hl
+	jr z, .thin_accuracy_done
+	ld a, b
+	cp 1
+	jr z, .thin_accuracy_done
+	dec b
+.thin_accuracy_done
+	ld a, c
 	cp b
 	jr c, .skip_foresight_check
 
@@ -1975,7 +2005,13 @@ BattleCommand_CheckHit:
 	ld a, BATTLE_VARS_SUBSTATUS1_OPP
 	call GetBattleVar
 	bit SUBSTATUS_IDENTIFIED, a
-	ret nz
+	jr z, .skip_foresight_check
+	push hl
+	call BerrySideHL
+	bit 2, [hl]
+	pop hl
+	ret z
+	ld c, BASE_STAT_LEVEL
 
 .skip_foresight_check
 	; subtract evasion from 14
@@ -2143,6 +2179,14 @@ BattleCommand_MoveAnimNoSub:
 
 .got_rollout_count
 	ld [wNumHits], a
+; Only damaging moves show the hit animation and play the impact sound.
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVar
+	and a
+	jr nz, .has_power
+	xor a
+	ld [wNumHits], a
+.has_power
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_MULTI_HIT
@@ -2298,6 +2342,8 @@ BattleCommand_FailureText:
 	dw -1
 
 BattleCommand_ApplyDamage:
+	call BerryDamageMods
+	farcall SpicyBoostDamage
 
 	ld a, BATTLE_VARS_SUBSTATUS1_OPP
 	call GetBattleVar
@@ -2343,6 +2389,7 @@ BattleCommand_ApplyDamage:
 
 .damage
 	push bc
+	farcall SpicyRecordDamage
 	call .update_damage_taken
 	ld c, FALSE
 	ldh a, [hBattleTurn]
@@ -2358,6 +2405,7 @@ BattleCommand_ApplyDamage:
 	pop bc
 	push bc
 	farcall TryWeaknessPolicy
+	call BerryPostHit
 	pop bc
 	ld a, b
 	and a
@@ -2464,8 +2512,8 @@ FailText_CheckOpponentProtect:
 	call GetBattleVar
 	bit SUBSTATUS_PROTECT, a
 	jr z, .not_protected
-	ld h, d
-	ld l, e
+; Protect already announced itself; skip the redundant "attack missed" text.
+	ret
 .not_protected
 	jp StdBattleTextbox
 
@@ -2544,6 +2592,8 @@ BattleCommand_CheckFaint:
 	ld a, [hli]
 	or [hl]
 	ret nz
+
+	call TryBloodBerry
 
 	ld a, BATTLE_VARS_SUBSTATUS5_OPP
 	call GetBattleVar
@@ -3960,23 +4010,32 @@ BattleCommand_SleepTarget:
 
 	ld a, [de]
 	and a
-	jr nz, .fail
+	jr z, .no_status
+; Dark Void already dealt its damage, so quietly skip the sleep.
+	ld a, BATTLE_VARS_MOVE
+	call GetBattleVar
+	cp DARK_VOID
+	ret z
+	ld hl, DidntAffect1Text
+	jr .fail
 
+.no_status
 	call CheckSubstituteOpp
 	jr nz, .fail
 
+; Dark Void's effect script already plays its animation.
+	ld a, BATTLE_VARS_MOVE
+	call GetBattleVar
+	cp DARK_VOID
+	jr z, .skip_anim
 	call AnimateCurrentMove
-	ld b, SLP_MASK
-	ld a, [wInBattleTowerBattle]
-	and a
-	jr z, .random_loop
+.skip_anim
+
 	ld b, %011
 
 .random_loop
 	call BattleRandom
 	and b
-	jr z, .random_loop
-	cp SLP_MASK
 	jr z, .random_loop
 	inc a
 	ld [de], a
@@ -4160,6 +4219,7 @@ SapHealth:
 	ld a, 1
 	ldh [hDividend + 1], a
 .at_least_one
+	call BigRootBoost
 
 	ld hl, wBattleMonHP
 	ld de, wBattleMonMaxHP
@@ -4237,6 +4297,15 @@ SapHealth:
 	predef AnimateHPBar
 	call RefreshBattleHuds
 	jp UpdateBattleMonInParty
+
+BattleCommand_CheckBurn:
+; Fail the move without playing its animation if the target is already burned.
+	ld a, BATTLE_VARS_STATUS_OPP
+	call GetBattleVar
+	bit BRN, a
+	ret z
+	call FailMove
+	jp EndMoveEffect
 
 BattleCommand_BurnTarget:
 	xor a
@@ -4675,6 +4744,9 @@ BattleCommand_StatDown:
 	call CheckHiddenOpponent
 	jr nz, .Failed
 
+	call TrySourBerry
+	jr nz, .Failed_Silent
+
 ; Accuracy/Evasion reduction don't involve stats.
 	ld [hl], b
 	ld a, c
@@ -4708,6 +4780,9 @@ BattleCommand_StatDown:
 	ld [wAttackMissed], a
 	ret
 
+.Failed_Silent:
+	ld a, 1
+	ld [wAlreadyFailed], a
 .Failed:
 	ld a, 1
 	ld [wFailedMessage], a
@@ -5098,6 +5173,12 @@ BattleCommand_CheckRampage:
 	pop af
 	jr nz, .continue_rampage
 
+	call BattleCommand_SwitchTurn
+	newfarcall BlockStarchyCondition
+	push af
+	call BattleCommand_SwitchTurn
+	pop af
+	jr c, .continue_rampage
 	set SUBSTATUS_CONFUSED, [hl]
 	call BattleRandom
 	and %00000001
@@ -5150,6 +5231,7 @@ CalcPlayerStats:
 	call BattleCommand_SwitchTurn
 
 	call ApplyChoiceScarfOnSpeed
+	call ApplyIronBallOnSpeed
 
 	ld hl, ApplyPrzEffectOnSpeed
 	call CallBattleCore
@@ -5171,6 +5253,7 @@ CalcEnemyStats:
 	call BattleCommand_SwitchTurn
 
 	call ApplyChoiceScarfOnSpeed
+	call ApplyIronBallOnSpeed
 
 	ld hl, ApplyPrzEffectOnSpeed
 	call CallBattleCore
@@ -5306,7 +5389,7 @@ BattleCommand_ForceSwitch:
 	jp .succeed
 
 .trainer
-	call FindAliveEnemyMons
+	farcall FindAliveEnemyMons
 	jr c, .switch_fail
 	ld a, [wEnemyGoesFirst]
 	and a
@@ -5872,6 +5955,8 @@ BattleCommand_Charge:
 	jp EndMoveEffect
 
 .awake
+	call TryPowerBerry
+	ret z
 	ld a, BATTLE_VARS_SUBSTATUS3
 	call GetBattleVarAddr
 	set SUBSTATUS_CHARGED, [hl]
@@ -6025,6 +6110,13 @@ BattleCommand_TrapTarget:
 	jp StdBattleTextbox
 
 BattleCommand_Recoil:
+	call GetUserItem
+	ld a, b
+	cp HELD_BUBBLE
+	jr nz, .normal_recoil
+	call UseUserBerry
+	ret
+.normal_recoil
 	ld hl, wBattleMonMaxHP
 	ldh a, [hBattleTurn]
 	and a
@@ -6132,6 +6224,8 @@ BattleCommand_Confuse:
 	and a
 	jr nz, BattleCommand_Confuse_CheckSnore_Swagger_ConfuseHit
 BattleCommand_FinishConfusingTarget:
+	newfarcall BlockStarchyCondition
+	ret c
 	ld bc, wEnemyConfuseCount
 	ldh a, [hBattleTurn]
 	and a
@@ -6547,16 +6641,16 @@ BattleCommand_Screen:
 	ld hl, ReflectEffectText
 
 .good
-; check for Light Clay
+; check for Prism Berry
 	push hl
-	ld a, [hBattleTurn]
+	ldh a, [hBattleTurn]
 	and a
 	ld hl, wBattleMonItem
-	farcall ItemRecoveryAnim
+	jr z, .got_item
 	ld hl, wEnemyMonItem
 .got_item
 	ld a, [hl]
-	cp LIGHT_CLAY
+	cp PRISM_BERRY
 	ld a, 5
 	jr nz, .no_clay
 	inc a
@@ -6566,7 +6660,9 @@ BattleCommand_Screen:
 	ld [bc], a
 	pop hl
 	call AnimateCurrentMove
-	jp StdBattleTextbox
+	call StdBattleTextbox
+	ld a, PRISM_BERRY
+	jp UseUserBerryIfHeld
 
 .failed
 	call AnimateFailedMove
@@ -7580,6 +7676,8 @@ BattleCommand_TailwindCore:
 	ret
 
 BattleCommand_TauntCore:
+	farcall CheckSubstituteOpp
+	jr nz, .fail
 	ld hl, wEnemyTauntCount
 	ldh a, [hBattleTurn]
 	and a
@@ -7589,7 +7687,9 @@ BattleCommand_TauntCore:
 	ld a, [hl]
 	and $7f
 	jr nz, .fail
-	farcall BattleRandom
+	newfarcall BlockStarchyCondition
+	ret c
+	call BattleRandom
 	and 1
 	add 4
 	ld b, a
@@ -7654,7 +7754,7 @@ BattleCommand_FangHitCore:
 	ld a, [wAttackMissed]
 	and a
 	ret nz
-	farcall BattleRandom
+	call BattleRandom
 	cp 26
 	jr nc, .flinch_chance
 	ld a, BATTLE_VARS_MOVE_TYPE
@@ -7673,7 +7773,7 @@ BattleCommand_FangHitCore:
 	jr nz, .flinch_chance
 	farcall BattleCommand_FreezeTarget
 .flinch_chance
-	farcall BattleRandom
+	call BattleRandom
 	cp 26
 	ret nc
 	farcall CheckSubstituteOpp

@@ -259,6 +259,10 @@ PokemonCries::
 	mon_cry CRY_CLEFAIRY,    204,  129 ; MANAPHY
 	mon_cry CRY_ENTEI,       330,  273 ; CELEBI
 	mon_cry CRY_PARAS,       238,  383 ; MEW
+	mon_cry CRY_METAPOD,     192,  129 ; RALTS
+	mon_cry CRY_METAPOD,     168,  320 ; KIRLIA
+	mon_cry CRY_METAPOD,     152,  383 ; GARDEVOIR
+	mon_cry CRY_METAPOD,     152,  383 ; GALLADE
 	mon_cry CRY_METAPOD,      48,  192 ; DUSCLOPS
 	mon_cry CRY_MUK,           0,  383 ; DUSKNOIR
 	mon_cry CRY_CHARMANDER,    0,  256 ; RHYHORN

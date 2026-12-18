@@ -6,10 +6,14 @@ BattleCommand_Attract:
 	jr c, .failed
 	call CheckHiddenOpponent
 	jr nz, .failed
+	call CheckSubstituteOpp
+	jr nz, .failed
 	ld a, BATTLE_VARS_SUBSTATUS1_OPP
 	call GetBattleVarAddr
 	bit SUBSTATUS_IN_LOVE, [hl]
 	jr nz, .failed
+	newfarcall BlockStarchyCondition
+	ret c
 
 	set SUBSTATUS_IN_LOVE, [hl]
 	call AnimateCurrentMove

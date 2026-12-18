@@ -1,6 +1,7 @@
 INCLUDE "data/mon_menu.asm"
 
 MonSubmenu:
+	newfarcall TextPoolSaveScreen
 	xor a
 	ldh [hBGMapMode], a
 	call GetMonSubmenuItems
@@ -10,6 +11,7 @@ MonSubmenu:
 	call .GetTopCoord
 	call PopulateMonMenu
 
+	call CGBOnly_CopyTilemapAtOnce
 	ld a, 1
 	ldh [hBGMapMode], a
 	call MonMenuLoop
@@ -17,6 +19,7 @@ MonSubmenu:
 
 	call ExitMenu
 	call CGBOnly_CopyTilemapAtOnce
+	newfarcall TextPoolRestoreScreen
 	ret
 
 .MenuHeader:

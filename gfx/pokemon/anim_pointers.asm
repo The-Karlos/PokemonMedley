@@ -254,6 +254,10 @@ AnimationPointers:
 	dw HoundoomAnimation
 	dw SneaselAnimation
 	dw WeavileAnimation
+	dw RaltsAnimation
+	dw KirliaAnimation
+	dw GardevoirAnimation
+	dw GalladeAnimation
 	dw AbsolAnimation
 	dw GastlyAnimation
 	dw HaunterAnimation

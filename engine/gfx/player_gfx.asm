@@ -4,6 +4,13 @@ MovePlayerPicRight:
 	jr MovePlayerPic
 
 MovePlayerPicLeft:
+; The menus that were open over the portrait left their text palette in the
+; attr map; restore the portrait's palette before drawing it back.
+	hlcoord 6, 4, wAttrmap
+	lb bc, 7, 7
+	xor a
+	call FillBoxWithByte
+	call WaitBGMap2
 	hlcoord 13, 4
 	ld de, -1
 	; fallthrough
@@ -152,21 +159,25 @@ HOF_LoadTrainerFrontpic:
 	ld [wTrainerClass], a
 
 ; Load pic
+	ld hl, vTiles2
+	call GetPlayerFrontpic
+
+	call WaitBGMap
+	ld a, $1
+	ldh [hBGMapMode], a
+	ret
+
+GetPlayerFrontpic:
+; Load the player's uncompressed 7x7 frontpic at hl without changing class.
 	ld de, ChrisPic
 	ld a, [wPlayerGender]
 	bit PLAYERGENDER_FEMALE_F, a
 	jr z, .got_pic
 	ld de, KrisPic
 .got_pic
-	ld hl, vTiles2
 	ld b, BANK(ChrisPic) ; aka BANK(KrisPic)
 	ld c, 7 * 7
-	call Get2bpp
-
-	call WaitBGMap
-	ld a, $1
-	ldh [hBGMapMode], a
-	ret
+	jp Get2bpp
 
 DrawIntroPlayerPic:
 ; Draw the player pic at (6,4).
@@ -182,16 +193,8 @@ DrawIntroPlayerPic:
 	ld [wTrainerClass], a
 
 ; Load pic
-	ld de, ChrisPic
-	ld a, [wPlayerGender]
-	bit PLAYERGENDER_FEMALE_F, a
-	jr z, .got_pic
-	ld de, KrisPic
-.got_pic
 	ld hl, vTiles2
-	ld b, BANK(ChrisPic) ; aka BANK(KrisPic)
-	ld c, 7 * 7 ; dimensions
-	call Get2bpp
+	call GetPlayerFrontpic
 
 ; Draw
 	xor a

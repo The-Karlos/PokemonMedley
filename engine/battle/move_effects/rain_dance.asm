@@ -10,7 +10,7 @@ BattleCommand_StartRain:
 	ld hl, wEnemyMonItem
 .got_item
 	ld a, [hl]
-	cp DAMP_ROCK
+	cp WET_BERRY
 	ld a, 5
 	jr nz, .no_rock
 ; Damp Rock sets Rain to 8 turns
@@ -21,4 +21,6 @@ BattleCommand_StartRain:
 	ld [wWeatherCount], a
 	call AnimateCurrentMove
 	ld hl, DownpourText
-	jp StdBattleTextbox
+	call StdBattleTextbox
+	ld a, WET_BERRY
+	jp UseUserBerryIfHeld

@@ -29,6 +29,7 @@ _SafeCopyTilemapAtOnce::
 .gotPalUpdate
 	xor a
 	ldh [hCGBPalUpdate], a
+	newfarcall TextPoolFlush
 	ldh a, [rLY]
 	cp $70
 	call nc, DelayFrame ; not enough time to update music, so wait a frame

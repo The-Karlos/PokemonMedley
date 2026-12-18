@@ -226,6 +226,7 @@ ItemSwitch_GetItemOffset:
 ItemSwitch_GetItemFormatSize:
 	push hl
 	ld a, [wMenuData_ScrollingMenuItemFormat]
+	and ~SCROLLINGMENU_KEEP_PAGE
 	ld c, a
 	ld b, 0
 	ld hl, .item_format_sizes

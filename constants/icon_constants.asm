@@ -18,3 +18,5 @@
 	const PAL_ICON_GRAY   ; 5
 	const PAL_ICON_TEAL   ; 6
 	const PAL_ICON_PURPLE ; 7
+
+DEF PAL_SINGLE_MON_ICON EQU 6

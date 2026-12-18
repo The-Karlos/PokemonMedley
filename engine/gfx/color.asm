@@ -376,6 +376,44 @@ LoadSummaryPagePals:
 ; colour, 2/3/5/6 are reused as badge palettes on the info and move pages.
 	call CheckCGB
 	ret z
+	call LoadSummaryPageColors
+
+	ld a, [wCurPartySpecies]
+	ld bc, wTempMonDVs
+	call GetPlayerOrMonPalettePointer
+	ld de, wBGPals1 palette 1
+	call LoadPalette_White_Col1_Col2_Black
+	ld a, [wCurHPPal]
+	ld l, a
+	ld h, 0
+	add hl, hl
+	add hl, hl
+	ld bc, HPBarPals
+	add hl, bc
+	ld de, wBGPals1 palette 2
+	call LoadPalette_White_Col1_Col2_Black
+	ld hl, ExpBarPalette
+	ld de, wBGPals1 palette 3
+	call LoadPalette_White_Col1_Col2_Black
+
+	call WipeAttrmap
+	hlcoord 0, 2, wAttrmap
+	lb bc, 7, 7
+	ld a, 1 ; mon palette
+	call FillBoxCGB
+	hlcoord 1, 12, wAttrmap
+	ld bc, 6
+	ld a, 4
+	call ByteFill
+	hlcoord 0, 13, wAttrmap
+	lb bc, 5, SCREEN_WIDTH
+	ld a, 4
+	call FillBoxCGB
+	ret
+
+LoadSummaryPageColors:
+	call CheckCGB
+	ret z
 	ld a, c
 	ld l, a
 	ld h, 0
@@ -397,38 +435,6 @@ LoadSummaryPagePals:
 	ld bc, 1 palettes
 	ld a, BANK(wBGPals1)
 	call FarCopyWRAM
-
-	ld a, [wCurPartySpecies]
-	ld bc, wTempMonDVs
-	call GetPlayerOrMonPalettePointer
-	ld de, wBGPals1 palette 1
-	call LoadPalette_White_Col1_Col2_Black
-	ld a, [wCurHPPal]
-	ld l, a
-	ld h, 0
-	add hl, hl
-	add hl, hl
-	ld bc, HPBarPals
-	add hl, bc
-	ld de, wBGPals1 palette 2
-	call LoadPalette_White_Col1_Col2_Black
-	ld hl, ExpBarPalette
-	ld de, wBGPals1 palette 3
-	call LoadPalette_White_Col1_Col2_Black
-
-	call WipeAttrmap
-	hlcoord 0, 1, wAttrmap
-	lb bc, 7, 7
-	ld a, 1 ; mon palette
-	call FillBoxCGB
-	hlcoord 1, 12, wAttrmap
-	ld bc, 6
-	ld a, 4
-	call ByteFill
-	hlcoord 0, 13, wAttrmap
-	lb bc, 5, SCREEN_WIDTH
-	ld a, 4
-	call FillBoxCGB
 	ret
 
 SetSummaryTypePal:
@@ -537,6 +543,15 @@ SummaryPagePals:
 	RGB 17, 31, 31
 	RGB 31, 31, 31
 	RGB 08, 25, 31
+	RGB 00, 00, 00
+; bond
+	RGB 31, 31, 31
+	RGB 31, 31, 10
+	RGB 26, 22, 04
+	RGB 00, 00, 00
+	RGB 31, 31, 10
+	RGB 31, 31, 31
+	RGB 26, 22, 04
 	RGB 00, 00, 00
 
 INCLUDE "data/pokemon/type_bar_colors.asm"
@@ -1225,7 +1240,15 @@ ComposeObjectPalettes:
 GetFrontpicPalettePointer:
 	and a
 	jp nz, GetMonNormalOrShinyPalettePointer
+	ld a, [wBattleType]
+	cp BATTLETYPE_MIRROR
+	ld hl, .MirrorPalette
+	ret z
 	ld a, [wTrainerClass]
+	jr GetTrainerPalettePointer
+
+.MirrorPalette:
+	RGB 21,21,21, 10,10,10
 
 GetTrainerPalettePointer:
 ; Preserves de.

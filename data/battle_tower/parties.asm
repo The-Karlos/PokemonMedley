@@ -905,7 +905,7 @@ BattleTowerMons:
 	db "PUKURIN@@@@"
 
 	dw WOOPER
-	db PINK_BOW
+	db SILK_SCARF
 	dw PSYCHIC_M, SWAGGER, PSYCH_UP, HEADBUTT
 
 	dw 0 ; OT ID
@@ -2730,7 +2730,7 @@ BattleTowerMons:
 	db "HAPINASU@@@"
 
 	dw SNORLAX
-	db PINK_BOW
+	db SILK_SCARF
 	dw ROCK_SLIDE, SURF, BODY_SLAM, EARTHQUAKE
 
 	dw 0 ; OT ID
@@ -4315,7 +4315,7 @@ BattleTowerMons:
 	db "MIRUTANKU@@"
 
 	dw WOOPER
-	db PINK_BOW
+	db SILK_SCARF
 	dw THUNDERBOLT, HYPER_BEAM, ATTRACT, EARTHQUAKE
 
 	dw 0 ; OT ID

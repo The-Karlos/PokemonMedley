@@ -258,6 +258,10 @@ IconPointers:
 	dw HoundoomIcon
 	dw SneaselIcon
 	dw WeavileIcon
+	dw RaltsIcon
+	dw KirliaIcon
+	dw GardevoirIcon
+	dw GalladeIcon
 	dw AbsolIcon
 	dw GastlyIcon
 	dw HaunterIcon

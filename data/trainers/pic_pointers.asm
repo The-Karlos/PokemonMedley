@@ -5,12 +5,12 @@ TrainerPicPointers::
 	table_width 3
 	dba EdwardPic
 	dba KenjiPic
-	dba BugsyPic
-	dba MortyPic
-	dba PrycePic
-	dba JasminePic
-	dba ChuckPic
-	dba ClairPic
+	dba PicnickerPic
+	dba OfficerPic
+	dba SagePic
+	dba BeautyPic
+	dba CooltrainerfPic
+	dba ScientistPic
 	dba Rival1Pic
 	dba PokemonProfPic
 	dba WillPic
@@ -93,4 +93,5 @@ TrainerPicPointers::
 	dba YoungsterPic
 	dba YoungsterPic
 	dba YoungsterPic
+	dba GentlemanPic
 	assert_table_length NUM_TRAINER_CLASSES

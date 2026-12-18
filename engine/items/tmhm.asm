@@ -86,6 +86,7 @@ ChooseMonToLearnTMHM_NoRefresh:
 	farcall WritePartyMenuTilemap
 	farcall PlacePartyMenuText
 	call WaitBGMap
+	farcall PlaySpriteAnimations
 	call SetDefaultBGPAndOBP
 	call DelayFrame
 	farcall PartyMenuSelect
@@ -217,6 +218,8 @@ TMHM_PocketLoop:
 
 TMHM_JoypadLoop:
 	call TMHM_DisplayPocketItems
+	call CGBOnly_CopyTilemapAtOnce
+	call SetDefaultBGPAndOBP
 	call StaticMenuJoypad
 	ld b, a
 	ld a, [wMenuCursorY]

@@ -172,27 +172,27 @@ FirstGymBeach_MapScripts:
 		writetext FirstGymBlaireChallengesPlayer
 		waitbutton
 		closetext
-		checkevent EVENT_GOT_TRAPINCH_FROM_OAK
-		iftrue .Togepi
-		checkevent EVENT_GOT_TOGEPI_FROM_OAK
+		checkevent EVENT_GOT_ARON_FROM_OAK
+		iftrue .Pawmi
+		checkevent EVENT_GOT_PAWMI_FROM_OAK
 		iftrue .Aron
-		winlosstext FirstGymBlaireWinText, 0
-		setlasttalked FIRST_GYM_BLAIRE
-		loadtrainer BLAIRE, BLAIRE_2_TRAPINCH
-		startbattle
-		reloadmapafterbattle
-		sjump .AfterBlaireBattle
-	.Aron:
 		winlosstext FirstGymBlaireWinText, 0
 		setlasttalked FIRST_GYM_BLAIRE
 		loadtrainer BLAIRE, BLAIRE_2_ARON
 		startbattle
 		reloadmapafterbattle
 		sjump .AfterBlaireBattle
-	.Togepi:
+	.Aron:
 		winlosstext FirstGymBlaireWinText, 0
 		setlasttalked FIRST_GYM_BLAIRE
-		loadtrainer BLAIRE, BLAIRE_2_TOGEPI
+		loadtrainer BLAIRE, BLAIRE_2_RALTS
+		startbattle
+		reloadmapafterbattle
+		sjump .AfterBlaireBattle
+	.Pawmi:
+		winlosstext FirstGymBlaireWinText, 0
+		setlasttalked FIRST_GYM_BLAIRE
+		loadtrainer BLAIRE, BLAIRE_2_PAWMI
 		startbattle
 		reloadmapafterbattle
 		sjump .AfterBlaireBattle
@@ -234,27 +234,27 @@ FirstGymBeach_MapScripts:
 		writetext FirstGymPercyChallengesPlayer
 		waitbutton
 		closetext
-		checkevent EVENT_GOT_TRAPINCH_FROM_OAK
+		checkevent EVENT_GOT_ARON_FROM_OAK
 		iftrue .Aron
-		checkevent EVENT_GOT_TOGEPI_FROM_OAK
-		iftrue .Trapinch
+		checkevent EVENT_GOT_PAWMI_FROM_OAK
+		iftrue .Pawmi
 		winlosstext FirstGymPercyWinText, 0
 		setlasttalked FIRST_GYM_PERCY
-		loadtrainer PERCY, PERCY_1_TOGEPI
+		loadtrainer PERCY, PERCY_1_PAWMI
 		startbattle
 		reloadmapafterbattle
 		sjump .AfterPercyBattle
 	.Aron:
 		winlosstext FirstGymPercyWinText, 0
 		setlasttalked FIRST_GYM_PERCY
-		loadtrainer PERCY, PERCY_1_ARON
+		loadtrainer PERCY, PERCY_1_RALTS
 		startbattle
 		reloadmapafterbattle
 		sjump .AfterPercyBattle
-	.Trapinch:
+	.Pawmi:
 		winlosstext FirstGymPercyWinText, 0
 		setlasttalked FIRST_GYM_PERCY
-		loadtrainer PERCY, PERCY_1_TRAPINCH
+		loadtrainer PERCY, PERCY_1_ARON
 		startbattle
 		reloadmapafterbattle
 		sjump .AfterPercyBattle

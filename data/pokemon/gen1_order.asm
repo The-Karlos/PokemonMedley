@@ -338,4 +338,8 @@ Pokered_MonIndices:
 	db WOOPER
 	db WOOPER
 	db WOOPER
+	db WOOPER
+	db WOOPER
+	db WOOPER
+	db WOOPER
 	assert_table_length NUM_POKEMON + 1

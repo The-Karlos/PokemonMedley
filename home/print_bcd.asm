@@ -3,6 +3,8 @@ PrintBCDNumber::
 ; de = address of BCD number
 ; hl = destination address
 ; c = flags and length
+; Note: this writes character codes directly to the destination and does not
+; go through the proportional text pool (see docs/text_commands.md).
 ; bit 7: if set, do not print leading zeroes
 ;        if unset, print leading zeroes
 ; bit 6: if set, left-align the string (do not pad empty digits with spaces)

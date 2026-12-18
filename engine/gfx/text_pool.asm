@@ -1,7 +1,7 @@
 ; Proportional text for PlaceString and PrintNum.
 ;
 ; Text written into wTilemap is composed with the font5 widths into tiles of a
-; pool: tiles $80-$ff of VRAM bank 0, which hold no fixed font. Each tilemap
+; pool: tiles $80-$df of VRAM bank 0, which hold no fixed font. Each tilemap
 ; cell that holds text gets its own pool tile. Spaces use the fixed blank tile
 ; and the frame pieces keep their own tiles, so those pool slots are reserved.
 ; Text that is not in wTilemap, or glyphs without a width, use fixed tiles.
@@ -13,6 +13,8 @@ DEF TEXT_POOL_BLANK EQU $7f
 
 TextPoolBegin::
 ; Rebuild the pool's allocation from the tilemap and reset its staging.
+; Text staged but not uploaded yet would be lost, so upload it first.
+	call TextPoolFlush
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wTextPoolStage)
@@ -52,8 +54,8 @@ TextPoolBeginTextbox::
 	jr TextPoolBegin
 
 TextPoolBeginString::
-; Free the pool tiles that the tilemap no longer uses, so that text printed
-; again after its box was cleared gets the same tiles and needs no upload.
+; Explicitly reclaim unused tiles. Ordinary strings defer this until the
+; allocator runs out of free slots instead of scanning two maps per string.
 	push bc
 	push de
 	push hl
@@ -366,7 +368,7 @@ TextPoolSetTile:
 	bit OAM_TILE_BANK, [hl]
 	jr z, .done
 	res OAM_TILE_BANK, [hl]
-	ld a, TRUE
+	ld a, 3
 	ld [wAttrSyncPending], a
 .done
 	pop hl
@@ -422,6 +424,19 @@ TextPoolAcquire:
 .new_slot
 	call TextPoolFindFree
 	jr nc, .allocated
+	call TextPoolCollect
+	call TextPoolFindFree
+	jr nc, .allocated
+; Retire old visible references before giving up on a full pool.
+	ldh a, [hCGB]
+	and a
+	jr z, .recollect
+	ldh a, [rLCDC]
+	bit rLCDC_ENABLE, a
+	jr z, .recollect
+	call TextPoolFlush
+	call CGBOnly_CopyTilemapAtOnce
+.recollect
 	call TextPoolCollect
 	call TextPoolFindFree
 	jr nc, .allocated
@@ -617,6 +632,278 @@ TextPoolCollect:
 	ld a, b
 	or c
 	jr nz, .loop
+	jp TextPoolCollectVisible
+
+TextPoolCollectVisible:
+; A cleared WRAM cell may still be on screen until the next map upload.
+; Keep its glyph allocated so new text cannot overwrite that visible tile.
+	ldh a, [hCGB]
+	and a
+	ret z
+	ldh a, [rLCDC]
+	bit rLCDC_ENABLE, a
+	ret z
+	ldh a, [rVBK]
+	push af
+	ldh a, [hBGMapAddress]
+	ld e, a
+	ldh a, [hBGMapAddress + 1]
+	ld d, a
+	ld b, SCREEN_HEIGHT
+.row
+	ld c, SCREEN_WIDTH
+.cell
+	di
+	ldh a, [rSTAT]
+	and rSTAT_MODE_MASK
+	cp rSTAT_MODE_3
+	jr z, .retry
+	ld a, 1
+	ldh [rVBK], a
+	ld a, [de]
+	ld h, a
+	xor a
+	ldh [rVBK], a
+	ld a, [de]
+	ld l, a
+	ldh a, [rSTAT]
+	and rSTAT_MODE_MASK
+	cp rSTAT_MODE_3
+	jr z, .retry
+	ei
+	bit OAM_TILE_BANK, h
+	jr nz, .next
+	ld a, l
+	sub TEXT_POOL_FIRST
+	jr c, .next
+	cp TEXT_POOL_MAX
+	jr nc, .next
+	push bc
+	ld c, a
+	ld b, 0
+	ld hl, wTextPoolUsed
+	add hl, bc
+	ld [hl], 1
+	pop bc
+.next
+	inc de
+	dec c
+	jr nz, .cell
+	ld a, BG_MAP_WIDTH - SCREEN_WIDTH
+	add e
+	ld e, a
+	jr nc, .next_row
+	inc d
+.next_row
+	dec b
+	jr nz, .row
+	pop af
+	di
+	ldh [rVBK], a
+	ei
+	ret
+.retry
+	xor a
+	ldh [rVBK], a
+	ei
+	jr .cell
+
+TextPoolSaveScreen::
+; One overlay at a time: keep its underlying text in bank 1 tiles $00-$5f.
+; Unlike reserving pool slots, this leaves room for a full party and its menu.
+	ldh a, [hCGB]
+	and a
+	ret z
+	call TextPoolFlush
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wTextPoolScreenBackup)
+	ldh [rSVBK], a
+	xor a
+	ldh [rVBK], a
+	ld hl, wTextPoolScreenBackup
+	ld de, vTiles1
+	ld bc, TEXT_POOL_MAX tiles
+.read
+	ldh a, [rSTAT]
+	and rSTAT_MODE_MASK
+	cp rSTAT_MODE_3
+	jr z, .read
+	ld a, [de]
+	ld [hl], a
+	ldh a, [rSTAT]
+	and rSTAT_MODE_MASK
+	cp rSTAT_MODE_3
+	jr z, .read
+	inc hl
+	inc de
+	dec bc
+	ld a, b
+	or c
+	jr nz, .read
+	ld hl, vTiles2
+	di
+	ld a, 1
+	ldh [rVBK], a
+	call TextPoolUploadScreenBackup
+	ld c, 0 ; freeze
+	call TextPoolRemapScreen
+	ld a, BANK(wTextPoolScreenAttrs)
+	ldh [rSVBK], a
+	ld hl, wAttrmap
+	ld de, wTextPoolScreenAttrs
+	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
+	call CopyBytes
+	pop af
+	ldh [rSVBK], a
+	jp CGBOnly_CopyTilemapAtOnce
+
+TextPoolFreezePage::
+; Keep the displayed page frozen, but rebuild the logical page in bank 0.
+; Uses the same single backup as TextPoolSaveScreen; do not nest overlays.
+	ldh a, [hCGB]
+	and a
+	ret z
+	call TextPoolSaveScreen
+	ld c, 1
+	jp TextPoolRemapScreen
+
+TextPoolRestoreScreen::
+; First reveal the intact frozen tilemap, then restore the working pool.
+	ldh a, [hCGB]
+	and a
+	ret z
+	xor a
+	ldh [hBGMapMode], a
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wTextPoolScreenAttrs)
+	ldh [rSVBK], a
+	ld hl, wTextPoolScreenAttrs
+	ld de, wAttrmap
+	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
+	call CopyBytes
+	call CGBOnly_CopyTilemapAtOnce
+	ld a, BANK(wTextPoolScreenBackup)
+	ldh [rSVBK], a
+	ld hl, vTiles1
+	di
+	xor a
+	ldh [rVBK], a
+	call TextPoolUploadScreenBackup
+	ld c, 1 ; thaw
+	call TextPoolRemapScreen
+	pop af
+	ldh [rSVBK], a
+	jp CGBOnly_CopyTilemapAtOnce
+
+TextPoolUploadScreenBackup:
+	ld de, wTextPoolScreenBackup
+	lb bc, BANK(wTextPoolScreenBackup), TEXT_POOL_MAX
+	call SafeHDMATransfer
+	xor a
+	ldh [rVBK], a
+	ei
+	ret
+
+TextPoolRemapScreen:
+	xor a
+	ldh [hBGMapMode], a
+	ld hl, wTilemap
+	ld de, wAttrmap
+	ld b, SCREEN_HEIGHT
+.row
+	push bc
+	ld b, SCREEN_WIDTH
+.cell
+	ld a, [de]
+	and VRAM_BANK_1
+	jr nz, .bank1
+	ld a, c
+	and a
+	jr nz, .next
+	ld a, [hl]
+	sub TEXT_POOL_FIRST
+	jr c, .next
+	cp TEXT_POOL_MAX
+	jr nc, .next
+	cp "┌" - TEXT_POOL_FIRST
+	jr c, .freeze
+	cp "┘" - TEXT_POOL_FIRST + 1
+	jr c, .next
+.freeze
+	ld [hl], a
+	ld a, [de]
+	or VRAM_BANK_1
+	jr .attr
+.bank1
+	ld a, c
+	and a
+	jr z, .next
+	ld a, [hl]
+	cp TEXT_POOL_MAX
+	jr nc, .next
+	add TEXT_POOL_FIRST
+	ld [hl], a
+	ld a, [de]
+	and ~VRAM_BANK_1
+.attr
+	ld [de], a
+.next
+	inc hl
+	inc de
+	dec b
+	jr nz, .cell
+	pop bc
+	dec b
+	jr nz, .row
+	ret
+
+TextPoolClearBoxAttributes::
+; The fixed blank is in bank 0, even when the cleared cells held badges or
+; frozen text in bank 1. Leave the caller's palette and registers alone.
+	push af
+	push bc
+	push de
+	push hl
+	ld de, -wTilemap
+	add hl, de
+	jr nc, .done
+	ld de, wTilemapEnd - wTilemap
+	ld a, h
+	cp d
+	jr c, .inside
+	jr nz, .done
+	ld a, l
+	cp e
+	jr nc, .done
+.inside
+	ld de, wAttrmap
+	add hl, de
+.row
+	push hl
+	push bc
+.cell
+	bit OAM_TILE_BANK, [hl]
+	jr z, .next
+	res OAM_TILE_BANK, [hl]
+	ld a, 3
+	ld [wAttrSyncPending], a
+.next
+	inc hl
+	dec c
+	jr nz, .cell
+	pop bc
+	pop hl
+	ld de, SCREEN_WIDTH
+	add hl, de
+	dec b
+	jr nz, .row
+.done
+	pop hl
+	pop de
+	pop bc
+	pop af
 	ret
 
 TextPoolTileMatches:
@@ -643,7 +930,7 @@ TextPoolTileMatches:
 	ret
 
 TextPoolFlush::
-; Upload the modified pool tiles to VRAM bank 1.
+; Upload the modified pool tiles to VRAM bank 0.
 	ld a, [wTextPoolDirty]
 	and a
 	ret z
@@ -756,6 +1043,8 @@ TextPoolPrintNum::
 .in_tilemap
 	pop de
 	pop hl
+	ld a, [hl]
+	push af
 ; The number may be in the current WRAMX bank while the pool's variables are
 ; in bank 5, so print into the tilemap first and copy the result afterwards.
 ; _PrintNum leaves leading blanks untouched, so clear the field first.
@@ -804,6 +1093,29 @@ TextPoolPrintNum::
 .copy_start
 	dec b
 	jr nz, .copy
+; Remove the fixed digits used for conversion, but retain a preceding partial
+; text tile if the proportional number continues in that same cell.
+	pop bc ; saved WRAM bank
+	pop af ; original first tile
+	push bc
+	ld hl, wTextPoolNumStart
+	ld e, [hl]
+	inc hl
+	ld d, [hl]
+	ld h, d
+	ld l, e
+	ld [hli], a
+	ld a, [wTextPoolNumLength]
+	dec a
+	jr z, .field_cleared
+	ld b, a
+.clear_field
+	ld a, TEXT_POOL_BLANK
+	call TextPoolSetTile
+	inc hl
+	dec b
+	jr nz, .clear_field
+.field_cleared
 	call .compose
 	call TextPoolFlush
 	pop af
@@ -873,7 +1185,7 @@ TextPoolPrintNum::
 	ld e, 0
 	ld a, [wTextPoolNumFlags]
 	bit PRINTNUM_LEFTALIGN_F, a
-	jr nz, .have_offset
+	jr nz, .left_offset
 	ld a, [wTextPoolNumLength]
 	add a
 	add a
@@ -881,6 +1193,24 @@ TextPoolPrintNum::
 	ld hl, wTextPoolNumWidth
 	sub [hl]
 	ld e, a
+	jr .fresh_start
+.left_offset
+; A left-aligned number continues the text before it, including a trailing
+; space or a partly filled cell.
+	ld hl, wTextPoolNumStart
+	ld a, [wTextPoolCell]
+	cp [hl]
+	jr nz, .fresh_start
+	inc hl
+	ld a, [wTextPoolCell + 1]
+	cp [hl]
+	jr nz, .fresh_start
+	ld a, [wTextPoolPx]
+	ld e, a
+	jr .have_offset
+.fresh_start
+	xor a
+	ld [wTextPoolOpen], a
 .have_offset
 	ld a, e
 	and 7
@@ -895,15 +1225,20 @@ TextPoolPrintNum::
 	ld l, a
 	ld a, [wTextPoolNumStart + 1]
 	ld h, a
+	ld a, [wTextPoolOpen]
+	and a
+	jr z, .blank
+	inc hl ; the first cell already holds text
+	dec b
+	jr z, .blanked
 .blank
 	ld a, TEXT_POOL_BLANK
 	call TextPoolSetTile
 	inc hl
 	dec b
 	jr nz, .blank
+.blanked
 	dec hl
-	xor a
-	ld [wTextPoolOpen], a
 	ld a, l
 	ld [wTextPoolCell], a
 	ld a, h
@@ -922,6 +1257,9 @@ TextPoolPrintNum::
 	dec b
 	jr nz, .place
 
+	ld a, [wTextPoolNumFlags]
+	bit PRINTNUM_LEFTALIGN_F, a
+	jr nz, .done ; keep Px and Open so the text after the number continues
 	ld a, [wTextPoolPx]
 	and a
 	jr z, .aligned
@@ -929,9 +1267,6 @@ TextPoolPrintNum::
 .aligned
 	xor a
 	ld [wTextPoolPx], a
-	ld a, [wTextPoolNumFlags]
-	bit PRINTNUM_LEFTALIGN_F, a
-	jr nz, .done
 	ld a, [wTextPoolNumStart]
 	ld l, a
 	ld a, [wTextPoolNumStart + 1]

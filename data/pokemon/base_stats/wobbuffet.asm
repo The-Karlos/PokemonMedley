@@ -1,10 +1,10 @@
 	db 0 ; 202
 
-	db 190,  33,  58,  33,  33,  58
-	evs  0,   0,   0,   0,   0,   0
+	db 150,  35,  65,  101,  45,  65
+	evs  2,   0,   0,   1,   0,   0
 	;   hp  atk  def  spd  sat  sdf
 
-	db PSYCHIC_TYPE, PSYCHIC_TYPE ; type
+	db GHOST, GHOST ; type
 	db 45 ; catch rate
 	db 177 ; base exp
 	db NO_ITEM, NO_ITEM ; items

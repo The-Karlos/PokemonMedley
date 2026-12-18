@@ -254,6 +254,10 @@ BitmasksPointers:
 	dw HoundoomBitmasks
 	dw SneaselBitmasks
 	dw WeavileBitmasks
+	dw RaltsBitmasks
+	dw KirliaBitmasks
+	dw GardevoirBitmasks
+	dw GalladeBitmasks
 	dw AbsolBitmasks
 	dw GastlyBitmasks
 	dw HaunterBitmasks

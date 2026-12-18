@@ -255,18 +255,18 @@ NamingScreen:
 
 .StoreMonIconParams:
 	ld a, MON_NAME_LENGTH - 1
-	hlcoord 5, 6
+	hlcoord 6, 6
 	jr .StoreParams
 
 .StoreSpriteIconParams:
 	ld a, PLAYER_NAME_LENGTH - 1
-	hlcoord 5, 6
+	hlcoord 6, 6
 	jr .StoreParams
 
 .StoreBoxIconParams:
 	; the terminator isn't saved, so no "- 1" is needed.
 	ld a, BOX_NAME_LENGTH
-	hlcoord 5, 4
+	hlcoord 6, 4
 	jr .StoreParams
 
 .StoreParams:
@@ -377,10 +377,10 @@ NamingScreenJoypadLoop:
 .UpdateStringEntry:
 	xor a
 	ldh [hBGMapMode], a
-	hlcoord 1, 5
+	hlcoord 1, 6
 	call NamingScreen_IsTargetBox
 	jr nz, .got_coords
-	hlcoord 1, 3
+	hlcoord 1, 4
 
 .got_coords
 	lb bc, 1, 18
@@ -393,7 +393,19 @@ NamingScreenJoypadLoop:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
-	call PlaceString
+	newfarcall TextPoolBeginString
+	ld a, [wNamingScreenCurNameLength]
+	ld b, a
+	and a
+	jr z, .entry_done
+.entry_loop
+	ld a, [de]
+	newfarcall TextPoolPlaceFixedChar
+	inc de
+	dec b
+	jr nz, .entry_loop
+	newfarcall TextPoolFlush
+.entry_done
 	ld a, $1
 	ldh [hBGMapMode], a
 	ret

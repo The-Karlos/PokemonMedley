@@ -73,22 +73,22 @@ ItemEffects:
 	dw NoEffect            ; EXP_SHARE
 	dw OldRodEffect        ; OLD_ROD
 	dw GoodRodEffect       ; GOOD_ROD
-	dw NoEffect            ; SILVER_LEAF
+	dw NoEffect            ; TRICK_BERRY
 	dw SuperRodEffect      ; SUPER_ROD
 	dw RestorePPEffect     ; PP_UP
 	dw RestorePPEffect     ; ETHER
 	dw RestorePPEffect     ; MAX_ETHER
 	dw RestorePPEffect     ; ELIXER
-	dw NoEffect            ; RED_SCALE
-	dw NoEffect            ; SECRETPOTION
-	dw NoEffect            ; S_S_TICKET
-	dw NoEffect            ; MYSTERY_EGG
+	dw NoEffect            ; TANGY_BERRY
+	dw NoEffect            ; HOLLOW_BERRY
+	dw NoEffect            ; SALTY_BERRY
+	dw NoEffect            ; SCARY_BERRY
 	dw NoEffect            ; CLEAR_BELL
-	dw NoEffect            ; SILVER_WING
+	dw NoEffect            ; SPIKY_BERRY
 	dw RestoreHPEffect     ; MOOMOO_MILK
 	dw NoEffect            ; QUICK_CLAW
 	dw StatusHealingEffect ; PSNCUREBERRY
-	dw NoEffect            ; GOLD_LEAF
+	dw NoEffect            ; BLOOD_BERRY
 	dw NoEffect            ; SOFT_SAND
 	dw NoEffect            ; SHARP_BEAK
 	dw StatusHealingEffect ; PRZCUREBERRY
@@ -98,28 +98,28 @@ ItemEffects:
 	dw NoEffect            ; KINGS_ROCK
 	dw BitterBerryEffect   ; BITTER_BERRY
 	dw StatusHealingEffect ; MINT_BERRY
-	dw NoEffect            ; RED_APRICORN
+	dw NoEffect            ; CHEWY_BERRY
 	dw NoEffect            ; TINYMUSHROOM
 	dw NoEffect            ; BIG_MUSHROOM
 	dw NoEffect            ; SILVERPOWDER
-	dw NoEffect            ; BLU_APRICORN
+	dw NoEffect            ; CRUNCHY_BERRY
 	dw CandyBagEffect      ; CANDY_BAG
 	dw NoEffect            ; AMULET_COIN
-	dw NoEffect            ; YLW_APRICORN
+	dw NoEffect            ; PINK_RIBBON
 	dw NoEffect            ; GRN_APRICORN
 	dw NoEffect            ; CLEANSE_TAG
 	dw NoEffect            ; MYSTIC_WATER
 	dw NoEffect            ; TWISTEDSPOON
-	dw NoEffect            ; WHT_APRICORN
+	dw NoEffect            ; IRON_BALL
 	dw NoEffect            ; BLACKBELT_I
-	dw NoEffect            ; BLK_APRICORN
+	dw NoEffect            ; JUICY_BERRY
 	dw PokeBallEffect      ; RESCUE_BALL
-	dw NoEffect            ; PNK_APRICORN
+	dw NoEffect            ; PLUMP_BERRY
 	dw NoEffect            ; BLACKGLASSES
-	dw NoEffect            ; SLOWPOKETAIL
-	dw NoEffect            ; PINK_BOW
+	dw NoEffect            ; BIG_ROOT
+	dw NoEffect            ; SILK_SCARF
 	dw NoEffect            ; STICK
-	dw NoEffect            ; SMOKE_BALL
+	dw NoEffect            ; SAFETY_GOGGLES
 	dw NoEffect            ; NEVERMELTICE
 	dw NoEffect            ; MAGNET
 	dw StatusHealingEffect ; MIRACLEBERRY
@@ -127,7 +127,7 @@ ItemEffects:
 	dw NoEffect            ; BIG_PEARL
 	dw NoEffect            ; EVERSTONE
 	dw NoEffect            ; SPELL_TAG
-	dw BlueCardEffect      ; BLUE_CARD
+	dw BlueCardEffect      ; BINDING_BAND
 	dw NoEffect            ; MIRACLE_SEED
 	dw NoEffect            ; THICK_CLUB
 	dw NoEffect            ; FOCUS_BAND
@@ -138,15 +138,15 @@ ItemEffects:
 	dw RevivalHerbEffect   ; REVIVAL_HERB
 	dw NoEffect            ; HARD_STONE
 	dw NoEffect            ; LUCKY_EGG
-	dw CardKeyEffect       ; CARD_KEY
-	dw NoEffect            ; MACHINE_PART
-	dw NoEffect            ; EGG_TICKET
+	dw NoEffect            ; BUBBLE_BERRY
+	dw NoEffect            ; POWER_BERRY
+	dw NoEffect            ; STARCHY_BERRY
 	dw PokeBallEffect      ; DAWN_BALL
 	dw NoEffect            ; STARDUST
 	dw NoEffect            ; STAR_PIECE
-	dw BasementKeyEffect   ; BASEMENT_KEY
-	dw NoEffect            ; PASS
-	dw CampingKitEffect    ; CAMPING_KIT
+	dw NoEffect            ; RAINBOW_BERRY
+	dw NoEffect            ; THIN_BERRY
+	dw NoEffect            ; SPICY_BERRY
 	dw PokeBallEffect      ; TIMER_BALL
 	dw PokeBallEffect      ; SPEED_BALL
 	dw NoEffect            ; CHARCOAL
@@ -160,20 +160,20 @@ ItemEffects:
 	dw NoEffect            ; LEFTOVERS
 	dw RestoreHPEffect     ; DREAM_BERRY
 	dw TeachyTvEffect      ; TEACHY_TV
-	dw NoEffect            ; LIGHT_CLAY
+	dw NoEffect            ; PRISM_BERRY
 	dw RestorePPEffect     ; MYSTERYBERRY
 	dw NoEffect            ; DRAGON_SCALE
 	dw NoEffect            ; BERSERK_GENE
-	dw NoEffect            ; ICY_ROCK
-	dw NoEffect            ; HEAT_ROCK
-	dw NoEffect            ; SMOOTH_ROCK
+	dw NoEffect            ; COLD_BERRY
+	dw NoEffect            ; HOT_BERRY
+	dw NoEffect            ; SMOOTH_BERRY
 	dw SacredAshEffect     ; SACRED_ASH
 	dw PokeBallEffect      ; HEAVY_BALL
 	dw NoEffect            ; EXPERT_BELT
 	dw PokeBallEffect      ; LEVEL_BALL
 	dw PokeBallEffect      ; LURE_BALL
 	dw PokeBallEffect      ; FAST_BALL
-	dw NoEffect            ; DAMP_ROCK
+	dw NoEffect            ; WET_BERRY
 	dw NoEffect            ; LIGHT_BALL
 	dw PokeBallEffect      ; FRIEND_BALL
 	dw PokeBallEffect      ; MOON_BALL
@@ -189,14 +189,14 @@ ItemEffects:
 	dw SquirtbottleEffect  ; SQUIRTBOTTLE
 	dw NoEffect            ; BLACK_SLUDGE
 	dw PokeBallEffect      ; PARK_BALL
-	dw NoEffect            ; RAINBOW_WING
+	dw NoEffect            ; SOUR_BERRY
 	dw NoEffect            ; ROCKY_HELMET
-	dw NoEffect            ; BRICK_PIECE
-	dw NoEffect            ; FOCUS_SASH
+	dw NoEffect            ; BALLOON_BERRY
+	dw NoEffect            ; SERENE_BERRY
 	dw NoEffect            ; LIFE_ORB
 	dw NoEffect            ; METRONOME_I
 	dw NoEffect            ; LOADED_DICE
-	dw NoEffect            ; WHITE_HERB
+	dw NoEffect            ; SHRIVELED_BERRY
 	dw NoEffect            ; MUSCLE_BAND
 	dw NoEffect            ; SHELL_BELL
 	dw NoEffect            ; WISE_GLASSES
@@ -2089,6 +2089,7 @@ ChooseMonToUseItemOn:
 	farcall WritePartyMenuTilemap
 	farcall PlacePartyMenuText
 	call WaitBGMap
+	farcall PlaySpriteAnimations
 	call SetDefaultBGPAndOBP
 	call DelayFrame
 	farcall PartyMenuSelect
@@ -2905,13 +2906,6 @@ CardKeyEffect:
 
 BasementKeyEffect:
 	farcall _BasementKey
-	ret
-
-CampingKitEffect:
-  farcall _SacredAsh
-	ld a, [wItemEffectSucceeded]
-	cp $1
-	ret nz
 	ret
 
 SacredAshEffect:

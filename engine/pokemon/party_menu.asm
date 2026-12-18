@@ -10,6 +10,7 @@ SelectMonFromPartyNoMapReturn:
 	call ClearBGPalettes
 	call InitPartyMenuLayout
 	call WaitBGMap
+	callfar PlaySpriteAnimations
 	call SetDefaultBGPAndOBP
 	call DelayFrame
 	call PartyMenuSelect
@@ -24,6 +25,7 @@ SelectTradeOrDayCareMon:
 	call WaitBGMap
 	ld b, SCGB_PARTY_MENU
 	call GetSGBLayout
+	callfar PlaySpriteAnimations
 	call SetDefaultBGPAndOBP
 	call DelayFrame
 	call PartyMenuSelect
@@ -39,7 +41,9 @@ InitPartyMenuLayout:
 	ret
 
 LoadPartyMenuGFX:
+	call ClearSprites
 	call LoadFontsBattleExtra
+	newfarcall LoadStatusBadges
 	callfar InitPartyMenuPalettes
 	callfar ClearSpriteAnims2
 	ret
@@ -206,14 +210,14 @@ PlacePartyMenuHPDigits:
 	pop hl
 	push de
 	lb bc, 2, 3
-	call PrintNum
+	newfarcall _PrintNum ; fixed digits keep full parties within the text pool
 	pop de
 	ld a, "/"
 	ld [hli], a
 	inc de
 	inc de
 	lb bc, 2, 3
-	call PrintNum
+	newfarcall _PrintNum
 
 .next
 	pop hl
@@ -251,10 +255,10 @@ PlacePartyMonLevel:
 	ld a, "<LV>"
 	ld [hli], a
 	lb bc, PRINTNUM_LEFTALIGN | 1, 2
-	; jr .okay
+	jr .okay
 .ThreeDigits:
 	lb bc, PRINTNUM_LEFTALIGN | 1, 3
-; .okay
+.okay
 	call PrintNum
 
 .next
@@ -287,7 +291,7 @@ PlacePartyMonStatus:
 	ld e, l
 	ld d, h
 	pop hl
-	call PlaceStatusString
+	newfarcall PlacePartyStatusBadge
 
 .next
 	pop hl
@@ -581,7 +585,6 @@ InitPartyMenuGFX:
 	pop bc
 	dec c
 	jr nz, .loop
-	callfar PlaySpriteAnimations
 	ret
 
 InitPartyMenuWithCancel:

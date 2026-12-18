@@ -10,12 +10,12 @@ PlayerPalette:
 INCLUDE "gfx/player/chris.pal"
 INCBIN "gfx/trainers/edward.gbcpal", middle_colors
 INCBIN "gfx/trainers/whitney.gbcpal", middle_colors
-INCBIN "gfx/trainers/bugsy.gbcpal", middle_colors
-INCBIN "gfx/trainers/morty.gbcpal", middle_colors
-INCBIN "gfx/trainers/pryce.gbcpal", middle_colors
-INCBIN "gfx/trainers/jasmine.gbcpal", middle_colors
-INCBIN "gfx/trainers/chuck.gbcpal", middle_colors
-INCBIN "gfx/trainers/clair.gbcpal", middle_colors
+INCBIN "gfx/trainers/picnicker.gbcpal", middle_colors
+INCBIN "gfx/trainers/officer.gbcpal", middle_colors
+INCBIN "gfx/trainers/sage.gbcpal", middle_colors
+INCBIN "gfx/trainers/beauty.gbcpal", middle_colors
+INCBIN "gfx/trainers/cooltrainer_f.gbcpal", middle_colors
+INCBIN "gfx/trainers/scientist.gbcpal", middle_colors
 INCBIN "gfx/trainers/rival1.gbcpal", middle_colors
 INCBIN "gfx/trainers/oak.gbcpal", middle_colors
 INCBIN "gfx/trainers/will.gbcpal", middle_colors
@@ -98,6 +98,7 @@ INCBIN "gfx/trainers/camper.gbcpal", middle_colors
 INCBIN "gfx/trainers/camper.gbcpal", middle_colors
 INCBIN "gfx/trainers/camper.gbcpal", middle_colors
 INCBIN "gfx/trainers/camper.gbcpal", middle_colors
+INCBIN "gfx/trainers/gentleman.gbcpal", middle_colors
 KrisPalette:
 INCLUDE "gfx/player/kris.pal"
 	assert_table_length NUM_TRAINER_CLASSES + 2

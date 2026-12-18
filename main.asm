@@ -67,6 +67,7 @@ SECTION "bank5", ROMX
 INCLUDE "engine/events/bug_contest/contest.asm"
 INCLUDE "engine/events/bug_contest/judging.asm"
 INCLUDE "engine/events/bug_contest/contest_2.asm"
+INCLUDE "engine/events/bug_contest/display_stats.asm"
 INCLUDE "engine/rtc/rtc.asm"
 INCLUDE "engine/overworld/overworld.asm"
 INCLUDE "engine/overworld/tile_events.asm"
@@ -141,6 +142,11 @@ INCLUDE "engine/gfx/place_graphic.asm"
 SECTION "Effect Commands", ROMX
 
 INCLUDE "engine/battle/effect_commands.asm"
+INCLUDE "engine/battle/berries.asm"
+
+SECTION "Berry Turn Effects", ROMX
+
+INCLUDE "engine/battle/berries_turn.asm"
 
 SECTION "Type Matchups and Items", ROMX
 
@@ -151,6 +157,7 @@ SECTION "Enemy Trainers", ROMX
 
 INCLUDE "engine/battle/ai/items.asm"
 INCLUDE "engine/battle/ai/scoring.asm"
+INCLUDE "engine/battle/ai/switch.asm"
 INCLUDE "engine/battle/read_trainer_attributes.asm"
 INCLUDE "engine/battle/read_trainer_party.asm"
 
@@ -411,7 +418,6 @@ INCLUDE "data/moves/animations.asm"
 
 
 SECTION "Move Animations", ROMX
-INCLUDE "engine/events/bug_contest/display_stats.asm"
 INCLUDE "engine/battle_anims/anim_commands.asm"
 INCLUDE "engine/battle_anims/core.asm"
 INCLUDE "engine/battle_anims/functions.asm"
@@ -706,6 +712,9 @@ INCBIN "gfx/stats/type_bars.2bpp"
 
 StatusBarsGFX:
 INCBIN "gfx/stats/status_bars.2bpp"
+
+SECTION "Status Badges", ROMX
+INCLUDE "engine/gfx/status_bars.asm"
 
 
 SECTION "Stadium 2 Checksums", ROMX[$7DE0], BANK[$7F]

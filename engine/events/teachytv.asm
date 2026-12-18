@@ -6,10 +6,9 @@ TeachyTv:
 	.choose_pokemon
 	; Loads the party menu to select a Pokémon. Relative jump
 	; to the shutdown text if the player leaves the party menu.
-	farcall SelectMonFromParty
-	push af
-	farcall FadeOutToWhite
-	pop af
+	; The party menu stays on screen so that the move list and the
+	; messages below do not flash through the overworld.
+	farcall SelectMonFromPartyNoMapReturn
 	jr c, .cancel
 
 	; Checks if the current selection is an egg. Relative jump to
@@ -61,6 +60,7 @@ TeachyTv:
 .cancel
 	ld a, 2
 	ld [wItemEffectSucceeded], a
+	call ReturnToMapWithSpeechTextbox
 	ld hl, MoveReminderCancelText
 	jp PrintText
 
@@ -90,9 +90,38 @@ TeachyTv:
 ; the "MoveReminderMoveLearnedText" text.
 ; This ends the dialogue.
 .move_learned
+	call ReturnToMapWithSpeechTextbox
 	ld hl, MoveReminderMoveLearnedText
 	call PrintText
 	jr .choose_pokemon
+
+; Runs the move relearner for the party Pokémon in wCurPartyMon.
+; Used by the stats screen. Returns carry if a move was learned.
+StatsScreenRelearn:
+	call GetRemindableMoves
+	jr z, .none
+	call ChooseMoveToLearn
+	jr c, .cancelled
+	ld a, [wMenuSelection]
+	ld [wNamedObjectIndex], a
+	call GetMoveName
+	call CopyName1
+	predef LearnMove
+	ld a, b
+	dec a
+	jr z, .learned
+.cancelled
+	and a
+	ret
+.none
+	ld hl, MoveReminderNoMovesText
+	call PrintText
+	call WaitPressAorB_BlinkCursor
+	and a
+	ret
+.learned
+	scf
+	ret
 
 ; Checks for moves that can be learned and returns
 ; a zero flag if there are none.
@@ -265,6 +294,11 @@ CheckPokemonAlreadyKnowsMove:
 ; The number of items is stored in "wd002"
 ; The list of items is stored in "wd002 + 1"
 ChooseMoveToLearn:
+	; The party menu leaves the screen faded out, so start from a clean
+	; screen and palette instead of drawing over the old Pack tilemap.
+	call ClearBGPalettes
+	call ClearTilemap
+	call ClearSprites
 	ld hl, .MenuHeader
 	call CopyMenuHeader
 	xor a
@@ -308,11 +342,15 @@ ChooseMoveToLearn:
 	call PlaceString
 
 	; This displays the Pokémon's level
-	; right after the Pokémon's name.
-	push bc
+	; after the name. The name is variable-width, so the
+	; level is placed at a fixed spot instead of after the name.
 	farcall CopyMonToTempMon
-	pop hl
+	hlcoord 14, 1
 	call PrintLevel
+
+	ld b, SCGB_DIPLOMA
+	call GetSGBLayout
+	call SetDefaultBGPAndOBP
 
 	; Creates the menu, sets the "B_BUTTON"
 	; to cancel and sets up each entry
@@ -358,7 +396,7 @@ ChooseMoveToLearn:
 .MenuData:
 	db SCROLLINGMENU_DISPLAY_ARROWS | SCROLLINGMENU_ENABLE_FUNCTION3
 	db 4, SCREEN_WIDTH + 2
-	db SCROLLINGMENU_ITEMS_NORMAL
+	db SCROLLINGMENU_ITEMS_NORMAL | SCROLLINGMENU_KEEP_PAGE
 	dbw 0, wTeachyTvMoveList
 	dba .print_move_name
 	dba .print_pp
@@ -378,10 +416,6 @@ ChooseMoveToLearn:
 ; This prints the move's pp offset by one
 ; line with some spacing from the left.
 .print_pp
-	ld hl, wStringBuffer1
-	ld bc, wStringBuffer2 - wStringBuffer1
-	ld a, " "
-	call ByteFill
 	ld a, [wMenuSelection]
 	inc a
 	ret z
@@ -391,21 +425,25 @@ ChooseMoveToLearn:
 	ld a, MOVE_PP
 	call GetMoveAttribute
 	ld [wBuffer1], a
-	ld hl, wStringBuffer1 + 9
+	pop hl
+	; Written straight to the tilemap: PlaceString packs text into
+	; variable-width tiles, which would misplace the fixed columns.
+	push hl
+	ld bc, 9
+	add hl, bc
 	ld de, wBuffer1
 	lb bc, 1, 2
-	call PrintNum
-	ld hl, wStringBuffer1 + 11
-	ld [hl], "/"
-	ld hl, wStringBuffer1 + 12
-	call PrintNum
-
-	ld hl, wStringBuffer1 + 14
-	ld [hl], "@"
-
+	newfarcall _PrintNum
 	pop hl
-	ld de, wStringBuffer1
-	call PlaceString
+	push hl
+	ld bc, 11
+	add hl, bc
+	ld [hl], "/"
+	inc hl
+	ld de, wBuffer1
+	lb bc, 1, 2
+	newfarcall _PrintNum
+	pop hl
 
 	; This prints the pp gfx before the move's pp.
 	ld bc, 6
@@ -502,7 +540,7 @@ ChooseMoveToLearn:
 ; This is a notch that will be placed on
 ; the top left of the description box.
 MoveTypeTopString:
-	db "┌─────┐@"
+	db "┌────┐@"
 
 ; This is the string that displays
 ; above the move's type.

@@ -49,29 +49,29 @@ MountainGymArenaEscort:
 		writetext Blaire2ndGymChallenge
 		waitbutton
 		closetext
-		checkevent EVENT_GOT_TRAPINCH_FROM_OAK
-		iftrue .BlaireTogepi
-		checkevent EVENT_GOT_TOGEPI_FROM_OAK
-		iftrue .BlaireAron
-		winlosstext Blaire2GymWinText, 0
-		setlasttalked MOUNTAIN_GYM_ARENA_BLAIRE
-		loadtrainer BLAIRE, BLAIRE_2_TRAPINCH
-		startbattle
-		reloadmapafterbattle
-		sjump .AfterBlaireBattle
-
-		.BlaireTogepi
-		winlosstext Blaire2GymWinText, 0
-		setlasttalked MOUNTAIN_GYM_ARENA_BLAIRE
-		loadtrainer BLAIRE, BLAIRE_2_TOGEPI
-		startbattle
-		reloadmapafterbattle
-		sjump .AfterBlaireBattle
-
-		.BlaireAron
+		checkevent EVENT_GOT_ARON_FROM_OAK
+		iftrue .BlairePawmi
+		checkevent EVENT_GOT_PAWMI_FROM_OAK
+		iftrue .BlaireRalts
 		winlosstext Blaire2GymWinText, 0
 		setlasttalked MOUNTAIN_GYM_ARENA_BLAIRE
 		loadtrainer BLAIRE, BLAIRE_2_ARON
+		startbattle
+		reloadmapafterbattle
+		sjump .AfterBlaireBattle
+
+		.BlairePawmi
+		winlosstext Blaire2GymWinText, 0
+		setlasttalked MOUNTAIN_GYM_ARENA_BLAIRE
+		loadtrainer BLAIRE, BLAIRE_2_PAWMI
+		startbattle
+		reloadmapafterbattle
+		sjump .AfterBlaireBattle
+
+		.BlaireRalts
+		winlosstext Blaire2GymWinText, 0
+		setlasttalked MOUNTAIN_GYM_ARENA_BLAIRE
+		loadtrainer BLAIRE, BLAIRE_2_RALTS
 		startbattle
 		reloadmapafterbattle
 		sjump .AfterBlaireBattle
@@ -114,29 +114,29 @@ MountainGymArenaEscort:
 	writetext Percy2ndGymChallenge
 	waitbutton
 	closetext
-	checkevent EVENT_GOT_TRAPINCH_FROM_OAK
-	iftrue .PercyTogepi
-	checkevent EVENT_GOT_TOGEPI_FROM_OAK
-	iftrue .PercyAron
-	winlosstext Percy2GymWinText, 0
-	setlasttalked MOUNTAIN_GYM_ARENA_PERCY
-	loadtrainer PERCY, PERCY_2_TRAPINCH
-	startbattle
-	reloadmapafterbattle
-	sjump .AfterPercyBattle
-
-	.PercyTogepi
-	winlosstext Percy2GymWinText, 0
-	setlasttalked MOUNTAIN_GYM_ARENA_PERCY
-	loadtrainer PERCY, PERCY_2_TOGEPI
-	startbattle
-	reloadmapafterbattle
-	sjump .AfterPercyBattle
-
-	.PercyAron
+	checkevent EVENT_GOT_ARON_FROM_OAK
+	iftrue .PercyPawmi
+	checkevent EVENT_GOT_PAWMI_FROM_OAK
+	iftrue .PercyRalts
 	winlosstext Percy2GymWinText, 0
 	setlasttalked MOUNTAIN_GYM_ARENA_PERCY
 	loadtrainer PERCY, PERCY_2_ARON
+	startbattle
+	reloadmapafterbattle
+	sjump .AfterPercyBattle
+
+	.PercyPawmi
+	winlosstext Percy2GymWinText, 0
+	setlasttalked MOUNTAIN_GYM_ARENA_PERCY
+	loadtrainer PERCY, PERCY_2_PAWMI
+	startbattle
+	reloadmapafterbattle
+	sjump .AfterPercyBattle
+
+	.PercyRalts
+	winlosstext Percy2GymWinText, 0
+	setlasttalked MOUNTAIN_GYM_ARENA_PERCY
+	loadtrainer PERCY, PERCY_2_RALTS
 	startbattle
 	reloadmapafterbattle
 	sjump .AfterPercyBattle
@@ -174,9 +174,9 @@ MountainGymArenaEscort:
 		writetext BlackBelt2ndGymChallenge
 		waitbutton
 		closetext
-		checkevent EVENT_GOT_TRAPINCH_FROM_OAK
+		checkevent EVENT_GOT_ARON_FROM_OAK
 		iftrue .BlackBelt1
-		checkevent EVENT_GOT_TOGEPI_FROM_OAK
+		checkevent EVENT_GOT_PAWMI_FROM_OAK
 		iftrue .BlackBelt2
 		winlosstext BlackBeltGymWinText, 0
 		setlasttalked MOUNTAIN_GYM_ARENA_BLACK_BELT1

@@ -340,6 +340,11 @@
 	const DETECT
 	const SHADOW_PUNCH
 	const STRUGGLE
+	const TWIN_BEAM
+	const METEOR_MASH
+	const SPIKE_CANNON
+	const ICICLE_SPEAR
+	const JUMP_KICK
 DEF NUM_ATTACKS EQU const_value - 1
 
 if NUM_ATTACKS > $3fff

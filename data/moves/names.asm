@@ -334,4 +334,9 @@ MoveNames::
 	li "DETECT"
 	li "SHADOW PUNCH"
 	li "STRUGGLE"
+	li "TWIN BEAM"
+	li "METEOR MASH"
+	li "SPIKE CANNON"
+	li "ICICLE SPEAR"
+	li "JUMP KICK"
 	assert_list_length NUM_ATTACKS

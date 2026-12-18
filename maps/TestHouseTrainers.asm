@@ -35,7 +35,7 @@ TestHouseTrainersCancel:
 	closetext
 	end
 
-TestHouseTrainersChuck:
+TestHouseTrainersTanami:
 	faceplayer
 	opentext
 	writetext TestHouseTrainersBattleQuestionText
@@ -43,12 +43,12 @@ TestHouseTrainersChuck:
 	iffalse TestHouseTrainersCancel
 	closetext
 	winlosstext TestHouseTrainersBattleWonText, 0
-	loadtrainer CHUCK, CHUCK1
+	loadtrainer TANAMI, TANAMI1
 	startbattle
 	reloadmapafterbattle
 	end
 
-TestHouseTrainersClair:
+TestHouseTrainersMark:
 	faceplayer
 	opentext
 	writetext TestHouseTrainersBattleQuestionText
@@ -56,7 +56,7 @@ TestHouseTrainersClair:
 	iffalse TestHouseTrainersCancel
 	closetext
 	winlosstext TestHouseTrainersBattleWonText, 0
-	loadtrainer CLAIR, CLAIR1
+	loadtrainer MARK, MARK1
 	startbattle
 	reloadmapafterbattle
 	end
@@ -69,7 +69,7 @@ TestHouseTrainersYoungster:
 	iffalse TestHouseTrainersCancel
 	closetext
 	winlosstext TestHouseTrainersBattleWonText, 0
-	loadtrainer YOUNGSTER, KEVIN
+	loadtrainer ADAM_VOSS, ADAM_VOSS1
 	startbattle
 	reloadmapafterbattle
 	end
@@ -95,17 +95,17 @@ TestHouseTrainersBlaire:
 	iffalse TestHouseTrainersCancel
 	closetext
 	winlosstext TestHouseTrainersBattleWonText, 0
-	checkevent EVENT_GOT_TRAPINCH_FROM_CAVENDISH
-	iftrue .Togepi
-	checkevent EVENT_GOT_TOGEPI_FROM_CAVENDISH
+	checkevent EVENT_GOT_ARON_FROM_CAVENDISH
+	iftrue .Pawmi
+	checkevent EVENT_GOT_PAWMI_FROM_CAVENDISH
 	iftrue .Aron
-	loadtrainer BLAIRE, BLAIRE_2_TRAPINCH
+	loadtrainer BLAIRE, BLAIRE_2_ARON
 	sjump TestHouseTrainersStartRivalBattle
-.Togepi
-	loadtrainer BLAIRE, BLAIRE_2_TOGEPI
+.Pawmi
+	loadtrainer BLAIRE, BLAIRE_2_PAWMI
 	sjump TestHouseTrainersStartRivalBattle
 .Aron
-	loadtrainer BLAIRE, BLAIRE_2_ARON
+	loadtrainer BLAIRE, BLAIRE_2_RALTS
 	sjump TestHouseTrainersStartRivalBattle
 
 TestHouseTrainersPercy:
@@ -116,17 +116,17 @@ TestHouseTrainersPercy:
 	iffalse TestHouseTrainersCancel
 	closetext
 	winlosstext TestHouseTrainersBattleWonText, 0
-	checkevent EVENT_GOT_TRAPINCH_FROM_CAVENDISH
+	checkevent EVENT_GOT_ARON_FROM_CAVENDISH
 	iftrue .Aron
-	checkevent EVENT_GOT_TOGEPI_FROM_CAVENDISH
-	iftrue .Trapinch
-	loadtrainer PERCY, PERCY_1_TOGEPI
+	checkevent EVENT_GOT_PAWMI_FROM_CAVENDISH
+	iftrue .Pawmi
+	loadtrainer PERCY, PERCY_1_PAWMI
 	sjump TestHouseTrainersStartRivalBattle
 .Aron
-	loadtrainer PERCY, PERCY_1_ARON
+	loadtrainer PERCY, PERCY_1_RALTS
 	sjump TestHouseTrainersStartRivalBattle
-.Trapinch
-	loadtrainer PERCY, PERCY_1_TRAPINCH
+.Pawmi
+	loadtrainer PERCY, PERCY_1_ARON
 
 TestHouseTrainersStartRivalBattle:
 	startbattle
@@ -172,8 +172,8 @@ TestHouseTrainers_MapEvents:
 	object_event  4, 5, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, COLOR_RED, OBJECTTYPE_SCRIPT, 0, TestHouseTrainersNurseScript, -1
 	object_event 10, 5, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, COLOR_BLUE, OBJECTTYPE_SCRIPT, 0, TestHouseTrainersMartScript, -1
 	object_event  7, 5, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, COLOR_GREEN, OBJECTTYPE_SCRIPT, 0, TestHouseTrainersSwitcherScript, -1
-	object_event  2, 2, SPRITE_CHUCK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, COLOR_RED, OBJECTTYPE_SCRIPT, 0, TestHouseTrainersChuck, -1
-	object_event  4, 2, SPRITE_CLAIR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, COLOR_BLUE, OBJECTTYPE_SCRIPT, 0, TestHouseTrainersClair, -1
+	object_event  2, 2, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, COLOR_RED, OBJECTTYPE_SCRIPT, 0, TestHouseTrainersTanami, -1
+	object_event  4, 2, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, COLOR_BLUE, OBJECTTYPE_SCRIPT, 0, TestHouseTrainersMark, -1
 	object_event  6, 2, SPRITE_BAD_RIVAL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, COLOR_PURPLE, OBJECTTYPE_SCRIPT, 0, TestHouseTrainersBlaire, -1
 	object_event  8, 2, SPRITE_GOOD_RIVAL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, COLOR_GREEN, OBJECTTYPE_SCRIPT, 0, TestHouseTrainersPercy, -1
 	object_event 10, 2, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, COLOR_BLUE, OBJECTTYPE_SCRIPT, 0, TestHouseTrainersYoungster, -1

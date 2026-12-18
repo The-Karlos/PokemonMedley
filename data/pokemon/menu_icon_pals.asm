@@ -2,6 +2,7 @@ MACRO icon_pals
 	dn PAL_ICON_\1, PAL_ICON_\2
 ENDM
 
+; Field-move icons use these shared overworld palettes; UI icons use battle colors.
 	icon_pals RED,    BLUE   ; EGG is -3
 	icon_pals RED,    RED    ; unused
 	icon_pals RED,    RED    ; unused
@@ -263,6 +264,10 @@ MonMenuIconPals:
 	icon_pals RED, GRAY ; HOUNDOOM
 	icon_pals PINK, PURPLE ; SNEASEL
 	icon_pals PINK, PURPLE ; WEAVILE
+	icon_pals PINK, PURPLE ; RALTS
+	icon_pals PINK, PURPLE ; KIRLIA
+	icon_pals PINK, PURPLE ; GARDEVOIR
+	icon_pals PINK, PURPLE ; GALLADE
 	icon_pals PINK, PURPLE ; ABSOL
 	icon_pals PURPLE, GRAY ; GASTLY
 	icon_pals PINK, PURPLE ; HAUNTER

@@ -2,6 +2,9 @@ ClearBGPalettes::
 	call ClearPalettes
 WaitBGMap::
 ; Tell VBlank to update BG Map
+	xor a
+	ldh [hBGMapMode], a
+	newfarcall TextPoolFlush
 	ld a, 1 ; BG Map 0 tiles
 	ldh [hBGMapMode], a
 ; Wait for it to do its magic
@@ -9,6 +12,7 @@ WaitBGMap::
 	jp DelayFrames
 
 WaitBGMap2::
+	newfarcall TextPoolFlush
 	ldh a, [hCGB]
 	and a
 	jr z, .bg0
@@ -19,10 +23,7 @@ WaitBGMap2::
 	call DelayFrames
 
 .bg0
-	ld a, 1
-	ldh [hBGMapMode], a
-	ld c, 4
-	jp DelayFrames
+	jp WaitBGMap
 
 IsCGB::
 	ldh a, [hCGB]
@@ -52,11 +53,7 @@ ApplyTilemap::
 	jr CopyTilemapAtOnce
 
 .dmg
-; WaitBGMap
-	ld a, 1
-	ldh [hBGMapMode], a
-	ld c, 4
-	jp DelayFrames
+	jp WaitBGMap
 
 CGBOnly_CopyTilemapAtOnce::
 	ldh a, [hCGB]
@@ -69,16 +66,27 @@ CopyTilemapAtOnce::
 	xor a
 	ldh [hBGMapMode], a
 
+; Do not reveal queued colours before glyphs and both maps are ready.
+	ldh a, [hCGBPalUpdate]
+	push af
+	xor a
+	ldh [hCGBPalUpdate], a
+	newfarcall TextPoolFlush
+
 	ldh a, [hMapAnims]
 	push af
 	xor a
 	ldh [hMapAnims], a
 
+	ldh a, [rLCDC]
+	bit rLCDC_ENABLE, a
+	jr z, .copy
 .wait
 	ldh a, [rLY]
 	cp $80 - 1
 	jr c, .wait
 
+.copy
 	di
 	ld a, BANK(vBGMap2)
 	ldh [rVBK], a
@@ -89,14 +97,20 @@ CopyTilemapAtOnce::
 	hlcoord 0, 0
 	call .CopyBGMapViaStack
 
+	ldh a, [rLCDC]
+	bit rLCDC_ENABLE, a
+	jr z, .done
 .wait2
 	ldh a, [rLY]
 	cp $80 - 1
 	jr c, .wait2
-	ei
 
+.done
 	pop af
 	ldh [hMapAnims], a
+	pop af
+	ldh [hCGBPalUpdate], a
+	ei
 	pop af
 	ldh [hBGMapMode], a
 	ret

@@ -64,13 +64,13 @@ HeraldLab_MapScripts:
 		endcallback
 
 	PlayerTalkToCavendishScript:
-		clearevent EVENT_GOT_TRAPINCH_FROM_CAVENDISH
-		clearevent EVENT_GOT_TOGEPI_FROM_CAVENDISH
 		clearevent EVENT_GOT_ARON_FROM_CAVENDISH
+		clearevent EVENT_GOT_PAWMI_FROM_CAVENDISH
+		clearevent EVENT_GOT_RALTS_FROM_CAVENDISH
 		clearevent EVENT_GOT_A_POKEMON_FROM_CAVENDISH
-		clearevent EVENT_TRAPINCH_POKEBALL_IN_CAVENDISHS_LAB
-		clearevent EVENT_TOGEPI_POKEBALL_IN_CAVENDISHS_LAB
 		clearevent EVENT_ARON_POKEBALL_IN_CAVENDISHS_LAB
+		clearevent EVENT_PAWMI_POKEBALL_IN_CAVENDISHS_LAB
+		clearevent EVENT_RALTS_POKEBALL_IN_CAVENDISHS_LAB
 		appear HERALD_LAB_POKE_BALL_1
 		appear HERALD_LAB_POKE_BALL_2
 		appear HERALD_LAB_POKE_BALL_3
@@ -135,104 +135,6 @@ HeraldLab_MapScripts:
 		setscene SCENE_HERALD_LAB_CANT_LEAVE
 		end
 
-	TrapinchPokeballScript:
-		checkevent EVENT_GOT_A_POKEMON_FROM_CAVENDISH
-		iftrue LookAtPokeBallScript
-		refreshscreen
-		pokepic TRAPINCH
-		cry TRAPINCH
-		waitbutton
-		closepokepic
-		opentext
-		writetext TakeTrapinchText
-		yesorno
-		iffalse DidntChooseStarterScript
-		disappear HERALD_LAB_POKE_BALL_1
-		setevent EVENT_GOT_TRAPINCH_FROM_CAVENDISH
-		getmonname STRING_BUFFER_3, TRAPINCH
-		writetext GetStarterText
-		playsound SFX_CAUGHT_MON
-		waitsfx
-		promptbutton
-		givepoke TRAPINCH, 5, BERRY
-		writetext PlayerReceivesPokeballs
-		giveitem POKE_BALL, 5
-		playsound SFX_ITEM
-		waitbutton
-		closetext
-		applymovement HERALD_LAB_BLAIRE, BlaireTogepiMovement
-		opentext
-		writetext BlaireWantsNextPokemon
-		waitbutton
-		disappear HERALD_LAB_POKE_BALL_2
-		getmonname STRING_BUFFER_3, TOGEPI
-		writetext BlaireGetsStarterText
-		playsound SFX_CAUGHT_MON
-		waitbutton
-		closetext
-		pause 30
-		applymovement HERALD_LAB_PERCY, PercyAronMovement
-		opentext
-		writetext PercyWantsNextPokemon
-		waitbutton
-		disappear HERALD_LAB_POKE_BALL_3
-		getmonname STRING_BUFFER_3, ARON
-		writetext PercyGetsStarterText
-		playsound SFX_CAUGHT_MON
-		waitbutton
-		closetext
-		pause 20
-		sjump AfterPokemonScript
-
-	TogepiPokeballScript:
-		checkevent EVENT_GOT_A_POKEMON_FROM_CAVENDISH
-		iftrue LookAtPokeBallScript
-		refreshscreen
-		pokepic TOGEPI
-		cry TOGEPI
-		waitbutton
-		closepokepic
-		opentext
-		writetext TakeTogepiText
-		yesorno
-		iffalse DidntChooseStarterScript
-		disappear HERALD_LAB_POKE_BALL_2
-		setevent EVENT_GOT_TOGEPI_FROM_CAVENDISH
-		getmonname STRING_BUFFER_3, TOGEPI
-		writetext GetStarterText
-		playsound SFX_CAUGHT_MON
-		waitsfx
-		promptbutton
-		givepoke TOGEPI, 5, BERRY
-		writetext PlayerReceivesPokeballs
-		giveitem POKE_BALL, 5
-		playsound SFX_ITEM
-		waitbutton
-		closetext
-		applymovement HERALD_LAB_BLAIRE, BlaireAronMovement
-		opentext
-		writetext BlaireWantsNextPokemon
-		waitbutton
-		disappear HERALD_LAB_POKE_BALL_3
-		getmonname STRING_BUFFER_3, ARON
-		writetext BlaireGetsStarterText
-		playsound SFX_CAUGHT_MON
-		waitbutton
-		closetext
-		pause 30
-		applymovement HERALD_LAB_PERCY, PercyTrapinchMovement
-		opentext
-		writetext PercyWantsNextPokemon
-		waitbutton
-		disappear HERALD_LAB_POKE_BALL_1
-		getmonname STRING_BUFFER_3, TRAPINCH
-		writetext PercyGetsStarterText
-		playsound SFX_CAUGHT_MON
-		waitbutton
-		closetext
-		pause 20
-		sjump AfterPokemonScript
-
 	AronPokeballScript:
 		checkevent EVENT_GOT_A_POKEMON_FROM_CAVENDISH
 		iftrue LookAtPokeBallScript
@@ -245,7 +147,7 @@ HeraldLab_MapScripts:
 		writetext TakeAronText
 		yesorno
 		iffalse DidntChooseStarterScript
-		disappear HERALD_LAB_POKE_BALL_3
+		disappear HERALD_LAB_POKE_BALL_1
 		setevent EVENT_GOT_ARON_FROM_CAVENDISH
 		getmonname STRING_BUFFER_3, ARON
 		writetext GetStarterText
@@ -258,23 +160,121 @@ HeraldLab_MapScripts:
 		playsound SFX_ITEM
 		waitbutton
 		closetext
-		applymovement HERALD_LAB_BLAIRE, BlaireTrapinchMovement
+		applymovement HERALD_LAB_BLAIRE, BlairePawmiMovement
 		opentext
 		writetext BlaireWantsNextPokemon
 		waitbutton
-		disappear HERALD_LAB_POKE_BALL_1
-		getmonname STRING_BUFFER_3, TRAPINCH
+		disappear HERALD_LAB_POKE_BALL_2
+		getmonname STRING_BUFFER_3, PAWMI
 		writetext BlaireGetsStarterText
 		playsound SFX_CAUGHT_MON
 		waitbutton
 		closetext
 		pause 30
-		applymovement HERALD_LAB_PERCY, PercyTogepiMovement
+		applymovement HERALD_LAB_PERCY, PercyRaltsMovement
+		opentext
+		writetext PercyWantsNextPokemon
+		waitbutton
+		disappear HERALD_LAB_POKE_BALL_3
+		getmonname STRING_BUFFER_3, RALTS
+		writetext PercyGetsStarterText
+		playsound SFX_CAUGHT_MON
+		waitbutton
+		closetext
+		pause 20
+		sjump AfterPokemonScript
+
+	PawmiPokeballScript:
+		checkevent EVENT_GOT_A_POKEMON_FROM_CAVENDISH
+		iftrue LookAtPokeBallScript
+		refreshscreen
+		pokepic PAWMI
+		cry PAWMI
+		waitbutton
+		closepokepic
+		opentext
+		writetext TakePawmiText
+		yesorno
+		iffalse DidntChooseStarterScript
+		disappear HERALD_LAB_POKE_BALL_2
+		setevent EVENT_GOT_PAWMI_FROM_CAVENDISH
+		getmonname STRING_BUFFER_3, PAWMI
+		writetext GetStarterText
+		playsound SFX_CAUGHT_MON
+		waitsfx
+		promptbutton
+		givepoke PAWMI, 5, BERRY
+		writetext PlayerReceivesPokeballs
+		giveitem POKE_BALL, 5
+		playsound SFX_ITEM
+		waitbutton
+		closetext
+		applymovement HERALD_LAB_BLAIRE, BlaireRaltsMovement
+		opentext
+		writetext BlaireWantsNextPokemon
+		waitbutton
+		disappear HERALD_LAB_POKE_BALL_3
+		getmonname STRING_BUFFER_3, RALTS
+		writetext BlaireGetsStarterText
+		playsound SFX_CAUGHT_MON
+		waitbutton
+		closetext
+		pause 30
+		applymovement HERALD_LAB_PERCY, PercyAronMovement
+		opentext
+		writetext PercyWantsNextPokemon
+		waitbutton
+		disappear HERALD_LAB_POKE_BALL_1
+		getmonname STRING_BUFFER_3, ARON
+		writetext PercyGetsStarterText
+		playsound SFX_CAUGHT_MON
+		waitbutton
+		closetext
+		pause 20
+		sjump AfterPokemonScript
+
+	RaltsPokeballScript:
+		checkevent EVENT_GOT_A_POKEMON_FROM_CAVENDISH
+		iftrue LookAtPokeBallScript
+		refreshscreen
+		pokepic RALTS
+		cry RALTS
+		waitbutton
+		closepokepic
+		opentext
+		writetext TakeRaltsText
+		yesorno
+		iffalse DidntChooseStarterScript
+		disappear HERALD_LAB_POKE_BALL_3
+		setevent EVENT_GOT_RALTS_FROM_CAVENDISH
+		getmonname STRING_BUFFER_3, RALTS
+		writetext GetStarterText
+		playsound SFX_CAUGHT_MON
+		waitsfx
+		promptbutton
+		givepoke RALTS, 5, BERRY
+		writetext PlayerReceivesPokeballs
+		giveitem POKE_BALL, 5
+		playsound SFX_ITEM
+		waitbutton
+		closetext
+		applymovement HERALD_LAB_BLAIRE, BlaireAronMovement
+		opentext
+		writetext BlaireWantsNextPokemon
+		waitbutton
+		disappear HERALD_LAB_POKE_BALL_1
+		getmonname STRING_BUFFER_3, ARON
+		writetext BlaireGetsStarterText
+		playsound SFX_CAUGHT_MON
+		waitbutton
+		closetext
+		pause 30
+		applymovement HERALD_LAB_PERCY, PercyPawmiMovement
 		opentext
 		writetext PercyWantsNextPokemon
 		waitbutton
 		disappear HERALD_LAB_POKE_BALL_2
-		getmonname STRING_BUFFER_3, TOGEPI
+		getmonname STRING_BUFFER_3, PAWMI
 		writetext PercyGetsStarterText
 		playsound SFX_CAUGHT_MON
 		waitbutton
@@ -295,27 +295,27 @@ HeraldLab_MapScripts:
 		waitbutton
 		closetext
 		setevent EVENT_GOT_A_POKEMON_FROM_CAVENDISH
-		checkevent EVENT_GOT_TRAPINCH_FROM_CAVENDISH
-		iftrue .PercyTrapinchExit
-		checkevent EVENT_GOT_TOGEPI_FROM_CAVENDISH
-		iftrue .PercyTrapinchExit
-		applymovement HERALD_LAB_PERCY, PercyLeavesLabTogepiMovement
+		checkevent EVENT_GOT_ARON_FROM_CAVENDISH
+		iftrue .PercyAronExit
+		checkevent EVENT_GOT_PAWMI_FROM_CAVENDISH
+		iftrue .PercyAronExit
+		applymovement HERALD_LAB_PERCY, PercyLeavesLabPawmiMovement
 		playsound SFX_EXIT_BUILDING
 		disappear HERALD_LAB_PERCY
 		setscene SCENE_HERALD_LAB_RIVAL_FIGHT
 		moveobject HERALD_LAB_CAVENDISH, 7, 2
 		end
 
-	.PercyTrapinchExit:
+	.PercyAronExit:
+		applymovement HERALD_LAB_PERCY, PercyLeavesLabRaltsMovement
+		playsound SFX_EXIT_BUILDING
+		disappear HERALD_LAB_PERCY
+		setscene SCENE_HERALD_LAB_RIVAL_FIGHT
+		moveobject HERALD_LAB_CAVENDISH, 7, 2
+		end
+
+	.PercyPawmiExit:
 		applymovement HERALD_LAB_PERCY, PercyLeavesLabAronMovement
-		playsound SFX_EXIT_BUILDING
-		disappear HERALD_LAB_PERCY
-		setscene SCENE_HERALD_LAB_RIVAL_FIGHT
-		moveobject HERALD_LAB_CAVENDISH, 7, 2
-		end
-
-	.PercyTogepiExit:
-		applymovement HERALD_LAB_PERCY, PercyLeavesLabTrapinchMovement
 		playsound SFX_EXIT_BUILDING
 		disappear HERALD_LAB_PERCY
 		setscene SCENE_HERALD_LAB_RIVAL_FIGHT
@@ -359,35 +359,35 @@ HeraldLab_MapScripts:
 		writetext RivalBlaireFightText
 		waitbutton
 		closetext
-		checkevent EVENT_GOT_TRAPINCH_FROM_CAVENDISH
-		iftrue .Trapinch
-		checkevent EVENT_GOT_TOGEPI_FROM_CAVENDISH
-		iftrue .Togepi
-		winlosstext BlaireWinLabText, BlaireLossLabText
-		setlasttalked HERALD_LAB_BLAIRE
-		loadtrainer BLAIRE, BLAIRE_1_TRAPINCH
-		loadvar VAR_BATTLETYPE, BATTLETYPE_CANLOSE
-		startbattle
-		dontrestartmapmusic
-		reloadmap
-		iftrue .AfterVictorious
-		sjump .AfterYourDefeat
-
-	.Trapinch:
-		winlosstext BlaireWinLabText, BlaireLossLabText
-		setlasttalked HERALD_LAB_BLAIRE
-		loadtrainer BLAIRE, BLAIRE_1_TOGEPI
-		loadvar VAR_BATTLETYPE, BATTLETYPE_CANLOSE
-		startbattle
-		dontrestartmapmusic
-		reloadmap
-		iftrue .AfterVictorious
-		sjump .AfterYourDefeat
-
-	.Togepi:
+		checkevent EVENT_GOT_ARON_FROM_CAVENDISH
+		iftrue .Aron
+		checkevent EVENT_GOT_PAWMI_FROM_CAVENDISH
+		iftrue .Pawmi
 		winlosstext BlaireWinLabText, BlaireLossLabText
 		setlasttalked HERALD_LAB_BLAIRE
 		loadtrainer BLAIRE, BLAIRE_1_ARON
+		loadvar VAR_BATTLETYPE, BATTLETYPE_CANLOSE
+		startbattle
+		dontrestartmapmusic
+		reloadmap
+		iftrue .AfterVictorious
+		sjump .AfterYourDefeat
+
+	.Aron:
+		winlosstext BlaireWinLabText, BlaireLossLabText
+		setlasttalked HERALD_LAB_BLAIRE
+		loadtrainer BLAIRE, BLAIRE_1_PAWMI
+		loadvar VAR_BATTLETYPE, BATTLETYPE_CANLOSE
+		startbattle
+		dontrestartmapmusic
+		reloadmap
+		iftrue .AfterVictorious
+		sjump .AfterYourDefeat
+
+	.Pawmi:
+		winlosstext BlaireWinLabText, BlaireLossLabText
+		setlasttalked HERALD_LAB_BLAIRE
+		loadtrainer BLAIRE, BLAIRE_1_RALTS
 		loadvar VAR_BATTLETYPE, BATTLETYPE_CANLOSE
 		startbattle
 		dontrestartmapmusic
@@ -676,39 +676,26 @@ HeraldLabHealingMachine_HealParty:
 		turn_head LEFT
 		step_end
 
-	BlaireTrapinchMovement:
-		step DOWN
-		step RIGHT
-		step RIGHT
-		step_end
-
-	BlaireTogepiMovement:
-		step DOWN
-		step RIGHT
-		step DOWN
-		step RIGHT
-		step RIGHT
-		step UP
-		step_end
-
 	BlaireAronMovement:
 		step DOWN
 		step RIGHT
 		step RIGHT
+		step_end
+
+	BlairePawmiMovement:
+		step DOWN
+		step RIGHT
 		step DOWN
 		step RIGHT
 		step RIGHT
 		step UP
 		step_end
 
-	PercyTrapinchMovement:
+	BlaireRaltsMovement:
+		step DOWN
 		step RIGHT
 		step RIGHT
-		step UP
-		step_end
-
-	PercyTogepiMovement:
-		step RIGHT
+		step DOWN
 		step RIGHT
 		step RIGHT
 		step UP
@@ -717,33 +704,46 @@ HeraldLabHealingMachine_HealParty:
 	PercyAronMovement:
 		step RIGHT
 		step RIGHT
+		step UP
+		step_end
+
+	PercyPawmiMovement:
+		step RIGHT
 		step RIGHT
 		step RIGHT
 		step UP
 		step_end
 
+	PercyRaltsMovement:
+		step RIGHT
+		step RIGHT
+		step RIGHT
+		step RIGHT
+		step UP
+		step_end
+
+	PercyLeavesLabRaltsMovement:
+		big_step DOWN
+		big_step LEFT
+		big_step LEFT
+		big_step LEFT
+		big_step LEFT
+		big_step LEFT
+		big_step LEFT
+		big_step DOWN
+		big_step DOWN
+		big_step DOWN
+		step_end
+
+	PercyLeavesLabPawmiMovement:
+		big_step DOWN
+		big_step LEFT
+		big_step LEFT
+		big_step LEFT
+		big_step LEFT
+		step_end
+
 	PercyLeavesLabAronMovement:
-		big_step DOWN
-		big_step LEFT
-		big_step LEFT
-		big_step LEFT
-		big_step LEFT
-		big_step LEFT
-		big_step LEFT
-		big_step DOWN
-		big_step DOWN
-		big_step DOWN
-		step_end
-
-	PercyLeavesLabTogepiMovement:
-		big_step DOWN
-		big_step LEFT
-		big_step LEFT
-		big_step LEFT
-		big_step LEFT
-		step_end
-
-	PercyLeavesLabTrapinchMovement:
 		big_step LEFT
 		big_step LEFT
 		big_step LEFT
@@ -966,21 +966,21 @@ HeraldLabHealingMachine_HealParty:
 		cont "us. Thanks."
 		done
 
-	TakeTrapinchText:
-		text "CAVENDISH: Do you want"
-		line "TRAPINCH? It's the ANT PIT"
-		cont "#MON!"
-		done
-
-	TakeTogepiText:
-		text "CAVENDISH: Do you want"
-		line "TOGEPI? It's the SPIKE BALL"
-		cont "#MON!"
-		done
-
 	TakeAronText:
 		text "CAVENDISH: Do you want"
 		line "ARON? It's the IRON ARMOR"
+		cont "#MON!"
+		done
+
+	TakePawmiText:
+		text "CAVENDISH: Do you want"
+		line "PAWMI? It's the MOUSE"
+		cont "#MON!"
+		done
+
+	TakeRaltsText:
+		text "CAVENDISH: Do you want"
+		line "RALTS? It's the FEELING"
 		cont "#MON!"
 		done
 
@@ -1246,6 +1246,6 @@ HeraldLab_MapEvents:
 	object_event  4,  8, SPRITE_PROFESSOR_CAVENDISH, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, COLOR_BROWN, OBJECTTYPE_SCRIPT, 0, ProfCavendishScript, EVENT_CAVENDISH_MISSING_FROM_LAB
 	object_event  9,  0, SPRITE_GOOD_RIVAL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, COLOR_GREEN, OBJECTTYPE_SCRIPT, 0, RivalPercyLabScript, EVENT_RIVAL_HERALD_LAB
 	object_event  2,  1, SPRITE_BAD_RIVAL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, COLOR_PURPLE, OBJECTTYPE_SCRIPT, 0, RivalBlaireLabScript, EVENT_RIVAL_HERALD_LAB
-	object_event  4,  1, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, COLOR_RED, OBJECTTYPE_SCRIPT, 0, TrapinchPokeballScript, EVENT_TRAPINCH_POKEBALL_IN_CAVENDISHS_LAB
-	object_event  5,  1, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, COLOR_RED, OBJECTTYPE_SCRIPT, 0, TogepiPokeballScript, EVENT_TOGEPI_POKEBALL_IN_CAVENDISHS_LAB
-	object_event  6,  1, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, COLOR_RED, OBJECTTYPE_SCRIPT, 0, AronPokeballScript, EVENT_ARON_POKEBALL_IN_CAVENDISHS_LAB
+	object_event  4,  1, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, COLOR_RED, OBJECTTYPE_SCRIPT, 0, AronPokeballScript, EVENT_ARON_POKEBALL_IN_CAVENDISHS_LAB
+	object_event  5,  1, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, COLOR_RED, OBJECTTYPE_SCRIPT, 0, PawmiPokeballScript, EVENT_PAWMI_POKEBALL_IN_CAVENDISHS_LAB
+	object_event  6,  1, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, COLOR_RED, OBJECTTYPE_SCRIPT, 0, RaltsPokeballScript, EVENT_RALTS_POKEBALL_IN_CAVENDISHS_LAB

@@ -205,8 +205,13 @@ SECTION "Text Pool", WRAM0
 wTextPoolEnabled:: db
 wTextPoolDirty:: db
 wTextPoolChar:: db
-wAttrSyncPending:: db ; nonzero: UpdateBGMap mode 1 also uploads wAttrmap
+wAttrSyncPending:: db ; remaining screen thirds to upload with mode 1 tiles
 wTextPoolSpare:: ds 2
+
+; Held berry state; per-side bytes are indexed player, enemy.
+wBerryChewy:: ds 2 ; Chewy Berry heals left
+wBerryFirst:: ds 2 ; bit 0: first in bracket, bit 1: Trick priority, bit 2: Thin accuracy, bit 3: Spicy active
+wBerryFlags:: db ; bit 0/1: Scary Berry switch pending (player/enemy holder), bit 2/3: Trick Berry confusion pending (player/enemy)
 
 
 SECTION "wSpriteAnims", WRAM0
@@ -499,7 +504,7 @@ wLinkBattleRNCount::
 	db
 
 wEnemyItemState:: db
-	ds 2
+wSpicyDamage:: dw
 wCurEnemyMoveNum:: db
 
 wEnemyHPAtTimeOfPlayerSwitch:: dw
@@ -808,6 +813,8 @@ wLinkPlayer1Name:: ds NAME_LENGTH
 wLinkPlayer2Name:: ds NAME_LENGTH
 wLinkTradeSendmonSpecies:: db
 wLinkTradeGetmonSpecies::  db
+wLinkTradeSendmonDVs:: dw
+wLinkTradeGetmonDVs::  dw
 
 NEXTU
 ; naming screen
@@ -3727,8 +3734,6 @@ wStatsScreenFrontpicTileCount:: db
 
 SECTION "Text Pool RAM", WRAMX, BANK[5], ALIGN[4]
 
-wTextPoolFirst:: db
-wTextPoolCount:: db
 wTextPoolPx:: db
 wTextPoolOpen:: db
 wTextPoolCell:: dw
@@ -3753,6 +3758,12 @@ wTextPoolFixed:: db
 wTextPoolShadow:: ds SCREEN_WIDTH * SCREEN_HEIGHT
 	ds ALIGN[4] ; HDMA sources must be 16-byte aligned
 wTextPoolStage:: ds 16 tiles
+
+SECTION "Text Pool Screen Attributes", WRAMX, BANK[5]
+wTextPoolScreenAttrs:: ds SCREEN_WIDTH * SCREEN_HEIGHT
+
+SECTION "Text Pool Screen Backup", WRAMX, BANK[2], ALIGN[4]
+wTextPoolScreenBackup:: ds 96 tiles
 
 SECTION "Stack RAM", WRAMX
 

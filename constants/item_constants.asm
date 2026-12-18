@@ -65,22 +65,22 @@
 	const EXP_SHARE    ; 39
 	const OLD_ROD      ; 3a
 	const GOOD_ROD     ; 3b
-	const SILVER_LEAF  ; 3c
+	const TRICK_BERRY  ; 3c
 	const SUPER_ROD    ; 3d
 	const PP_UP        ; 3e
 	const ETHER        ; 3f
 	const MAX_ETHER    ; 40
 	const ELIXER       ; 41
-	const RED_SCALE    ; 42
-	const SECRETPOTION ; 43
-	const S_S_TICKET   ; 44
-	const MYSTERY_EGG  ; 45
+	const TANGY_BERRY    ; 42
+	const HOLLOW_BERRY ; 43
+	const SALTY_BERRY   ; 44
+	const SCARY_BERRY  ; 45
 	const CLEAR_BELL   ; 46
-	const SILVER_WING  ; 47
+	const SPIKY_BERRY  ; 47
 	const MOOMOO_MILK  ; 48
 	const QUICK_CLAW   ; 49
 	const PSNCUREBERRY ; 4a
-	const GOLD_LEAF    ; 4b
+	const BLOOD_BERRY    ; 4b
 	const SOFT_SAND    ; 4c
 	const SHARP_BEAK   ; 4d
 	const PRZCUREBERRY ; 4e
@@ -90,28 +90,28 @@
 	const KINGS_ROCK   ; 52
 	const BITTER_BERRY ; 53
 	const MINT_BERRY   ; 54
-	const RED_APRICORN ; 55
+	const CHEWY_BERRY ; 55
 	const TINYMUSHROOM ; 56
 	const BIG_MUSHROOM ; 57
 	const SILVERPOWDER ; 58
-	const BLU_APRICORN ; 59
+	const CRUNCHY_BERRY ; 59
 	const CANDY_BAG    ; 5a
 	const AMULET_COIN  ; 5b
-	const YLW_APRICORN ; 5c
+	const PINK_RIBBON  ; 5c
 	const GRN_APRICORN ; 5d
 	const CLEANSE_TAG  ; 5e
 	const MYSTIC_WATER ; 5f
 	const TWISTEDSPOON ; 60
-	const WHT_APRICORN ; 61
+	const IRON_BALL ; 61
 	const BLACKBELT_I  ; 62
-	const BLK_APRICORN ; 63
+	const JUICY_BERRY ; 63
 	const RESCUE_BALL  ; 64
-	const PNK_APRICORN ; 65
+	const PLUMP_BERRY ; 65
 	const BLACKGLASSES ; 66
-	const SLOWPOKETAIL ; 67
-	const PINK_BOW     ; 68
+	const BIG_ROOT ; 67
+	const SILK_SCARF   ; 68
 	const STICK        ; 69
-	const SMOKE_BALL   ; 6a
+	const SAFETY_GOGGLES   ; 6a
 	const NEVERMELTICE ; 6b
 	const MAGNET       ; 6c
 	const MIRACLEBERRY ; 6d
@@ -119,7 +119,7 @@
 	const BIG_PEARL    ; 6f
 	const EVERSTONE    ; 70
 	const SPELL_TAG    ; 71
-	const BLUE_CARD    ; 74
+	const BINDING_BAND    ; 74
 	const MIRACLE_SEED ; 75
 	const THICK_CLUB   ; 76
 	const FOCUS_BAND   ; 77
@@ -130,15 +130,15 @@
 	const REVIVAL_HERB ; 7c
 	const HARD_STONE   ; 7d
 	const LUCKY_EGG    ; 7e
-	const CARD_KEY     ; 7f
-	const MACHINE_PART ; 80
-	const EGG_TICKET   ; 81
+	const BUBBLE_BERRY ; 7d
+	const POWER_BERRY ; 80
+	const STARCHY_BERRY ; 7f
 	const DAWN_BALL    ; 82
 	const STARDUST     ; 83
 	const STAR_PIECE   ; 84
-	const BASEMENT_KEY ; 85
-	const PASS         ; 86
-	const CAMPING_KIT  ; 87
+	const RAINBOW_BERRY ; 83
+	const THIN_BERRY    ; 84
+	const SPICY_BERRY   ; 85
 	const TIMER_BALL   ; 88
 	const SPEED_BALL   ; 89
 	const CHARCOAL     ; 8a
@@ -152,20 +152,20 @@
 	const LEFTOVERS    ; 92
 	const DREAM_BERRY  ; 93
 	const TEACHY_TV    ; 94
-	const LIGHT_CLAY   ; 95
+	const PRISM_BERRY   ; 95
 	const MYSTERYBERRY ; 96
 	const DRAGON_SCALE ; 97
 	const BERSERK_GENE ; 98
-	const ICY_ROCK     ; 99
-	const HEAT_ROCK    ; 9a
-	const SMOOTH_ROCK  ; 9b
+	const COLD_BERRY     ; 99
+	const HOT_BERRY    ; 9a
+	const SMOOTH_BERRY  ; 9b
 	const SACRED_ASH   ; 9c
 	const HEAVY_BALL   ; 9d
 	const EXPERT_BELT  ; 9e
 	const LEVEL_BALL   ; 9f
 	const LURE_BALL    ; a0
 	const FAST_BALL    ; a1
-	const DAMP_ROCK    ; a2
+	const WET_BERRY    ; a2
 	const LIGHT_BALL   ; a3
 	const FRIEND_BALL  ; a4
 	const MOON_BALL    ; a5
@@ -181,14 +181,14 @@
 	const SQUIRTBOTTLE ; af
 	const BLACK_SLUDGE ; b0
 	const PARK_BALL    ; b1
-	const RAINBOW_WING ; b2
+	const SOUR_BERRY ; b2
 	const ROCKY_HELMET ; b3
-	const BRICK_PIECE  ; b4
-	const FOCUS_SASH   ; b5
+	const BALLOON_BERRY  ; b4
+	const SERENE_BERRY   ; b5
 	const LIFE_ORB     ; b6
 	const METRONOME_I  ; b7
 	const LOADED_DICE  ; b8
-	const WHITE_HERB   ; b9
+	const SHRIVELED_BERRY   ; b9
 	const MUSCLE_BAND  ; ba
 	const SHELL_BELL   ; bb
 	const WISE_GLASSES ; bc

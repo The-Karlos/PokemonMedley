@@ -20,7 +20,10 @@ SetMenuMonIconColor:
 
 	ld a, [wTempIconSpecies]
 	ld [wCurPartySpecies], a
-	call GetMenuMonIconPalette
+	call GetBattleIconPalette
+	ld a, PAL_SINGLE_MON_ICON
+	call SetBattleIconOBPalette
+	ld a, PAL_SINGLE_MON_ICON
 	ld hl, wShadowOAMSprite00Attributes
 	jr _ApplyMenuMonIconColor
 
@@ -32,8 +35,12 @@ SetMenuMonIconColor_NoShiny:
 
 	ld a, [wTempIconSpecies]
 	ld [wCurPartySpecies], a
-	and a
-	call GetMenuMonIconPalette_PredeterminedShininess
+	ld c, a
+	ld b, 0
+	call GetMonPalInBCDE
+	ld a, PAL_SINGLE_MON_ICON
+	call SetBattleIconOBPalette
+	ld a, PAL_SINGLE_MON_ICON
 	ld hl, wShadowOAMSprite00Attributes
 	jr _ApplyMenuMonIconColor
 
@@ -60,15 +67,18 @@ LoadPartyMenuMonIconColors:
 	ld [wCurPartySpecies], a
 	ld a, MON_DVS
 	call GetPartyParamLocation
-	call GetMenuMonIconPalette
+	call GetBattleIconPalette
+	ld a, [wCurPartyMon]
+	inc a
+	call SetBattleIconOBPalette
 	ld hl, wShadowOAMSprite00Attributes
-	push af
 	ld a, [wCurPartyMon]
 	swap a
 	ld d, 0
 	ld e, a
 	add hl, de
-	pop af
+	ld a, [wCurPartyMon]
+	inc a
 
 	ld de, 4
 	ld [hl], a ; top left
@@ -110,39 +120,116 @@ GetMonPalInBCDE:
 ; Input: c = species, b = shininess (1=true, 0=false)
 	ld a, c
 	call GetPokemonIndexFromID
-	dec hl
-	ld d, h
-	ld e, l
-
-	ld hl, MonMenuIconPals
-
-	; This sets z if mon is shiny.
-	dec b
-	ld b, 0
+	add hl, hl
+	add hl, hl
+	add hl, hl
+	ld de, PokemonPalettes
 	add hl, de
-	ld a, [hl]
-	jr z, .shiny
-	swap a
-.shiny
-	and $f
-
-	; Now we have the target color. Get the palette (+ 2 to avoid white).
-	ld hl, PartyMenuOBPals + 2
-	ld bc, 1 palettes
-	call AddNTimes
+	ld a, b
+	and a
+	jr z, .normal
+	ld de, 4
+	add hl, de
+.normal
 
 	push hl
-	ld a, BANK(PartyMenuOBPals)
+	ld a, BANK(PokemonPalettes)
 	call GetFarWord
 	ld b, h
 	ld c, l
 	pop hl
 	inc hl
 	inc hl
-	ld a, BANK(PartyMenuOBPals)
+	ld a, BANK(PokemonPalettes)
 	call GetFarWord
 	ld d, h
 	ld e, l
+	ret
+
+GetBattleIconPalette:
+; hl = DVs, wCurPartySpecies = species; returns the middle colors in bc/de.
+	ld c, l
+	ld b, h
+	farcall CheckShininess
+	ld a, [wCurPartySpecies]
+	ld c, a
+	ld b, 0
+	jr nc, .normal
+	inc b
+.normal
+	jp GetMonPalInBCDE
+
+SetBattleIconOBPalette:
+; a = object palette number, bc/de = middle colors.
+	push hl
+	push bc
+	push de
+	push de
+	push bc
+	add a
+	add a
+	add a
+	ld l, a
+	ld h, 0
+	ld de, wOBPals1 + 2
+	add hl, de
+	pop bc
+	pop de
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wOBPals1)
+	ldh [rSVBK], a
+	call .write_colors
+	push bc
+	ld bc, wOBPals2 - wOBPals1 - 4
+	add hl, bc
+	pop bc
+	call .write_colors
+	pop af
+	ldh [rSVBK], a
+	ld a, TRUE
+	ldh [hCGBPalUpdate], a
+	pop de
+	pop bc
+	pop hl
+	ret
+
+.write_colors
+	ld [hl], c
+	inc hl
+	ld [hl], b
+	inc hl
+	ld [hl], e
+	inc hl
+	ld [hl], d
+	inc hl
+	xor a
+	ld [hli], a
+	ld [hld], a
+	ret
+
+RefreshPartyMenuIconColors:
+	ld a, [wCurPartyMon]
+	push af
+	ld a, [wCurPartySpecies]
+	push af
+	ld a, [wCurIconMonHasItemOrMail]
+	push af
+	ld a, [wPartyCount]
+	ld c, a
+	and a
+	jr z, .done
+.loop
+	call LoadPartyMenuMonIconColors
+	dec c
+	jr nz, .loop
+.done
+	pop af
+	ld [wCurIconMonHasItemOrMail], a
+	pop af
+	ld [wCurPartySpecies], a
+	pop af
+	ld [wCurPartyMon], a
 	ret
 
 GetMenuMonIconPalette:
@@ -461,10 +548,6 @@ GetIconGFX:
 	add 10
 	ld [wCurIconTile], a
 	ret
-
-HeldItemIcons:
-INCBIN "gfx/stats/mail.2bpp"
-INCBIN "gfx/stats/item.2bpp"
 
 GetIcon_de:
 ; Load icon graphics into VRAM starting from tile de.

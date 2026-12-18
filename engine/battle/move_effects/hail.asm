@@ -15,7 +15,7 @@ BattleCommand_Hail:
 	ld hl, wEnemyMonItem
 .got_item
 	ld a, [hl]
-	cp ICY_ROCK
+	cp COLD_BERRY
 	ld a, 5
 	jr nz, .no_rock
 ; Icy Rock sets Hail to 8 turns
@@ -26,7 +26,9 @@ BattleCommand_Hail:
 	ld [wWeatherCount], a
 	call AnimateCurrentMove
 	ld hl, ItStartedToHailText
-	jp StdBattleTextbox
+	call StdBattleTextbox
+	ld a, COLD_BERRY
+	jp UseUserBerryIfHeld
 
 .failed
 	call AnimateFailedMove

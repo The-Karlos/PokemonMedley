@@ -253,6 +253,10 @@ AnimationIdlePointers:
 	dw HoundoomAnimationIdle
 	dw SneaselAnimationIdle
 	dw WeavileAnimationIdle
+	dw RaltsAnimationIdle
+	dw KirliaAnimationIdle
+	dw GardevoirAnimationIdle
+	dw GalladeAnimationIdle
 	dw AbsolAnimationIdle
 	dw GastlyAnimationIdle
 	dw HaunterAnimationIdle

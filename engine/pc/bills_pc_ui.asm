@@ -224,14 +224,10 @@ UseBillsPC:
 	ld [hli], a
 	ld [hl], a
 
-	; Item name is in vbk1
-	hlcoord 10, 2, wAttrmap ; Cursor's item
+	; Mon's item name is in vbk1
+	hlcoord 10, 3, wAttrmap
 	ld bc, 10
 	ld a, VRAM_BANK_1
-	push bc
-	call ByteFill
-	pop bc
-	hlcoord 10, 3, wAttrmap ; Mon's item
 	call ByteFill
 
 	; Storage box
@@ -344,7 +340,7 @@ UseBillsPC:
 	db $33, $32, $33 ; bottom
 .BoxAttr:
 	db 1, 1, 1 | X_FLIP ; top
-	db 1, 2 | VRAM_BANK_1, 1 | X_FLIP ; middle
+	db 1, 2, 1 | X_FLIP ; middle
 	db 1 | Y_FLIP, 1 | Y_FLIP, 1 | X_FLIP | Y_FLIP ; bottom
 
 .SpecialRow:
@@ -954,27 +950,32 @@ _GetCursorMon:
 
 	; Check if cursor is currently hovering over a mon.
 	call BillsPC_GetCursorSlot
-	jr c, .clear
+	jr c, .clear_and_sync
 	ld a, c
 	inc a
 	or b
-	jr z, .clear
+	jr z, .clear_and_sync
 
 	call GetStorageBoxMon
 	jr nz, .not_clear
 	ld a, -1
 	ld [wShadowOAMSprite30], a
 	; fallthrough
+.clear_and_sync
+	call .clear
+	push af
+	hlcoord 0, 0, wAttrmap
+	lb bc, 7, 7
+	ld a, 2
+	call FillBoxWithByte
+	ld b, 0
+	call SafeCopyTilemapAtOnce
+	pop af
+	ret
+
 .clear
 	; Clear existing data
-
-	; Clear nickname+species+icon. Leave 3rd row (held item) alone.
-	hlcoord 7, 0
-	lb bc, 2, 13
-	call ClearBox
-	hlcoord 7, 3
-	lb bc, 1, 13
-	call ClearBox
+	call .clear_text
 
 	; Clear pokepic + level/gender
 	hlcoord 0, 0
@@ -994,7 +995,28 @@ _GetCursorMon:
 	or 1
 	ret
 
+.clear_text
+	; Leave the cursor's held item row alone.
+	hlcoord 7, 0
+	lb bc, 2, 13
+	call ClearBox
+	hlcoord 7, 3
+	lb bc, 1, 13
+	call ClearBox
+	hlcoord 10, 3, wAttrmap
+	ld bc, 10
+	xor a
+	jp ByteFill
+
 .not_clear
+	; Clear the old text before its tiles are reused.
+	call .clear_text
+	call BillsPC_SetBoxArrows
+	ld b, 0
+	call SafeCopyTilemapAtOnce
+	ldh a, [hBGMapMode]
+	push af
+
 	; Prepare frontpic. Split into decompression + loading to make sure we
 	; refresh the pokepic and the palette in a single frame (decompression
 	; is unpredictable, but bpp copy can be relied upon).
@@ -1028,6 +1050,8 @@ _GetCursorMon:
 	cp $13
 	jr nc, .delay_loop
 
+	xor a
+	ldh [hBGMapMode], a
 	ld a, [wAttrmap]
 	and VRAM_BANK_1
 	pop hl
@@ -1081,6 +1105,7 @@ _GetCursorMon:
 	xor a
 	ldh [rVBK], a
 
+	call .clear
 	pop af
 	ld a, 2
 	jr nz, .got_new_tile_bank
@@ -1089,24 +1114,6 @@ _GetCursorMon:
 	hlcoord 0, 0, wAttrmap
 	lb bc, 7, 7
 	call FillBoxWithByte
-
-	; Colors
-	ld bc, wBufferMonDVs
-	ld a, [wBufferMonAltSpecies]
-	newfarcall GetMonNormalOrShinyPalettePointer
-	ld de, wBillsPC_PokepicPal
-	push de
-	ld b, 4
-.loop
-	ld a, BANK(PokemonPalettes)
-	call GetFarByte
-	inc hl
-	ld [de], a
-	inc de
-	dec b
-	jr nz, .loop
-
-	pop hl
 
 	; Show or hide item icon
 	ld hl, wShadowOAMSprite30
@@ -1122,12 +1129,6 @@ _GetCursorMon:
 	ld [hl], VRAM_BANK_1
 .item_icon_done
 
-	ld b, 0
-	call SafeCopyTilemapAtOnce
-
-	; Clear text
-	call .clear
-
 	; Poképic tilemap
 	hlcoord 0, 0
 	newfarcall PlaceFrontpicAtHL
@@ -1141,8 +1142,7 @@ _GetCursorMon:
 	ld a, [wBufferMonAltSpecies]
 	cp EGG
 	jr nz, .not_egg
-	or 1
-	ret
+	jr .finish_panel
 
 .not_egg
 	; Species name
@@ -1196,6 +1196,14 @@ _GetCursorMon:
 .did_pokerus
 
 	; Item
+	hlcoord 10, 2, wAttrmap
+	ld bc, 10
+	ld a, VRAM_BANK_1
+	call ByteFill
+	hlcoord 10, 3, wAttrmap
+	ld bc, 10
+	ld a, VRAM_BANK_1
+	call ByteFill
 	ld c, 2
 	hlcoord 10, 3
 	ld a, $31
@@ -1209,6 +1217,24 @@ _GetCursorMon:
 	hlcoord 10, 2
 	dec c
 	jr nz, .item_loop_begin
+.finish_panel
+	ld bc, wBufferMonDVs
+	ld a, [wBufferMonAltSpecies]
+	newfarcall GetMonNormalOrShinyPalettePointer
+	ld de, wBillsPC_PokepicPal
+	ld b, 4
+.palette_loop
+	ld a, BANK(PokemonPalettes)
+	call GetFarByte
+	inc hl
+	ld [de], a
+	inc de
+	dec b
+	jr nz, .palette_loop
+	ld b, 0
+	call SafeCopyTilemapAtOnce
+	pop af
+	ldh [hBGMapMode], a
 .ret_nz
 	or 1
 	ret
@@ -1243,7 +1269,7 @@ ManageBoxes:
 	rrca
 	jr c, .pressed_a
 	rrca
-	jr c, .pressed_b
+	jp c, .pressed_b
 	rrca
 	jp c, .pressed_select
 	rrca
@@ -1322,6 +1348,9 @@ ManageBoxes:
 .got_menu
 	ld b, 1
 	call BillsPC_Menu
+	call BillsPC_PrintBoxName
+	ld b, 0
+	call SafeCopyTilemapAtOnce
 	jp .loop
 
 .pressed_b

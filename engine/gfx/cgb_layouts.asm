@@ -112,7 +112,6 @@ _CGB_BattleColors:
 	call LoadPalette_White_Col1_Col2_Black ; PAL_BATTLE_OB_PLAYER
 	ld a, SCGB_BATTLE_COLORS
 	ld [wDefaultSGBLayout], a
-	call ApplyPals
 _CGB_FinishBattleScreenLayout:
 	call InitPartyMenuBGPal7
 	hlcoord 0, 0, wAttrmap
@@ -148,6 +147,8 @@ _CGB_FinishBattleScreenLayout:
 	ld bc, 6 palettes
 	ld a, BANK(wOBPals1)
 	call FarCopyWRAM
+	newfarcall ApplyBattleStatusBadges
+	call ApplyPals
 	call ApplyAttrmap
 	ret
 
@@ -572,6 +573,8 @@ _CGB_PartyMenu:
 	call InitPartyMenuBGPal0
 	call InitPartyMenuBGPal7
 	call InitPartyMenuOBPals
+	newfarcall SetPartyStatusBadgePals
+	farcall RefreshPartyMenuIconColors
 	call ApplyAttrmap
 	ret
 
@@ -820,10 +823,6 @@ _CGB_PackPals:
 	lb bc, 2, 2
 	ld a, 6
 	call FillBoxCGB
-	call ApplyAttrmap
-	call ApplyPals
-	ld a, TRUE
-	ldh [hCGBPalUpdate], a
 	ret
 
 .ChrisPackPals:

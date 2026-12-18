@@ -8,19 +8,47 @@ _InitScrollingMenu::
 	call ScrollingMenu_InitFlags
 	call ScrollingMenu_ValidateSwitchItem
 	call ScrollingMenu_InitDisplay
-	call ApplyTilemap
+	call CGBOnly_CopyTilemapAtOnce
 	xor a
 	ldh [hBGMapMode], a
 	ret
 
 _ScrollingMenu::
 .loop
+	ld a, [wMenuScrollPosition]
+	push af
 	call ScrollingMenuJoyAction
 	jp c, .exit
-	call z, .zero
+	jr nz, .unchanged
+	pop af
+	ld hl, wMenuScrollPosition
+	cp [hl]
+	jr z, .selection
+	ldh a, [hCGB]
+	and a
+	jr z, .hide_page
+	ld a, [wMenuData_ScrollingMenuItemFormat]
+	and SCROLLINGMENU_KEEP_PAGE
+	jr z, .hide_page
+	newfarcall TextPoolFreezePage
+	jr .redraw_page
+.hide_page
+	call ClearBGPalettes
+.redraw_page
+	call .zero
+	jr .loop
+
+.selection
+	call ScrollingMenu_UpdateSelection
+	call .commit
+	jr .loop
+
+.unchanged
+	pop bc
 	jr .loop
 
 .exit
+	pop bc
 	call MenuClickSound
 	ld [wMenuJoypad], a
 	ld a, 0
@@ -29,25 +57,35 @@ _ScrollingMenu::
 
 .zero
 	call ScrollingMenu_InitDisplay
-	ld a, 1
-	ldh [hBGMapMode], a
-	ld c, 3
-	call DelayFrames
+.commit
+	call CGBOnly_CopyTilemapAtOnce
+	call ScrollingMenuUpdatePalettes
 	xor a
 	ldh [hBGMapMode], a
 	ret
 
 ScrollingMenu_InitDisplay:
+	ld a, 1
+	jr ScrollingMenu_DrawDisplay
+
+ScrollingMenu_UpdateSelection:
+	xor a
+
+ScrollingMenu_DrawDisplay:
+	push af
 	xor a
 	ldh [hBGMapMode], a
 	ld hl, wOptions
-	ld a, [hl]
-	push af
+	ld b, [hl]
 	set NO_TEXT_SCROLL, [hl]
-	call ScrollingMenu_UpdateDisplay
+	pop af
+	push bc
+	and a
+	call nz, ScrollingMenu_UpdateDisplay
 	call ScrollingMenu_PlaceCursor
 	call ScrollingMenu_CheckCallFunction3
-	pop af
+	pop bc
+	ld a, b
 	ld [wOptions], a
 	ret
 
@@ -498,6 +536,7 @@ ScrollingMenu_GetListItemCoordAndFunctionArgs:
 	ld l, a
 	inc hl ; items
 	ld a, [wMenuData_ScrollingMenuItemFormat]
+	and ~SCROLLINGMENU_KEEP_PAGE
 	cp SCROLLINGMENU_ITEMS_NORMAL
 	jr z, .got_spacing
 	cp SCROLLINGMENU_ITEMS_QUANTITY

@@ -28,6 +28,16 @@ INCLUDE "maps/CraggyBeach.asm"
 INCLUDE "maps/FirstGymBeach.asm"
 INCLUDE "maps/EdwardsHouse.asm"
 
+SECTION "Gym Test Map Scripts", ROMX
+
+INCLUDE "maps/GymHouseTester.asm"
+INCLUDE "maps/GymTest3.asm"
+INCLUDE "maps/GymTest4.asm"
+INCLUDE "maps/GymTest5.asm"
+INCLUDE "maps/GymTest6.asm"
+INCLUDE "maps/GymTest7.asm"
+INCLUDE "maps/GymTest8.asm"
+
 SECTION "Map Scripts 4", ROMX
 
 INCLUDE "maps/PlayersHouse1F.asm"

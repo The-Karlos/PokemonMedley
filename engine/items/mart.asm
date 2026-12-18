@@ -43,7 +43,6 @@ HerbShop:
 	ret
 
 MartHouse:
-	call FarReadMart
 	call LoadStandardMenuHeader
 	ld hl, MartHouseIntroText
 	call MartTextbox
@@ -456,7 +455,8 @@ BuyMenuLoop:
 	ld [wMenuCursorPosition], a
 	ld a, [wMenuScrollPositionBackup]
 	ld [wMenuScrollPosition], a
-	call ScrollingMenu
+	call PrepareBuyMenuData
+	call ScrollingMenuFromRAM
 	ld a, [wMenuScrollPosition]
 	ld [wMenuScrollPositionBackup], a
 	ld a, [wMenuCursorY]
@@ -481,12 +481,16 @@ BuyMenuLoop:
 	ld hl, wNumItems
 	call ReceiveItem
 	jr nc, .insufficient_bag_space
+	ld a, [wMartType]
+	cp MARTTYPE_BARGAIN
+	jr nz, .paid
 	ld a, [wMartItemID]
 	ld e, a
 	ld d, 0
 	ld b, SET_FLAG
 	ld hl, wBargainShopFlags
 	call FlagAction
+.paid
 	call PlayTransactionSound
 	ld de, wMoney
 	ld bc, hMoneyTemp
@@ -611,6 +615,20 @@ MartFinalPriceText:
 	text_far _MartFinalPriceText
 	text_end
 
+PrepareBuyMenuData:
+	call CopyMenuData
+	ld a, [wMartType]
+	cp MARTTYPE_HOUSE
+	ret nz
+; The test mart is too large for the standard item and price buffers.
+	ld a, [wMartPointerBank]
+	ld [wMenuData_ItemsPointerBank], a
+	ld a, [wMartPointer]
+	ld [wMenuData_ItemsPointerAddr], a
+	ld a, [wMartPointer + 1]
+	ld [wMenuData_ItemsPointerAddr + 1], a
+	ret
+
 MenuHeader_Buy:
 	db MENU_BACKUP_TILES ; flags
 	menu_coords 1, 3, SCREEN_WIDTH - 1, TEXTBOX_Y - 1
@@ -627,6 +645,18 @@ MenuHeader_Buy:
 	dba UpdateItemDescription
 
 .PrintBCDPrices:
+	ld a, [wMartType]
+	cp MARTTYPE_HOUSE
+	jr nz, .cached_price
+	push de
+	ld a, [wMenuSelection]
+	ld hl, wMartItem1BCD
+	call GetMartItemPrice
+	pop de
+	ld hl, wMartItem1BCD
+	jr .print_price
+
+.cached_price
 	ld a, [wScrollingMenuCursorPosition]
 	ld c, a
 	ld b, 0
@@ -634,6 +664,7 @@ MenuHeader_Buy:
 	add hl, bc
 	add hl, bc
 	add hl, bc
+.print_price
 	push de
 	ld d, h
 	ld e, l

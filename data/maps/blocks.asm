@@ -86,6 +86,27 @@ TestHouse_Blocks:
 TestHouseTrainers_Blocks:
 	INCBIN "maps/TestHouseTrainers.ablk"
 
+GymHouseTester_Blocks:
+	INCBIN "maps/GymHouseTester.ablk"
+
+GymTest3_Blocks:
+	INCBIN "maps/GymTest3.ablk"
+
+GymTest4_Blocks:
+	INCBIN "maps/GymTest4.ablk"
+
+GymTest5_Blocks:
+	INCBIN "maps/GymTest5.ablk"
+
+GymTest6_Blocks:
+	INCBIN "maps/GymTest6.ablk"
+
+GymTest7_Blocks:
+	INCBIN "maps/GymTest7.ablk"
+
+GymTest8_Blocks:
+	INCBIN "maps/GymTest8.ablk"
+
 HeraldPokecenter_Blocks:
 	INCBIN "maps/Pokecenter1F.ablk"
 

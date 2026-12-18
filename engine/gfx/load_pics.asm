@@ -337,6 +337,13 @@ GetMonBackpic:
 	ret
 
 GetTrainerPic:
+	ld a, [wBattleType]
+	cp BATTLETYPE_MIRROR
+	jr nz, .normal
+	ld h, d
+	ld l, e
+	newfarjp GetPlayerFrontpic
+.normal
 	ld a, [wTrainerClass]
 	and a
 	ret z

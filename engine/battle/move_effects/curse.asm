@@ -65,6 +65,8 @@ BattleCommand_Curse:
 	call GetBattleVarAddr
 	bit SUBSTATUS_CURSE, [hl]
 	jr nz, .failed
+	newfarcall BlockStarchyCondition
+	ret c
 
 	set SUBSTATUS_CURSE, [hl]
 	call AnimateCurrentMove

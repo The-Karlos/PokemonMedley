@@ -254,6 +254,10 @@ FirstEvoStages::
 	dw HOUNDOUR
 	dw SNEASEL
 	dw SNEASEL
+	dw RALTS
+	dw RALTS
+	dw RALTS
+	dw RALTS
 	dw ABSOL
 	dw GASTLY
 	dw GASTLY

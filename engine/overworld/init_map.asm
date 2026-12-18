@@ -58,6 +58,9 @@ ReanchorBGMap_NoOAMUpdate::
 	ret
 
 LoadFonts_NoOAMUpdate::
+	ld a, SCREEN_HEIGHT_PX
+	ldh [hWY], a
+LoadFonts_KeepWindow::
 	ldh a, [hOAMUpdate]
 	push af
 	ld a, $1
@@ -71,8 +74,6 @@ LoadFonts_NoOAMUpdate::
 
 .LoadGFX:
 	call LoadFontsExtra
-	ld a, $90
-	ldh [hWY], a
 	call SafeUpdateSprites
 	call LoadStandardFont
 	ret

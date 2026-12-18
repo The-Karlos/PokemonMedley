@@ -7,6 +7,11 @@ ReadTrainerParty:
 	and a
 	ret nz
 
+	ld a, [wBattleType]
+	cp BATTLETYPE_MIRROR
+	jr nz, .normal
+	newfarjp ReadMirrorTrainerParty
+.normal
 	ld hl, wOTPartyCount
 	xor a
 	ld [hli], a
@@ -210,6 +215,11 @@ ComputeTrainerReward:
 	ret
 
 Battle_GetTrainerName::
+	ld a, [wBattleType]
+	cp BATTLETYPE_MIRROR
+	jr nz, .normal
+	newfarjp CopyMirrorTrainerName
+.normal
 	ld a, [wInBattleTowerBattle]
 	bit IN_BATTLE_TOWER_BATTLE_F, a
 	ld hl, wOTPlayerName
@@ -296,3 +306,108 @@ GetNextTrainerDataByte:
 	ret
 
 INCLUDE "data/trainers/party_pointers.asm"
+
+PUSHS
+SECTION "Mirror Trainer Party", ROMX
+
+ReadMirrorTrainerParty:
+	ld hl, wOTPartyMons
+	ld bc, wOTPartyDataEnd - wOTPartyMons
+	xor a
+	call ByteFill
+	ld [wOTPartyCount], a
+	ld [wEnemyTrainerItem1], a
+	ld [wEnemyTrainerItem2], a
+	ld [wEnemyTrainerBaseReward], a
+	ld hl, wBattleReward
+	ld bc, 3
+	call ByteFill
+	ld hl, wOTPartySpecies
+	ld bc, PARTY_LENGTH + 1
+	dec a
+	call ByteFill
+	ld hl, wPlayerName
+	ld de, wOTPlayerName
+	ld bc, NAME_LENGTH
+	call CopyBytes
+	ld hl, wPlayerID
+	ld de, wOTPlayerID
+	ld bc, 2
+	call CopyBytes
+	ld a, TRAINERTYPE_ITEM_MOVES
+	ld [wOtherTrainerType], a
+	ld c, 0
+.Loop:
+	ld a, [wPartyCount]
+	cp c
+	ret z
+	ld b, 0
+	ld hl, wPartySpecies
+	add hl, bc
+	ld a, [hl]
+; Eggs cannot battle; keep the order of the battle-ready members.
+	cp EGG
+	jr z, .Next
+	ld hl, wOTPartyCount
+	inc [hl]
+	ld e, [hl]
+	ld d, 0
+	add hl, de
+	ld [hl], a
+	push bc
+	ld a, e
+	dec a
+	ld hl, wPartyMons
+	ld de, wOTPartyMons
+	ld b, PARTYMON_STRUCT_LENGTH
+	call CopyMirrorPartyField
+	pop bc
+	push bc
+	ld a, [wOTPartyCount]
+	dec a
+	ld hl, wPartyMonOTs
+	ld de, wOTPartyMonOTs
+	ld b, NAME_LENGTH
+	call CopyMirrorPartyField
+	pop bc
+	push bc
+	ld a, [wOTPartyCount]
+	dec a
+	ld hl, wPartyMonNicknames
+	ld de, wOTPartyMonNicknames
+	ld b, MON_NAME_LENGTH
+	call CopyMirrorPartyField
+	pop bc
+.Next:
+	inc c
+	jr .Loop
+
+CopyMirrorPartyField:
+; a = destination slot, c = source slot, b = field length.
+	push hl
+	ld h, d
+	ld l, e
+	push bc
+	ld c, b
+	ld b, 0
+	call AddNTimes
+	ld d, h
+	ld e, l
+	pop bc
+	pop hl
+	ld a, c
+	ld c, b
+	ld b, 0
+	call AddNTimes
+	jp CopyBytes
+
+CopyMirrorTrainerName:
+	ld hl, wPlayerName
+	ld de, wStringBuffer1
+	push de
+	ld bc, NAME_LENGTH
+	call CopyBytes
+	pop de
+	ret
+
+POPS

@@ -273,6 +273,10 @@
 	const HOUNDOOM
 	const SNEASEL
 	const WEAVILE
+	const RALTS
+	const KIRLIA
+	const GARDEVOIR
+	const GALLADE
 	const ABSOL
 	const GASTLY
 	const HAUNTER

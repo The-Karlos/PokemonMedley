@@ -9,34 +9,109 @@ _SwitchPartyMons:
 	cp b
 	jr z, .skip
 	call .SwapMonAndMail
-	ld a, [wSwitchMonFrom]
-	call .ClearSprite
-	ld a, [wSwitchMonTo]
-	call .ClearSprite
+	call .SwapDisplay
+	ld de, SFX_SWITCH_POKEMON
+	call WaitPlaySFX
 .skip
 	ret
 
-.ClearSprite:
-	push af
-	hlcoord 0, 1
+.SwapDisplay:
+	hlcoord 3, 1
 	ld bc, 2 * SCREEN_WIDTH
+	ld a, [wSwitchMonFrom]
 	call AddNTimes
+	push hl
+	hlcoord 3, 1
+	ld a, [wSwitchMonTo]
+	call AddNTimes
+	ld d, h
+	ld e, l
+	pop hl
+	ld b, 2
+.row
+	push bc
+	push hl
+	push de
+	ld b, SCREEN_WIDTH - 3
+	call .SwapBytes
+	pop de
+	pop hl
+	ld bc, SCREEN_WIDTH
+	add hl, bc
+	ld a, e
+	add c
+	ld e, a
+	jr nc, .next_row
+	inc d
+.next_row
+	pop bc
+	dec b
+	jr nz, .row
+; The two attribute rows follow the same coordinates.
+	hlcoord 3, 1, wAttrmap
 	ld bc, 2 * SCREEN_WIDTH
-	ld a, " "
-	call ByteFill
-	pop af
-	ld hl, wShadowOAMSprite00
-	ld bc, 4 * SPRITEOAMSTRUCT_LENGTH
+	ld a, [wSwitchMonFrom]
 	call AddNTimes
-	ld de, SPRITEOAMSTRUCT_LENGTH
-	ld c, 4
-.gfx_loop
-	ld [hl], OAM_YCOORD_HIDDEN
-	add hl, de
-	dec c
-	jr nz, .gfx_loop
-	ld de, SFX_SWITCH_POKEMON
-	call WaitPlaySFX
+	push hl
+	hlcoord 3, 1, wAttrmap
+	ld a, [wSwitchMonTo]
+	call AddNTimes
+	ld d, h
+	ld e, l
+	pop hl
+	ld b, 2
+.attr_row
+	push bc
+	push hl
+	push de
+	ld b, SCREEN_WIDTH - 3
+	call .SwapBytes
+	pop de
+	pop hl
+	ld bc, SCREEN_WIDTH
+	add hl, bc
+	ld a, e
+	add c
+	ld e, a
+	jr nc, .next_attr_row
+	inc d
+.next_attr_row
+	pop bc
+	dec b
+	jr nz, .attr_row
+; Keep each sprite's slot index and Y coordinate, but exchange its graphics
+; and animation state with the other Pokemon.
+	ld hl, wSpriteAnimationStructs
+	ld bc, SPRITEANIMSTRUCT_LENGTH
+	ld a, [wSwitchMonFrom]
+	call AddNTimes
+	push hl
+	ld hl, wSpriteAnimationStructs
+	ld a, [wSwitchMonTo]
+	call AddNTimes
+	ld d, h
+	ld e, l
+	pop hl
+	inc hl
+	inc de
+	ld b, SPRITEANIMSTRUCT_YCOORD - 1
+	call .SwapBytes
+	inc hl
+	inc de
+	ld b, SPRITEANIMSTRUCT_LENGTH - SPRITEANIMSTRUCT_YCOORD - 1
+	call .SwapBytes
+	ret
+
+.SwapBytes:
+	ld a, [de]
+	ld c, a
+	ld a, [hl]
+	ld [de], a
+	ld [hl], c
+	inc hl
+	inc de
+	dec b
+	jr nz, .SwapBytes
 	ret
 
 .SwapMonAndMail:

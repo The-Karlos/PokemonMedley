@@ -1,10 +1,10 @@
 ; Trainer data structure:
 ; - db "NAME@", TRAINERTYPE_* constant
 ; - 1 to 6 Pokémon:
-;    * for TRAINERTYPE_NORMAL:     db level, species
-;    * for TRAINERTYPE_MOVES:      db level, species, 4 moves
-;    * for TRAINERTYPE_ITEM:       db level, species, item
-;    * for TRAINERTYPE_ITEM_MOVES: db level, species, item, 4 moves
+;    * for TRAINERTYPE_NORMAL:     db level; dw species
+;    * for TRAINERTYPE_MOVES:      db level; dw species, 4 moves
+;    * for TRAINERTYPE_ITEM:       db level; dw species; db item
+;    * for TRAINERTYPE_ITEM_MOVES: db level; dw species; db item; dw 4 moves
 ; - db -1 ; end
 
 SECTION "Enemy Trainer Parties 1", ROMX
@@ -47,101 +47,164 @@ KenjiGroup:
 
 	end_list_items
 
-BugsyGroup:
-	next_list_item ; BUGSY (1)
-	db "BUGSY@", TRAINERTYPE_MOVES
-	db 14
-	dw METAPOD
-	dw TACKLE, STRING_SHOT, HARDEN, NO_MOVE
-	db 14
-	dw PIDGEY
-	dw POISON_STING, STRING_SHOT, HARDEN, NO_MOVE
-	db 16
-	dw SCYTHER
-	dw QUICK_ATTACK, LEER, FURY_CUTTER, NO_MOVE
-	db -1 ; end
-
-	end_list_items
-
-MortyGroup:
-	next_list_item ; MORTY (1)
-	db "MORTY@", TRAINERTYPE_MOVES
-	db 21
-	dw GASTLY
-	dw LICK, POUND, MEAN_LOOK, CURSE
-	db 21
-	dw HAUNTER
-	dw HYPNOSIS, POUND, CURSE, NIGHT_SHADE
-	db 25
-	dw GENGAR
-	dw HYPNOSIS, SHADOW_BALL, MEAN_LOOK, DREAM_EATER
-	db 23
-	dw HAUNTER
-	dw POUND, MEAN_LOOK, POUND, NIGHT_SHADE
-	db -1 ; end
-
-	end_list_items
-
-PryceGroup:
-	next_list_item ; PRYCE (1)
-	db "PRYCE@", TRAINERTYPE_MOVES
+BonnieGroup:
+	next_list_item ; BONNIE (1)
+	db "BONNIE@", TRAINERTYPE_ITEM_MOVES
+	db 26
+	dw MUNCHLAX
+	db DREAM_BERRY
+	dw MEGA_PUNCH, YAWN, SLEEP_TALK, BITE
 	db 27
-	dw WOOPER
-	dw PIDGEY, ICY_WIND, AURORA_BEAM, REST
-	db 29
-	dw PIDGEY
-	dw HEADBUTT, ICY_WIND, AURORA_BEAM, REST
-	db 31
-	dw PILOSWINE
-	dw ICY_WIND, FURY_ATTACK, MIST, BLIZZARD
+	dw SUDOWOODO
+	db CHEWY_BERRY
+	dw ROCK_TOMB, FAINT_ATTACK, ROCK_SMASH, FLAIL
+	db 26
+	dw BUTTERFREE
+	db GOLD_BERRY
+	dw PSYBEAM, U_TURN, SLEEP_POWDER, CONFUSE_RAY
+	db 28
+	dw APPLETUN
+	db MINT_BERRY
+	dw DRAGONBREATH, MEGA_DRAIN, REST, YAWN
 	db -1 ; end
 
 	end_list_items
 
-JasmineGroup:
-	next_list_item ; JASMINE (1)
-	db "JASMINE@", TRAINERTYPE_MOVES
-	db 30
-	dw MAGNEMITE
-	dw THUNDERBOLT, SUPERSONIC, POUND, THUNDER_WAVE
-	db 30
-	dw MAGNEMITE
-	dw THUNDERBOLT, SUPERSONIC, POUND, THUNDER_WAVE
-	db 35
+JasonGroup:
+	next_list_item ; JASON (1)
+	db "JASON@", TRAINERTYPE_ITEM_MOVES
+	db 32
+	dw KOFFING
+	db HOT_BERRY
+	dw SLUDGE, FLAMETHROWER, SELFDESTRUCT, SUNNY_DAY
+	db 33
 	dw STEELIX
-	dw SCREECH, SUNNY_DAY, ROCK_THROW, IRON_TAIL
+	db METAL_COAT
+	dw SELFDESTRUCT, IRON_TAIL, BULLDOZE, FIRE_FANG
+	db 32
+	dw VILEPLUME
+	db GOLD_BERRY
+	dw LAVA_PLUME, SELFDESTRUCT, ROCK_TOMB, MORNING_SUN
+	db 35
+	dw TURTONATOR
+	db CHEWY_BERRY
+	dw DRAGONBREATH, LAVA_PLUME, SPIKY_SHIELD, WILL_O_WISP
 	db -1 ; end
 
 	end_list_items
 
-ChuckGroup:
-	next_list_item ; CHUCK (1)
-	db "CHUCK@", TRAINERTYPE_MOVES
-	db 27
-	dw EKANS
-	dw LEER, RAGE, KARATE_CHOP, FURY_SWIPES
-	db 30
-	dw PIDGEY
-	dw HYPNOSIS, POUND, SURF, DYNAMICPUNCH
+SotenGroup:
+	next_list_item ; SOTEN (1)
+	db "SOTEN@", TRAINERTYPE_ITEM_MOVES
+	db 52
+	dw NINETALES
+	db PLUMP_BERRY
+	dw ICE_BEAM, MOONBLAST, CALM_MIND, MOONLIGHT
+	db 54
+	dw MAROWAK
+	db THICK_CLUB
+	dw STONE_EDGE, BONEMERANG, IRON_TAIL, SUBSTITUTE
+	db 53
+	dw WOBBUFFET
+	db LEFTOVERS
+	dw WILL_O_WISP, DESTINY_BOND, PAIN_SPLIT, PROTECT
+	db 53
+	dw LUNATONE
+	db BALLOON_BERRY
+	dw ROCK_SLIDE, PSYCHIC_M, AURA_SPHERE, COSMIC_POWER
+	db 55
+	dw SLOWKING
+	db EXPERT_BELT
+	dw PSYSHOCK, SURF, ICE_BEAM, AURA_SPHERE
+	db 56
+	dw LUCARIO
+	db BLOOD_BERRY
+	dw AURA_SPHERE, BLAZE_KICK, IRON_TAIL, EXTREMESPEED
 	db -1 ; end
 
 	end_list_items
 
-ClairGroup:
-	next_list_item ; CLAIR (1)
-	db "CLAIR@", TRAINERTYPE_MOVES
-	db 37
-	dw DRAGONAIR
-	dw THUNDER_WAVE, SURF, POUND, DRAGONBREATH
-	db 37
-	dw DRAGONAIR
-	dw THUNDER_WAVE, THUNDERBOLT, POUND, DRAGONBREATH
-	db 37
-	dw DRAGONAIR
-	dw THUNDER_WAVE, ICE_BEAM, POUND, DRAGONBREATH
+CaraGroup:
+	next_list_item ; CARA (1)
+	db "CARA@", TRAINERTYPE_ITEM_MOVES
+	db 45
+	dw RAPIDASH
+	db CHOICE_BAND
+	dw BLAZE_KICK, HI_JUMP_KICK, IRON_TAIL, BOUNCE
+	db 45
+	dw TOGEKISS
+	db PINK_RIBBON
+	dw ANCIENTPOWER, DAZZLE_GLEAM, AIR_SLASH, ENCORE
+	db 46
+	dw ALTARIA
+	db CHEWY_BERRY
+	dw COTTON_GUARD, DRAGON_PULSE, THUNDERBOLT, THUNDER_WAVE
+	db 46
+	dw MILOTIC
+	db WKNESSPOLICY
+	dw REST,ICY_WIND, WATERFALL, DAZZLE_GLEAM
+	db 49
+	dw FROSMOTH
+	db SERENE_BERRY
+	dw QUIVER_DANCE, BUG_BUZZ, ICE_BEAM, DAZZLE_GLEAM
+	db -1 ; end
+
+	end_list_items
+
+TanamiGroup:
+	next_list_item ; TANAMI (1)
+	db "TANAMI@", TRAINERTYPE_ITEM_MOVES
 	db 40
-	dw KINGDRA
-	dw SMOKESCREEN, SURF, HYPER_BEAM, DRAGONBREATH
+	dw CLAYDOL
+	db PRISM_BERRY
+	dw EARTH_POWER, PSYSHOCK, LIGHT_SCREEN, REFLECT
+	db 40
+	dw CARACOSTA
+	db CRUNCHY_BERRY
+	dw CURSE, AQUA_JET, ROCK_SLIDE, EARTH_POWER
+	db 41
+	dw SPIRITOMB
+	db MIRACLEBERRY
+	dw DARK_PULSE, SHADOW_SNEAK, NASTY_PLOT, CHARGE_BEAM
+	db 42
+	dw KLEAVOR
+	db CHOICE_SCARF
+	dw U_TURN, AIR_SLASH, ROCK_SLIDE, ROCK_SMASH
+	db 43
+	dw DUDNSPARCE
+	db LEFTOVERS
+	dw GLARE, ROOST, DRILL_RUN, HEADBUTT
+	db -1 ; end
+
+	end_list_items
+
+MarkGroup:
+	next_list_item ; MARK (1)
+	db "MARK@", TRAINERTYPE_ITEM_MOVES
+	db 58
+	dw DUSKNOIR
+	db TRICK_BERRY
+	dw TRICK_ROOM, PHANTOMFORCE, WILL_O_WISP, EARTHQUAKE
+	db 59
+	dw MAGNEZONE
+	db SERENE_BERRY
+	dw THUNDERBOLT, FLASH_CANNON, HYPER_BEAM, THUNDER_WAVE
+	db 58
+	dw ARMALDO
+	db CHOICE_BAND
+	dw X_SCISSOR, ROCK_BLAST, EARTHQUAKE, IRON_TAIL
+	db 60
+	dw FARIGIRAF
+	db GOLD_BERRY
+	dw TWIN_BEAM, THUNDERBOLT, TRICK_ROOM, DAZZLE_GLEAM
+	db 61
+	dw DRAGALGE
+	db WKNESSPOLICY
+	dw GUNK_SHOT, SURF, DRAGON_PULSE, SHADOW_BALL
+	db 62
+	dw PORYGONZ
+	db LIFE_ORB
+	dw TRI_ATTACK, THUNDERBOLT, ICE_BEAM, DARK_PULSE
 	db -1 ; end
 
 	end_list_items
@@ -1384,25 +1447,25 @@ BlaireGroup:
 	next_list_item ; BLAIRE1 (1)
 	db "BLAIRE@", TRAINERTYPE_NORMAL
 	db  5
-	dw TRAPINCH
+	dw ARON
 	db -1 ; end
 
 	next_list_item ; BLAIRE1 (2)
 	db "BLAIRE@", TRAINERTYPE_NORMAL
 	db  5
-	dw TOGEPI
+	dw PAWMI
 	db -1 ; end
 
 	next_list_item ; BLAIRE1 (3)
 	db "BLAIRE@", TRAINERTYPE_NORMAL
 	db  5
-	dw ARON
+	dw RALTS
 	db -1 ; end
 
 	next_list_item ; BLAIRE2 (1)
 	db "BLAIRE@", TRAINERTYPE_NORMAL
 	db  12
-	dw TRAPINCH
+	dw ARON
 	db  10
 	dw HOUNDOUR
 	db -1 ; end
@@ -1410,7 +1473,7 @@ BlaireGroup:
 	next_list_item ; BLAIRE2 (2)
 	db "BLAIRE@", TRAINERTYPE_NORMAL
 	db  12
-	dw TOGEPI
+	dw PAWMI
 	db  10
 	dw HOUNDOUR
 	db -1 ; end
@@ -1418,7 +1481,7 @@ BlaireGroup:
 	next_list_item ; BLAIRE2 (3)
 	db "BLAIRE@", TRAINERTYPE_NORMAL
 	db  12
-	dw ARON
+	dw RALTS
 	db  10
 	dw HOUNDOUR
 	db -1 ; end
@@ -1430,7 +1493,7 @@ BlaireGroup:
 	db  15
 	dw HOUNDOUR
 	db  18
-	dw TRAPINCH
+	dw ARON
 	db -1 ; end
 
 	next_list_item ; BLAIRE3 (2)
@@ -1440,7 +1503,7 @@ BlaireGroup:
 	db  15
 	dw HOUNDOUR
 	db  18
-	dw TOGEPI
+	dw PAWMI
 	db -1 ; end
 
 	next_list_item ; BLAIRE3 (3)
@@ -1450,7 +1513,7 @@ BlaireGroup:
 	db  15
 	dw HOUNDOUR
 	db  18
-	dw ARON
+	dw RALTS
 	db -1 ; end
 
 	end_list_items
@@ -1461,7 +1524,7 @@ PercyGroup:
 	db 10
 	dw LOTAD
 	db 11
-	dw TRAPINCH
+	dw ARON
 	db -1 ; end
 
 	next_list_item ; PERCY1 (2)
@@ -1469,7 +1532,7 @@ PercyGroup:
 	db 10
 	dw LOTAD
 	db 11
-	dw TOGEPI
+	dw PAWMI
 	db -1 ; end
 
 	next_list_item ; PERCY1 (3)
@@ -1477,7 +1540,7 @@ PercyGroup:
 	db 10
 	dw LOTAD
 	db 11
-	dw ARON
+	dw RALTS
 	db -1 ; end
 
 	next_list_item ; PERCY2 (1)
@@ -1487,7 +1550,7 @@ PercyGroup:
 	db 15
 	dw LOMBRE
 	db 17
-	dw TRAPINCH
+	dw ARON
 	db -1 ; end
 
 	next_list_item ; PERCY2 (2)
@@ -1497,7 +1560,7 @@ PercyGroup:
 	db 15
 	dw LOMBRE
 	db 17
-	dw TOGEPI
+	dw PAWMI
 	db -1 ; end
 
 	next_list_item ; PERCY2 (3)
@@ -1507,7 +1570,7 @@ PercyGroup:
 	db 15
 	dw LOMBRE
 	db 17
-	dw ARON
+	dw RALTS
 	db -1 ; end
 
 	end_list_items
@@ -1850,6 +1913,37 @@ DancerGroup:
 	next_list_item ; DANCER_SAMBA (2)
 	db "SAMBA@", TRAINERTYPE_NORMAL
 	dbw 15, RATTATA
+	db -1 ; end
+
+	end_list_items
+
+AdamVossGroup:
+	next_list_item ; ADAM_VOSS1 (1)
+	db "ADAM VOSS@", TRAINERTYPE_ITEM_MOVES
+	db 65
+	dw LUXRAY
+	db BALLOON_BERRY
+	dw AURA_SPHERE, THUNDER_WAVE, THUNDERBOLT, CRUNCH
+	db 65
+	dw VICTREEBEL
+	db SHRIVELED_BERRY
+	dw SLEEP_POWDER, LEAF_STORM, POISON_JAB, KNOCK_OFF
+	db 65
+	dw RHYPERIOR
+	db CRUNCHY_BERRY
+	dw ROCK_WRECKER, EARTHQUAKE, MEGAHORN, IRON_TAIL
+	db 65
+	dw CLOYSTER
+	db LOADED_DICE
+	dw ROCK_BLAST, SPIKE_CANNON, ICE_SHARD, WATERFALL
+	db 65
+	dw VOLCORONA
+	db SERENE_BERRY
+	dw QUIVER_DANCE, FLAMETHROWER, BUG_BUZZ, HURRICANE
+	db 70
+	dw METAGROSS
+	db MIRACLEBERRY
+	dw METEOR_MASH, EARTHQUAKE, PSYSHOCK, AGILITY
 	db -1 ; end
 
 	end_list_items

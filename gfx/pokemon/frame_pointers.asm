@@ -253,6 +253,10 @@ FramesPointers:
 	dba HoundoomFrames
 	dba SneaselFrames
 	dba WeavileFrames
+	dba RaltsFrames
+	dba KirliaFrames
+	dba GardevoirFrames
+	dba GalladeFrames
 	dba AbsolFrames
 	dba GastlyFrames
 	dba HaunterFrames

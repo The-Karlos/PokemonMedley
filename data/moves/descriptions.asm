@@ -339,6 +339,11 @@ MoveDescriptions1:
 	dw Extra1Description
 	dw Extra1Description
 	dw Extra1Description
+	dw TwinBeamDescription
+	dw MeteorMashDescription
+	dw SpikeCannonDescription
+	dw IcicleSpearDescription
+	dw JumpKickDescription
 .IndirectEnd::
 
 InvalidMoveDescription:
@@ -1345,6 +1350,18 @@ WhirlpoolDescription:
 BeatUpDescription:
 	db   "Party #MON join"
 	next "in the attack.@"
+
+TwinBeamDescription:
+	db   "Psychic beams hit"
+	next "the foe twice.@"
+
+MeteorMashDescription:
+	db   "An attack that may"
+	next "up user's ATTACK.@"
+
+IcicleSpearDescription:
+	db   "Fires icicles that"
+	next "strike 2-5 times.@"
 
 Extra1Description:
 	db   "Pounds with fore-"

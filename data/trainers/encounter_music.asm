@@ -6,12 +6,12 @@ TrainerEncounterMusic::
 	db MUSIC_HIKER_ENCOUNTER       ; none
 	db MUSIC_YOUNGSTER_ENCOUNTER   ; bastian
 	db MUSIC_LASS_ENCOUNTER        ; whitney
-	db MUSIC_YOUNGSTER_ENCOUNTER   ; bugsy
-	db MUSIC_OFFICER_ENCOUNTER     ; morty
-	db MUSIC_OFFICER_ENCOUNTER     ; pryce
-	db MUSIC_LASS_ENCOUNTER        ; jasmine
-	db MUSIC_OFFICER_ENCOUNTER     ; chuck
-	db MUSIC_BEAUTY_ENCOUNTER      ; clair
+	db MUSIC_YOUNGSTER_ENCOUNTER   ; bonnie
+	db MUSIC_OFFICER_ENCOUNTER     ; jason
+	db MUSIC_OFFICER_ENCOUNTER     ; soten
+	db MUSIC_LASS_ENCOUNTER        ; cara
+	db MUSIC_OFFICER_ENCOUNTER     ; tanami
+	db MUSIC_BEAUTY_ENCOUNTER      ; mark
 	db MUSIC_RIVAL_ENCOUNTER       ; rival
 	db MUSIC_HIKER_ENCOUNTER       ; pokemon_prof
 	db MUSIC_HIKER_ENCOUNTER       ; will
@@ -94,4 +94,5 @@ TrainerEncounterMusic::
 	db MUSIC_YOUNGSTER_ENCOUNTER   ; farmer
 	db MUSIC_YOUNGSTER_ENCOUNTER   ; gardener
 	db MUSIC_YOUNGSTER_ENCOUNTER   ; dancer
+	db MUSIC_YOUNGSTER_ENCOUNTER   ; adam voss
 	assert_table_length NUM_TRAINER_CLASSES + 1

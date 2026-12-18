@@ -23,8 +23,6 @@ _Option:
 	call Textbox
 	ld b, SCGB_DIPLOMA
 	call GetSGBLayout ; the layout wipes the attrmap, so it must precede the text
-	ld a, $80
-	ld c, 120
 	newfarcall TextPoolBegin
 	hlcoord 2, 2
 	ld de, StringOptions

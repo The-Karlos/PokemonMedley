@@ -84,6 +84,13 @@ ENDM
 	map_const HERALD_COVE_OCEAN, 20, 18
 	map_const TEST_HOUSE, 8, 4
 	map_const TEST_HOUSE_TRAINERS, 8, 4
+	map_const GYM_HOUSE_TESTER, 5, 4
+	map_const GYM_TEST_3, 5, 4
+	map_const GYM_TEST_4, 5, 4
+	map_const GYM_TEST_5, 5, 4
+	map_const GYM_TEST_6, 5, 4
+	map_const GYM_TEST_7, 5, 4
+	map_const GYM_TEST_8, 5, 4
 	endgroup
 
 	newgroup CRAGGY_COAST																					; 6

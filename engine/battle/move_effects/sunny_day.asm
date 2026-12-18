@@ -9,7 +9,7 @@ BattleCommand_StartSun:
 	ld hl, wEnemyMonItem
 .got_item
 	ld a, [hl]
-	cp HEAT_ROCK
+	cp HOT_BERRY
 	ld a, 5
 	jr nz, .no_rock
 ; Heat Rock sets Sun to 8 turns
@@ -20,4 +20,6 @@ BattleCommand_StartSun:
 	ld [wWeatherCount], a
 	call AnimateCurrentMove
 	ld hl, SunGotBrightText
-	jp StdBattleTextbox
+	call StdBattleTextbox
+	ld a, HOT_BERRY
+	jp UseUserBerryIfHeld

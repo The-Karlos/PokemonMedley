@@ -1,5 +1,6 @@
 ScrollingMenu::
 	call CopyMenuData
+ScrollingMenuFromRAM::
 	ldh a, [hROMBank]
 	push af
 
@@ -7,7 +8,7 @@ ScrollingMenu::
 	rst Bankswitch
 
 	call _InitScrollingMenu
-	call .UpdatePalettes
+	call ScrollingMenuUpdatePalettes
 	call _ScrollingMenu
 
 	pop af
@@ -16,7 +17,7 @@ ScrollingMenu::
 	ld a, [wMenuJoypad]
 	ret
 
-.UpdatePalettes:
+ScrollingMenuUpdatePalettes::
 	ld hl, wStateFlags
 	bit SPRITE_UPDATES_DISABLED_F, [hl]
 	jp nz, UpdateTimePals

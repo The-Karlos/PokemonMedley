@@ -2,8 +2,9 @@
 	const INFO_PAGE  ; 0
 	const MOVES_PAGE ; 1
 	const STATS_PAGE ; 2
+	const BOND_PAGE  ; 3
 DEF NUM_STAT_PAGES EQU const_value
-DEF LAST_STAT_PAGE EQU STATS_PAGE
+DEF LAST_STAT_PAGE EQU BOND_PAGE
 
 DEF STAT_PAGE_MASK EQU %00000011
 DEF STAT_SUBMODE_MASK EQU %00001100 ; Stats page: 0 stats, 1 DVs, 2 EVs
@@ -239,6 +240,9 @@ StatsScreen_LoadPage:
 	ret
 
 MonStatsJoypad:
+	ld hl, wStatsScreenFlags
+	bit STATS_SCREEN_ANIMATE_EGG, [hl]
+	ret nz ; the portrait is still animating
 	call StatsScreen_GetJoypad
 	jr nc, .next
 	ld h, 0
@@ -246,7 +250,7 @@ MonStatsJoypad:
 	ret
 
 .next
-	and D_DOWN | D_UP | D_LEFT | D_RIGHT | A_BUTTON | B_BUTTON
+	and D_DOWN | D_UP | D_LEFT | D_RIGHT | A_BUTTON | B_BUTTON | START
 	jp StatsScreen_JoypadAction
 
 StatsScreenWaitCry:
@@ -308,7 +312,23 @@ StatsScreen_JoypadAction:
 	jp nz, .d_up
 	bit D_DOWN_F, b
 	jp nz, .d_down
+	bit START_F, b
+	jr nz, .start_button
 	ret
+
+.start_button
+	ld a, c
+	cp MOVES_PAGE
+	ret nz
+	ld a, [wMonType]
+	and a ; PARTYMON
+	ret nz
+	ld a, [wBattleMode]
+	and a
+	ret nz
+	farcall StatsScreenRelearn
+	farcall StatsScreen_LoadFont
+	jp .load_mon
 
 .d_down
 	ld a, [wMonType]
@@ -393,6 +413,7 @@ StatsScreen_JoypadAction:
 	and (1 << STATS_SCREEN_PLACE_FRONTPIC) | (1 << STATS_SCREEN_ANIMATE_MON) | (1 << STATS_SCREEN_ANIMATE_EGG)
 	or c
 	ld [wStatsScreenFlags], a
+	call StatsScreen_BeginPageChange
 	ld h, 4
 	call StatsScreen_SetJumptableIndex
 	ret
@@ -429,6 +450,7 @@ StatsScreen_JoypadAction:
 	add STAT_SUBMODE_STEP
 .store_submode
 	ld [wStatsScreenFlags], a
+	call StatsScreen_BeginPageChange
 	ld h, 4
 	jp StatsScreen_SetJumptableIndex
 
@@ -499,7 +521,7 @@ StatsScreen_PlaceLeftColumn:
 	ld hl, sp + 0
 	ld d, h
 	ld e, l
-	hlcoord 1, 8
+	hlcoord 1, 9
 	ld a, "№"
 	ld [hli], a
 	ld a, "."
@@ -552,20 +574,32 @@ StatsScreen_PlaceShinyIcon:
 	ld bc, wTempMonDVs
 	farcall CheckShininess
 	ret nc
-	hlcoord 6, 8
+	hlcoord 6, 9
 	ld [hl], "⁂"
 	ret
 
 StatsScreen_LoadGFX:
-; Build the whole page while the screen is blank, then show it at once.
+; Cold loads hide the screen; CGB page changes retain the fixed layout.
 	ld a, [wBaseSpecies]
 	ld [wTempSpecies], a
 	ld [wCurSpecies], a
 	xor a
 	ldh [hBGMapMode], a
+	ld hl, wStatsScreenFlags
+	bit STATS_SCREEN_PLACE_FRONTPIC, [hl]
+	jr nz, .keep_lcd
+	ldh a, [hCGB]
+	and a
+	jp nz, StatsScreen_UpdatePage
+	call ClearPalettes
+	call DelayFrame
+	call DisableLCD
+	jr .build
+.keep_lcd
 	call ClearBGPalettes
 	xor a
 	ldh [hBGMapMode], a
+.build
 	call .PlaceMap
 	call StatsScreen_PlaceLeftColumn
 	call .LoadPals
@@ -574,11 +608,11 @@ StatsScreen_LoadGFX:
 	bit STATS_SCREEN_PLACE_FRONTPIC, [hl]
 	jr z, .show
 	call StatsScreen_PlaceFrontpic
-	call ClearBGPalettes
-	xor a
-	ldh [hBGMapMode], a
 .show
 	call CopyTilemapAtOnce
+	ldh a, [rLCDC]
+	bit rLCDC_ENABLE, a
+	call z, EnableLCD
 	farcall FinishSummaryPals
 	ret
 
@@ -595,10 +629,10 @@ StatsScreen_LoadGFX:
 	ld b, SCREEN_HEIGHT
 .row
 	ld a, b
-	cp SCREEN_HEIGHT - 7
+	cp SCREEN_HEIGHT - 1
+	jr nc, .full_row
+	cp SCREEN_HEIGHT - 8
 	jr c, .full_row
-	cp SCREEN_HEIGHT
-	jr z, .full_row
 	ld c, 7
 .skip
 	inc hl
@@ -641,7 +675,56 @@ StatsScreen_LoadGFX:
 	dw LoadInfoPage
 	dw LoadMovesPage
 	dw LoadStatsPage
+	dw LoadBondPage
 	assert_table_length NUM_STAT_PAGES
+
+StatsScreen_BeginPageChange:
+	ldh a, [hCGB]
+	and a
+	ret z
+	xor a
+	ldh [hBGMapMode], a
+	hlcoord 8, 1
+	lb bc, 10, 12
+	call ClearBox
+	hlcoord 9, 11
+	lb bc, 1, 11
+	call ClearBox
+	hlcoord 1, 12
+	lb bc, 1, 6
+	call ClearBox
+	hlcoord 0, 13
+	lb bc, 5, SCREEN_WIDTH
+	call ClearBox
+	ld a, [wStatsScreenFlags]
+	and STAT_PAGE_MASK
+	ld hl, SummaryPageMaps + 2
+	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
+	call AddNTimes
+	decoord 2, 0
+	ld bc, 4
+	call CopyBytes
+	jp CopyTilemapAtOnce
+
+StatsScreen_UpdatePage:
+	ld a, [wStatsScreenFlags]
+	and STAT_PAGE_MASK
+	ld c, a
+	farcall LoadSummaryPageColors
+	farcall FinishSummaryPals
+	call .WaitPalettes
+	call StatsScreen_LoadGFX.LoadPals
+	call StatsScreen_LoadGFX.PageTilemap
+	farcall FinishSummaryPals
+	call .WaitPalettes
+	jp CopyTilemapAtOnce
+
+.WaitPalettes:
+	call DelayFrame
+	ldh a, [hCGBPalUpdate]
+	and a
+	jr nz, .WaitPalettes
+	ret
 
 StatsScreen_BadgeAttr:
 ; Colour b cells at hl with palette c.
@@ -1401,6 +1484,420 @@ LoadStatsPage:
 .ToStr:
 	db "TO@"
 
+LoadBondPage:
+; Draw the fixed sections first: if the text pool ever runs out, the matchup
+; lists are the least important thing to lose.
+	call .DrawFriendship
+	call .DrawEggGroups
+	call .DrawMatchupColumns
+	ret
+
+.DrawMatchupColumns:
+	ld a, [wBaseSpecies]
+	ld [wCurSpecies], a
+	call GetBaseData
+	ld de, .AtkString
+	hlcoord 8, 1
+	call PlaceString
+	ld d, 1 ; ATK
+	ld e, 8
+	call .PlaceMatchupColumn
+
+	ld de, .DefString
+	hlcoord 14, 1
+	call PlaceString
+	ld d, 0 ; DEF
+	ld e, 14
+	jp .PlaceMatchupColumn
+
+.DrawEggGroups:
+	ld de, .EggString
+	hlcoord 1, 16
+	call PlaceString
+	ld h, b
+	ld l, c
+	ld a, [wBaseSpecies]
+	ld [wCurSpecies], a
+	call GetBaseData
+	ld a, [wBaseEggGroups]
+	and $f
+	push af
+	call .PlaceEggGroup
+	ld h, b
+	ld l, c
+	pop af
+	ld b, a
+	ld a, [wBaseEggGroups]
+	swap a
+	and $f
+	ret z
+	cp b
+	ret z
+	ld a, "/"
+	ld [hli], a
+	ld a, [wBaseEggGroups]
+	swap a
+	and $f
+	jp .PlaceEggGroup
+
+.DrawFriendship:
+	ld de, .BondTabString
+	hlcoord 1, 12
+	call PlaceString
+	ld de, .FriendshipString
+	hlcoord 1, 14
+	call PlaceString
+	hlcoord 16, 14
+	lb bc, 1, 3
+	ld de, wTempMonHappiness
+	call PrintNum
+
+; 8-cell bar, one cell per 32 happiness points, with a partial cell.
+	hlcoord 9, 15
+	ld a, $40 ; left end cap
+	ld [hl], a
+	hlcoord 18, 15
+	ld a, $41 ; right end cap
+	ld [hl], a
+	ld a, [wTempMonHappiness]
+	ld b, a
+	srl b
+	srl b
+	srl b
+	srl b
+	srl b
+	ld a, [wTempMonHappiness]
+	and %11111
+	srl a
+	srl a
+	ld c, a
+	hlcoord 10, 15
+	ld d, 8
+.bar_loop
+	ld a, b
+	and a
+	jr z, .bar_partial
+	ld a, $6a ; full HP bar
+	ld [hli], a
+	dec b
+	dec d
+	jr nz, .bar_loop
+	jr .bar_done
+.bar_partial
+	ld a, c
+	and a
+	jr z, .bar_empty
+	add $62 ; partial HP bar
+	ld [hli], a
+	xor a
+	ld c, a
+	dec d
+	jr z, .bar_done
+.bar_empty
+	ld a, $62 ; empty HP bar
+	ld [hli], a
+	dec d
+	jr nz, .bar_empty
+.bar_done
+	ret
+
+.PlaceEggGroup:
+; a = egg group, hl = destination
+	and a
+	ret z
+	dec a
+	push hl
+	ld hl, .EggGroupNames
+	call GetNthString
+	ld d, h
+	ld e, l
+	pop hl
+	jp PlaceString
+
+.PlaceMatchupColumn:
+; d = mode (0 = DEF, 1 = ATK), e = column x
+	ld a, e
+	ld [wTextPoolSpare], a
+; bit 0: mode, bit 1: pass (0 = weaknesses, 1 = everything else)
+	ld a, d
+	ld [wTextPoolSpare + 1], a
+	ld b, 2 ; row
+.pass_loop
+	ld c, NUM_TYPES
+.type_loop
+	ld a, NUM_TYPES
+	sub c
+	push bc
+	ld c, a
+	ld b, 0
+	ld hl, PokedexTypeSearchConversionTable
+	add hl, bc
+	ld a, BANK(PokedexTypeSearchConversionTable)
+	call GetFarByte
+	pop bc
+	call .GetQuarters
+	cp 4
+	jr z, .next
+	cp 5
+	jr nc, .high
+; immune or resisted: only on the second pass
+	ld a, [wTextPoolSpare + 1]
+	bit 1, a
+	jr z, .next
+	jr .print
+.high
+	ld a, [wTextPoolSpare + 1]
+	bit 1, a
+	jr nz, .next
+.print
+	push af
+	ld a, b
+	cp 7
+	jr nc, .overflow
+	pop af
+	push bc
+	call .PlaceMatchupEntry
+	pop bc
+	inc b
+	jr .next
+.overflow
+; no room for more entries: mark the next row
+	pop af
+	ld a, [wTextPoolSpare]
+	ld c, a
+	call Coord2Tile
+	ld a, "…"
+	newfarcall TextPoolPlaceChar
+	ret
+.next
+	dec c
+	jr nz, .type_loop
+	ld a, [wTextPoolSpare + 1]
+	add a, 2
+	ld [wTextPoolSpare + 1], a
+	cp 4
+	jr c, .pass_loop
+	ret
+
+.PlaceMatchupEntry:
+; a = quarters, b = row, [wTextPoolSpare] = x
+	push af
+	push bc
+	ld a, [wTextPoolSpare]
+	ld c, a
+	call Coord2Tile
+	pop bc
+	pop af
+	call .GetMarker
+	newfarcall TextPoolPlaceChar
+	ld a, " "
+	newfarcall TextPoolPlaceChar
+	push hl
+	ld a, NUM_TYPES
+	sub c
+	ld hl, .TypeNames
+	call GetNthString
+	ld d, h
+	ld e, l
+	pop hl
+.name_loop
+	ld a, [de]
+	cp "@"
+	ret z
+	newfarcall TextPoolPlaceChar
+	inc de
+	jr .name_loop
+
+.GetMarker:
+	cp 16
+	jr z, .m4
+	cp 8
+	jr z, .m2
+	and a
+	jr z, .m0
+	ld a, "/"
+	ret
+.m4
+	ld a, "4"
+	ret
+.m2
+	ld a, "2"
+	ret
+.m0
+	ld a, "0"
+	ret
+
+.GetQuarters:
+; a = type, returns a = quarters (0, 1, 2, 4, 8 or 16); preserves bc, de
+	push bc
+	push de
+	ld c, a
+	ld a, [wTextPoolSpare + 1]
+	bit 0, a
+	jr nz, .atk
+
+; DEF: multiply the matchups of both types (neutral is 4 quarters)
+	ld a, [wBaseType1]
+	ld b, a
+	ld a, c
+	call .GetMatchupTenths
+	call .TenthsToQuarters
+	push af
+	ld a, [wBaseType1]
+	ld b, a
+	ld a, [wBaseType2]
+	cp b
+	jr z, .def_same
+	ld a, c
+	call .GetMatchupTenths
+	call .TenthsToQuarters
+	jr .def_combine
+.def_same
+	ld a, 4
+.def_combine
+	ldh [hMultiplier], a
+	pop af
+	ldh [hMultiplicand + 2], a
+	xor a
+	ldh [hMultiplicand + 0], a
+	ldh [hMultiplicand + 1], a
+	call Multiply
+	ldh a, [hProduct + 3]
+	srl a
+	srl a
+	jr .done
+
+.atk
+; ATK: the best of the two types
+	ld a, [wBaseType1]
+	ld b, a
+	ld a, c
+	call .GetMatchupTenths
+	call .TenthsToQuarters
+	ld d, a
+	ld a, [wBaseType2]
+	ld b, a
+	ld a, c
+	call .GetMatchupTenths
+	call .TenthsToQuarters
+	cp d
+	jr nc, .done
+	ld a, d
+.done
+	pop de
+	pop bc
+	ret
+
+.TenthsToQuarters:
+	cp 20
+	jr z, .tq8
+	cp 5
+	jr z, .tq2
+	cp 10
+	jr z, .tq4
+	xor a
+	ret
+.tq8
+	ld a, 8
+	ret
+.tq2
+	ld a, 2
+	ret
+.tq4
+	ld a, 4
+	ret
+
+.GetMatchupTenths:
+; a = attacker, b = defender; returns a = multiplier in tenths; preserves bc, de
+	push bc
+	push de
+	push hl
+	ld c, a
+	ld d, b
+	ld hl, TypeMatchups
+.loop
+	ld a, BANK(TypeMatchups)
+	call GetFarByte
+	inc hl
+	cp -1
+	jr z, .end
+	cp -2
+	jr z, .loop
+	cp c
+	jr nz, .skip
+	ld a, BANK(TypeMatchups)
+	call GetFarByte
+	cp d
+	jr z, .matched
+.skip
+	inc hl
+	inc hl
+	jr .loop
+.matched
+	inc hl
+	ld a, BANK(TypeMatchups)
+	call GetFarByte
+	jr .got
+.end
+	ld a, 10
+.got
+	ld b, a
+	ld a, b
+	pop hl
+	pop de
+	pop bc
+	ret
+
+.AtkString:
+	db "ATK@"
+.DefString:
+	db "DEF@"
+.EggString:
+	db "EGG @"
+.FriendshipString:
+	db "FRIENDSHIP@"
+.BondTabString:
+	db "BOND@"
+
+; names in PokedexTypeSearchConversionTable order, short enough for a
+; six-tile column with a marker in front
+.TypeNames:
+	db "NORMAL@"
+	db "FIRE@"
+	db "WATER@"
+	db "GRASS@"
+	db "ELECT@"
+	db "ICE@"
+	db "FIGHT@"
+	db "POISON@"
+	db "GROUND@"
+	db "FLYING@"
+	db "PSYCH@"
+	db "BUG@"
+	db "ROCK@"
+	db "GHOST@"
+	db "DRAGON@"
+	db "DARK@"
+	db "STEEL@"
+	db "FAIRY@"
+
+.EggGroupNames:
+	db "MONSTER@"
+	db "WATER 1@"
+	db "BUG@"
+	db "FLYING@"
+	db "FIELD@"
+	db "FAIRY@"
+	db "GRASS@"
+	db "HUMAN-LIKE@"
+	db "WATER 3@"
+	db "MINERAL@"
+	db "AMORPHOUS@"
+	db "WATER 2@"
+	db "DITTO@"
+	db "DRAGON@"
+	db "UNDISCOVERED@"
+
 IDNoString:
 	db "<ID>№.@"
 
@@ -1417,17 +1914,12 @@ StatsScreen_PlaceFrontpic:
 	jr .cry
 
 .egg
-	call .AnimateEgg
-	call SetDefaultBGPAndOBP
-	ret
+	jp .AnimateEgg
 
 .no_cry
-	call .AnimateMon
-	call SetDefaultBGPAndOBP
-	ret
+	jp .AnimateMon
 
 .cry
-	call SetDefaultBGPAndOBP
 	call .AnimateMon
 	ld a, [wCurPartySpecies]
 	call PlayMonCry2
@@ -1441,7 +1933,7 @@ StatsScreen_PlaceFrontpic:
 	ld a, l
 	cp LOW(UNOWN)
 	ld a, h
-	hlcoord 0, 1
+	hlcoord 0, 2
 	jp nz, PrepMonFrontpic
 	if HIGH(UNOWN) == 0
 		and a
@@ -1488,7 +1980,7 @@ StatsScreen_PlaceFrontpic:
 	call StatsScreen_LoadTextboxSpaceGFX
 	ld de, vTiles2 tile $00
 	predef GetAnimatedFrontpic
-	hlcoord 0, 0
+	hlcoord 0, 2
 	ld d, $0
 	ld e, ANIM_MON_MENU
 	predef LoadMonAnimation

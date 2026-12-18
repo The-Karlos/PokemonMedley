@@ -26,12 +26,6 @@ OverworldSprites:
 	overworld_sprite WillSpriteGFX, 12, STANDING_SPRITE, COLOR_RED
 	overworld_sprite FalknerSpriteGFX, 12, WALKING_SPRITE, COLOR_BLUE
 	overworld_sprite WhitneySpriteGFX, 12, WALKING_SPRITE, COLOR_RED
-	overworld_sprite BugsySpriteGFX, 12, WALKING_SPRITE, COLOR_GREEN
-	overworld_sprite MortySpriteGFX, 12, WALKING_SPRITE, COLOR_BROWN
-	overworld_sprite ChuckSpriteGFX, 12, WALKING_SPRITE, COLOR_RED
-	overworld_sprite JasmineSpriteGFX, 12, WALKING_SPRITE, COLOR_GREEN
-	overworld_sprite PryceSpriteGFX, 12, WALKING_SPRITE, COLOR_BROWN
-	overworld_sprite ClairSpriteGFX, 12, WALKING_SPRITE, COLOR_RED
 	overworld_sprite BrockSpriteGFX, 12, WALKING_SPRITE, COLOR_BROWN
 	overworld_sprite KarenSpriteGFX, 12, STANDING_SPRITE, COLOR_BLUE
 	overworld_sprite BrunoSpriteGFX, 12, WALKING_SPRITE, COLOR_RED

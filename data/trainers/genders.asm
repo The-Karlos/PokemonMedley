@@ -5,12 +5,12 @@ BTTrainerClassGenders:
 	table_width 1
 	db MALE   ; BASTIAN
 	db FEMALE ; WHITNEY
-	db FEMALE ; BUGSY
-	db MALE   ; MORTY
-	db MALE   ; PRYCE
-	db FEMALE ; JASMINE
-	db MALE   ; CHUCK
-	db FEMALE ; CLAIR
+	db FEMALE ; BONNIE
+	db MALE   ; JASON
+	db MALE   ; SOTEN
+	db FEMALE ; CARA
+	db MALE   ; TANAMI
+	db FEMALE ; MARK
 	db MALE 	; RIVAL
 	db MALE   ; POKEMON_PROF
 	db FEMALE ; WILL
@@ -93,5 +93,6 @@ BTTrainerClassGenders:
 	db MALE 	; FARMER
 	db MALE 	; GARDENER
 	db MALE 	; DANCER
+	db MALE 	; ADAM_VOSS
 
 	assert_table_length NUM_TRAINER_CLASSES

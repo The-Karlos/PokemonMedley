@@ -193,4 +193,5 @@ BattleCommandPointers:
 	dw BattleCommand_Yawn
 	dw BattleCommand_AquaRing
 	dw BattleCommand_FangHit
+	dw BattleCommand_CheckBurn
 	assert_table_length NUM_EFFECT_COMMANDS

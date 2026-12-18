@@ -26,25 +26,20 @@ StartMenu::
 
 .GotMenuData:
 	call LoadMenuHeader
-	call .SetUpMenuItems
-	ld a, [wBattleMenuCursorPosition]
-	ld [wMenuCursorPosition], a
-	call .DrawMenuClockTextBox
-	call DrawVariableLengthMenuBox
-	call .DrawBugContestStatusBox
+	farcall LoadFonts_KeepWindow
+	call .DrawMenuPage
 	call SafeUpdateSprites
 	call HDMATransferTilemapAndAttrmap_Menu
-	farcall LoadFonts_NoOAMUpdate
-	call .DrawBugContestStatus
 	call UpdateTimePals
+	ld a, SCREEN_HEIGHT_PX
+	ldh [hWY], a
 	jr .Select
 
 .Reopen:
+	call ClearBGPalettes
 	call UpdateSprites
+	call .DrawMenuPage
 	call UpdateTimePals
-	call .SetUpMenuItems
-	ld a, [wBattleMenuCursorPosition]
-	ld [wMenuCursorPosition], a
 
 .Select:
 	call .GetInput
@@ -92,15 +87,25 @@ StartMenu::
 	call UpdateTimePals
 	ret
 
-.GetInput:
-; Return carry on exit, and no-carry on selection.
+.DrawMenuPage:
 	xor a
 	ldh [hBGMapMode], a
+	call .SetUpMenuItems
+	ld a, [wBattleMenuCursorPosition]
+	ld [wMenuCursorPosition], a
 	call ._DrawMenuClockTextBox
 	call SetUpMenu
+	call .DrawBugContestStatusBox
+	call .DrawBugContestStatus
+	ld a, $ff
+	ld [wTextPoolSpare], a
+	call .PrintMenuClock
+	jp CGBOnly_CopyTilemapAtOnce
+
+.GetInput:
+; Return carry on exit, and no-carry on selection.
 	ld a, $ff
 	ld [wMenuSelection], a
-	ld [wTextPoolSpare], a ; force the clock to be drawn
 .loop
 	call .PrintMenuClock
 	call GetScrollingMenuJoypad
@@ -142,17 +147,26 @@ StartMenu::
 
 .ReturnRedraw:
 	call .Clear
-	jp .Reopen
+	jp .Select
 
 .Clear:
 	call ClearBGPalettes
 	call ExitMenu
 	call ReloadTilesetAndPalettes
-	call .DrawMenuClockTextBox
-	call DrawVariableLengthMenuBox
-	call .DrawBugContestStatus
-	call UpdateSprites
+	call .DrawMenuPage
 	call FinishExitMenu
+; FinishExitMenu re-enables sprite updates, so the overworld objects can be
+; rebuilt into OAM only now.
+	call UpdateSprites
+; OAM updates are frozen while a menu is open, so let the rebuilt sprite list
+; reach the screen once, then restore the menu's frozen state.
+	ldh a, [hOAMUpdate]
+	push af
+	xor a
+	ldh [hOAMUpdate], a
+	call DelayFrame
+	pop af
+	ldh [hOAMUpdate], a
 	ret
 
 .MenuHeader:
@@ -428,8 +442,7 @@ StartMenu_Status:
 
 	call FadeToMenu
 	farcall TrainerCard
-	call CloseSubmenu
-	ld a, 0
+	ld a, 6
 	ret
 
 StartMenu_Pokedex:
@@ -439,7 +452,8 @@ StartMenu_Pokedex:
 
 	call FadeToMenu
 	farcall Pokedex
-	call CloseSubmenu
+	ld a, 6
+	ret
 
 .empty
 	ld a, 0
@@ -448,8 +462,7 @@ StartMenu_Pokedex:
 StartMenu_Pokegear:
 	call FadeToMenu
 	farcall PokeGear
-	call CloseSubmenu
-	ld a, 0
+	ld a, 6
 	ret
 
 StartMenu_Pack:
@@ -458,8 +471,7 @@ StartMenu_Pack:
 	ld a, [wPackUsedItem]
 	and a
 	jr nz, .used_item
-	call CloseSubmenu
-	ld a, 0
+	ld a, 6
 	ret
 
 .used_item
@@ -479,40 +491,70 @@ StartMenu_Pokemon:
 	jr z, .return
 
 	call FadeToMenu
+	call ClearPalettes ; the fade stops short of pure white
+	xor a
+	ld [wPartyMenuActionText], a ; Choose a POKéMON.
+	jr .menu
 
 .choosemenu
 	xor a
 	ld [wPartyMenuActionText], a ; Choose a POKéMON.
+.menuclear
+; The pool tiles of the old screen are rewritten while the new one is drawn,
+; so the screen is blanked until the redraw is done.
 	call ClearBGPalettes
 
 .menu
 	farcall LoadPartyMenuGFX
 	farcall InitPartyMenuWithCancel
 	farcall InitPartyMenuGFX
+	call ClearSprites ; keep the icons hidden until the menu is drawn
+	call ClearPalettes
+	jr .redraw
 
 .menunoreload
+	call ClearBGPalettes
+.redraw
 	farcall WritePartyMenuTilemap
 	farcall PlacePartyMenuText
 	call WaitBGMap
+	farcall PlaySpriteAnimations
 	call SetDefaultBGPAndOBP
 	call DelayFrame
+.redraw_select
 	farcall PartyMenuSelect
 	jr c, .return ; if cancelled or pressed B
 
 	call PokemonActionSubmenu
 	cp 3
-	jr z, .menu
+	jr z, .menuclear
 	cp 0
-	jr z, .choosemenu
+	jr z, .actiondone
 	cp 1
 	jr z, .menunoreload
 	cp 2
 	jr z, .quit
+	cp 4
+	jr z, .switchdone
 
 .return
-	call CloseSubmenu
-	ld a, 0
+	ld a, 6
 	ret
+
+.switchdone
+	farcall PlacePartyMenuText
+	call CGBOnly_CopyTilemapAtOnce
+	farcall PlaySpriteAnimations
+	jr .redraw_select
+
+.actiondone
+; The stats screen already blanked the screen on its way out.
+	ld a, [wMenuSelection]
+	cp MONMENUITEM_STATS
+	jr nz, .choosemenu
+	xor a
+	ld [wPartyMenuActionText], a ; Choose a POKéMON.
+	jr .menu
 
 .quit
 	ld a, b

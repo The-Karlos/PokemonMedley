@@ -638,6 +638,7 @@ GiveItem:
 	farcall WritePartyMenuTilemap
 	farcall PlacePartyMenuText
 	call WaitBGMap
+	farcall PlaySpriteAnimations
 	call SetDefaultBGPAndOBP
 	call DelayFrame
 	farcall PartyMenuSelect
@@ -1386,8 +1387,6 @@ Pack_UpdateItemDescription:
 	jp CGBOnly_CopyTilemapAtOnce
 
 Pack_VerticalMenu:
-	call MenuBox
-	call CGBOnly_CopyTilemapAtOnce
 	jp VerticalMenu
 
 Pack_YesNoBox:
@@ -1402,8 +1401,6 @@ Pack_YesNoBox:
 	ld a, 11
 	ld [wMenuBorderBottomCoord], a
 	call PushWindow
-	call MenuBox
-	call CGBOnly_CopyTilemapAtOnce
 	jp InterpretTwoOptionMenu
 
 DrawPackItemImage::
@@ -1442,9 +1439,6 @@ DrawPackItemImage::
 	ld hl, wColorPairPalette
 	ld de, wBGPals1 palette 6
 	newfarcall LoadPalette_White_Col1_Col2_Black
-	newfarcall ApplyPals
-	ld a, TRUE
-	ldh [hCGBPalUpdate], a
 	ld a, $60
 	jr .place_icon_tilemap
 
@@ -1738,18 +1732,18 @@ Pack_ClearTilemap: ; unreferenced
 	ret
 
 ClearPocketList:
+; Only the item list changes when a pocket is opened; leaving the palettes and
+; the rest of the page alone avoids a whole-screen reload.
+	xor a
+	ldh [hBGMapMode], a
 	hlcoord 5, 2
 	lb bc, 10, SCREEN_WIDTH - 5
 	call ClearBox
 	ret
 
 Pack_InitColors:
-	call WaitBGMap
 	ld b, SCGB_PACKPALS
-	call GetSGBLayout
-	call SetDefaultBGPAndOBP
-	call DelayFrame
-	ret
+	jp GetSGBLayout
 
 ItemsPocketMenuHeader:
 	db MENU_BACKUP_TILES ; flags

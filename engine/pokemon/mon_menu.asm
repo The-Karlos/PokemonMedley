@@ -163,7 +163,6 @@ SwitchPartyMons:
 
 	ld a, PARTYMENUACTION_MOVE
 	ld [wPartyMenuActionText], a
-	farcall WritePartyMenuTilemap
 	farcall PlacePartyMenuText
 
 	hlcoord 0, 1
@@ -173,23 +172,36 @@ SwitchPartyMons:
 	call AddNTimes
 	ld [hl], "▷"
 	call WaitBGMap
-	call SetDefaultBGPAndOBP
 	call DelayFrame
 
 	farcall PartyMenuSelect
 	bit B_BUTTON_F, b
-	jr c, .DontSwitch
+	jr c, .cancel_selection
 
+	call .ClearSwitchArrow
 	farcall _SwitchPartyMons
+	jr .done
 
+.cancel_selection
+	call .ClearSwitchArrow
+.done
 	xor a
 	ld [wPartyMenuActionText], a
-
-	farcall LoadPartyMenuGFX
 	farcall InitPartyMenuWithCancel
-	farcall InitPartyMenuGFX
+	farcall UnfreezeMonIcons
+	farcall RefreshPartyMenuIconColors
+	ld a, 4
+	ret
 
-	ld a, 1
+.ClearSwitchArrow
+	xor a
+	ldh [hBGMapMode], a
+	hlcoord 0, 1
+	ld bc, 2 * SCREEN_WIDTH
+	ld a, [wSwitchMon]
+	dec a
+	call AddNTimes
+	ld [hl], " "
 	ret
 
 .DontSwitch:

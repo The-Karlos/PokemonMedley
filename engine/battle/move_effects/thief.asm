@@ -171,7 +171,7 @@ RestoreBattleItems:
 	push bc
 	ld hl, wPartyMons
 	ld a, c
-	farcall GetPartyLocation
+	call GetPartyLocation
 	ld de, MON_ITEM
 	add hl, de
 	pop bc
@@ -201,7 +201,7 @@ RestoreBattleItems:
 	push bc
 	ld hl, wOTPartyMon1Species
 	ld a, c
-	farcall GetPartyLocation
+	call GetPartyLocation
 	ld de, MON_ITEM
 	add hl, de
 	pop bc

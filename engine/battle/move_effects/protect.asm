@@ -36,6 +36,7 @@ BattleCommand_ProtectCore:
 
 	ld hl, ProtectedItselfText
 	call StdBattleTextbox
+	ret
 
 ProtectChance:
 	ld de, wPlayerProtectCount
@@ -74,7 +75,7 @@ ProtectChance:
 .done
 
 .rand
-	farcall BattleRandom
+	call BattleRandom
 	and a
 	jr z, .rand
 
@@ -98,6 +99,31 @@ ProtectChance:
 	farcall PrintButItFailed
 	scf
 	ret
+
+CheckJustSlept::
+; Returns z if the sleep animation should be skipped because Dark Void
+; just caused the sleep.
+	ld a, [wFXAnimID]
+	cp LOW(ANIM_SLP)
+	ret nz
+	ld a, [wLastPlayerMove]
+	cp DARK_VOID
+	ret
+
+ClearOpponentHUD::
+; Clears the HUD of the battler that is not taking its turn.
+; Used by Dark Void so the enemy mon can sink without dragging its HP bar.
+	ldh a, [hBattleTurn]
+	and a
+	jr nz, .enemy_turn
+; player's turn: the opponent is the enemy
+	hlcoord 1, 0
+	lb bc, 4, 10
+	jp ClearBox
+.enemy_turn
+	hlcoord 9, 7
+	lb bc, 5, 11
+	jp ClearBox
 
 ApplyProtectContactRetaliation:
 	farcall CheckContactMove
@@ -149,8 +175,11 @@ ApplyProtectContactRetaliation:
 	call GetBattleVarAddr
 	set PSN, [hl]
 	farcall UpdateUserInParty
+; The poisoned one is the attacker, so print the text from their side.
+	farcall SwitchTurnCore
 	ld hl, WasPoisonedText
 	call StdBattleTextbox
+	farcall SwitchTurnCore
 	farcall RefreshBattleHuds
 	ret
 .spiky_shield

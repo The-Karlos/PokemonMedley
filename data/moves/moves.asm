@@ -68,7 +68,7 @@ Moves1:
 	move EFFECT_CONFUSE,             0, NORMAL,        65, 20,   0 ; SUPERSONIC
 	move EFFECT_NORMAL_HIT,         85, DRAGON,       100, 15,   0 ; DRAGON_PULSE
 	move EFFECT_DISABLE,             0, NORMAL,        85, 20,   0 ; DISABLE
-	move EFFECT_PARALYZE_HIT,      100, NORMAL,        80, 10,  30 ; DRAGON_RUSH
+	move EFFECT_PARALYZE_HIT,      100, DRAGON,        80, 10,  30 ; DRAGON_RUSH
 	move EFFECT_BURN_HIT,           40, FIRE,         100, 25,  10 ; EMBER
 	move EFFECT_BURN_HIT,           95, FIRE,         100, 15,  10 ; FLAMETHROWER
 	move EFFECT_MIST,                0, ICE,          100, 30,   0 ; MIST
@@ -80,7 +80,7 @@ Moves1:
 	move EFFECT_CONFUSE_HIT,        65, PSYCHIC_TYPE, 100, 20,  10 ; PSYBEAM
 	move EFFECT_CHARGE_BEAM,        65, ELECTRIC,     100, 15,  50 ; CHARGE_BEAM
 	move EFFECT_ATTACK_DOWN_HIT,    70, ICE,          100, 20,  30 ; AURORA_BEAM
-	move EFFECT_HYPER_BEAM,        150, NORMAL,        90,  5,   0 ; HYPER_BEAM
+	move EFFECT_HYPER_BEAM,        180, NORMAL,        90,  5,   0 ; HYPER_BEAM
 	move EFFECT_NORMAL_HIT,         35, FLYING,       100, 35,   0 ; PECK
 	move EFFECT_NORMAL_HIT,         80, FLYING,       100, 20,   0 ; DRILL_PECK
 	move EFFECT_RECOIL_HIT,         90, FIGHTING,      95, 25,   0 ; SUBMISSION
@@ -352,4 +352,9 @@ Moves1:
 	move EFFECT_PROTECT,             0, NORMAL,       100,  5,   0 ; DETECT
 	move EFFECT_ALWAYS_HIT,         60, GHOST,        100, 20,   0 ; SHADOW_PUNCH
 	move EFFECT_RECOIL_HIT,         50, NORMAL,       100,  1,   0 ; STRUGGLE
+	move EFFECT_DOUBLE_HIT,         40, PSYCHIC_TYPE, 100, 15,   0 ; TWIN_BEAM
+	move EFFECT_ATTACK_UP_HIT,      95, STEEL,         95, 10,  20 ; METEOR_MASH
+	move EFFECT_MULTI_HIT,          20, STEEL,        100, 20,   0 ; SPIKE_CANNON
+	move EFFECT_MULTI_HIT,          20, ICE,          100, 20,   0 ; ICICLE_SPEAR
+	move EFFECT_JUMP_KICK,          90, FIGHTING,      90, 20,   0 ; JUMP_KICK
 	.IndirectEnd::

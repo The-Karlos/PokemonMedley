@@ -1,4 +1,3 @@
-	frame 0, 30
 	setrepeat 3
 	frame 0, 07
 	frame 1, 07

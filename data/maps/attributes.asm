@@ -238,6 +238,13 @@ ENDM
 	map_attributes HeraldHouse, HERALD_HOUSE, $00, 0
 	map_attributes TestHouse, TEST_HOUSE, $00, 0
 	map_attributes TestHouseTrainers, TEST_HOUSE_TRAINERS, $00, 0
+	map_attributes GymHouseTester, GYM_HOUSE_TESTER, $00, 0
+	map_attributes GymTest3, GYM_TEST_3, $00, 0
+	map_attributes GymTest4, GYM_TEST_4, $00, 0
+	map_attributes GymTest5, GYM_TEST_5, $00, 0
+	map_attributes GymTest6, GYM_TEST_6, $00, 0
+	map_attributes GymTest7, GYM_TEST_7, $00, 0
+	map_attributes GymTest8, GYM_TEST_8, $00, 0
 	map_attributes EdwardsHouse, EDWARDS_HOUSE, $00, 0
 	map_attributes HeraldPort, HERALD_PORT, $00, 0
 	map_attributes RegistrationCenter, REGISTRATION_CENTER, $00, 0

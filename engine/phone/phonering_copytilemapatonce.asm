@@ -5,6 +5,7 @@ PhoneRing_CopyTilemapAtOnce:
 	ld a, [wSpriteUpdatesEnabled]
 	cp FALSE
 	jp z, WaitBGMap
+	newfarcall TextPoolFlush
 
 ; The following is a modified version of _CopyTilemapAtOnce
 ; that waits for [rLY] to be LY_VBLANK - 1 instead of $80 - 1.

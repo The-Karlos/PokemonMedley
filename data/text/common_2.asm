@@ -160,8 +160,7 @@ _GoodComeBackText::
 	text_end
 
 _ComeBackText::
-	text " come"
-	line "back!"
+	text " come back!"
 	done
 
 _BootedTMText::

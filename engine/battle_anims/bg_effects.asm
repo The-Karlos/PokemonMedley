@@ -1300,6 +1300,37 @@ BattleBGEffect_Withdraw:
 	call BattleBGEffects_ClearLYOverrides
 	ld a, LOW(rSCY)
 	call BattleBGEffect_SetLCDStatCustoms1
+; Dark Void drops the whole mon evenly; its HUDs are hidden for the duration.
+	ld a, BATTLE_VARS_MOVE
+	call GetBattleVar
+	cp DARK_VOID
+	jr nz, .keep_hud
+	ld a, 7 * TILE_WIDTH
+	ldh [hLYOverrideEnd], a
+	ldh a, [hLYOverrideStart]
+	ld l, a
+	ldh a, [hLYOverrideEnd]
+	sub l
+	ld d, a
+	ld h, HIGH(wLYOverridesBackup)
+	ldh a, [hLYOverrideStart]
+	ld l, a
+	ld a, -2 * TILE_WIDTH
+.loop
+	ld [hli], a
+	dec d
+	jr nz, .loop
+	jr .no_hud
+.keep_hud
+; Never sink the enemy HUD along with the mon, but cover the rest of it.
+	ldh a, [hLYOverrideStart]
+	cp 4 * TILE_WIDTH
+	jr nc, .no_hud
+	ld a, 4 * TILE_WIDTH
+	ldh [hLYOverrideStart], a
+	ld a, 7 * TILE_WIDTH - 1
+	ldh [hLYOverrideEnd], a
+.no_hud
 	ldh a, [hLYOverrideEnd]
 	inc a
 	ldh [hLYOverrideEnd], a
@@ -2197,7 +2228,8 @@ BattleBGEffect_FadeMonFromWhite: ; unused
 	db $00, $40, $90, $e4, $ff
 
 BattleBGEffect_VibrateMon:
-; Moves mon back and forth sideways for $20 frames
+; Moves mon back and forth sideways for BG_EFFECT_STRUCT_PARAM frames
+; (defaults to $20 when no duration is given)
 ; BG_EFFECT_STRUCT_BATTLE_TURN = BG_EFFECT_TARGET or BG_EFFECT_USER
 	call BattleBGEffects_AnonJumptable
 .anon_dw
@@ -2217,7 +2249,11 @@ BattleBGEffect_VibrateMon:
 	ld [hl], $1
 	ld hl, BG_EFFECT_STRUCT_PARAM
 	add hl, bc
+	ld a, [hl]
+	and a
+	jr nz, .keep_param
 	ld [hl], $20
+.keep_param
 	ret
 
 .one
@@ -2658,7 +2694,7 @@ BattleBGEffect_SetLCDStatCustoms1:
 	ldh [hLCDCPointer], a
 	call BGEffect_CheckBattleTurn
 	jr nz, .player_turn
-	lb de, $00, $36
+	lb de, $00, $2f
 	jr .okay
 
 .player_turn
@@ -2674,7 +2710,7 @@ BattleBGEffect_SetLCDStatCustoms2:
 	ldh [hLCDCPointer], a
 	call BGEffect_CheckBattleTurn
 	jr nz, .player_turn
-	lb de, $00, $36
+	lb de, $00, $2f
 	jr .okay
 
 .player_turn

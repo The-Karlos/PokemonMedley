@@ -1,4 +1,12 @@
 PrintLetterDelay::
+	; Both flags live in WRAM0, so the common "no delay" case is decided
+	; here without paying for a bank switch into _PrintLetterDelay.
+	ld a, [wOptions]
+	bit NO_TEXT_SCROLL, a
+	ret nz
+	ld a, [wTextboxFlags]
+	bit TEXT_DELAY_F, a
+	ret z
 	newfarjp _PrintLetterDelay
 
 CopyDataUntil::
@@ -22,6 +30,7 @@ CopyDataUntil::
 PrintNum::
 	newfarjp TextPoolPrintNum
 
+; The mobile adapter still prints fixed-width digits, bypassing the pool.
 MobilePrintNum::
 	homecall _MobilePrintNum
 	ret

@@ -22,6 +22,8 @@ BattleCommand_Nightmare:
 	call GetBattleVarAddr
 	bit SUBSTATUS_NIGHTMARE, [hl]
 	jr nz, .failed
+	newfarcall BlockStarchyCondition
+	ret c
 
 ; Otherwise give the opponent a nightmare.
 

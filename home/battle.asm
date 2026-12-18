@@ -142,6 +142,7 @@ RefreshBattleHuds::
 UpdateBattleHuds::
 	farcall UpdatePlayerHUD
 	farcall UpdateEnemyHUD
+	newfarcall RefreshBattleStatusBadgePals
 	ret
 
 INCLUDE "home/battle_vars.asm"

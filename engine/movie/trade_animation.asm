@@ -317,6 +317,8 @@ TradeAnim_TubeToOT1:
 	call TradeAnim_PlaceTrademonStatsOnTubeAnim
 	ld a, [wLinkTradeSendmonSpecies]
 	ld [wTempIconSpecies], a
+	ld hl, wLinkTradeSendmonDVs
+	call TradeAnim_CopyIconDVs
 	xor a
 	depixel 5, 11, 4, 0
 	ld b, $0
@@ -327,6 +329,8 @@ TradeAnim_TubeToPlayer1:
 	call TradeAnim_PlaceTrademonStatsOnTubeAnim
 	ld a, [wLinkTradeGetmonSpecies]
 	ld [wTempIconSpecies], a
+	ld hl, wLinkTradeGetmonDVs
+	call TradeAnim_CopyIconDVs
 	ld a, TRADEANIMSTATE_2
 	depixel 9, 18, 4, 4
 	ld b, $4
@@ -381,10 +385,19 @@ TradeAnim_InitTubeAnim:
 	call DmgToCgbBGPals
 	ld a, %11010000
 	call DmgToCgbObjPal0
+	ld hl, wTempMonDVs
+	newfarcall SetMenuMonIconColor
 
 	call TradeAnim_IncrementJumptableIndex
 	ld a, 92
 	ld [wFrameCounter], a
+	ret
+
+TradeAnim_CopyIconDVs:
+	ld a, [hli]
+	ld [wTempMonDVs], a
+	ld a, [hl]
+	ld [wTempMonDVs + 1], a
 	ret
 
 TradeAnim_TubeToOT2:
@@ -1341,6 +1354,19 @@ LinkTradeAnim_LoadTradeMonSpecies:
 	ld [wLinkTradeSendmonSpecies], a
 	ld a, [de]
 	ld [wLinkTradeGetmonSpecies], a
+	ld bc, wPlayerTrademonDVs - wPlayerTrademonSpecies
+	add hl, bc
+	ld a, [hli]
+	ld [wLinkTradeSendmonDVs], a
+	ld a, [hl]
+	ld [wLinkTradeSendmonDVs + 1], a
+	ld h, d
+	ld l, e
+	add hl, bc
+	ld a, [hli]
+	ld [wLinkTradeGetmonDVs], a
+	ld a, [hl]
+	ld [wLinkTradeGetmonDVs + 1], a
 	ret
 
 TradeAnim_FlashBGPals:

@@ -4,12 +4,12 @@ TrainerClassDVs:
 	;  atk,def,spd,spc
 	dn  9, 10,  7,  7 ; BASTIAN
 	dn  8,  8,  8,  8 ; WHITNEY
-	dn  9,  8,  8,  8 ; BUGSY
-	dn  9,  8,  8,  8 ; MORTY
-	dn  9,  8,  8,  8 ; PRYCE
-	dn  9,  8,  8,  8 ; JASMINE
-	dn  9,  8,  8,  8 ; CHUCK
-	dn  7, 12, 13, 13 ; CLAIR
+	dn  9,  8,  8,  8 ; BONNIE
+	dn  9,  8,  8,  8 ; JASON
+	dn  9,  8,  8,  8 ; SOTEN
+	dn  9,  8,  8,  8 ; CARA
+	dn  9,  8,  8,  8 ; TANAMI
+	dn  7, 12, 13, 13 ; MARK
 	dn  1,  1,  1,  1 ; RIVAL
 	dn  9,  8,  8,  8 ; POKEMON_PROF
 	dn 13, 12, 13, 13 ; WILL
@@ -92,4 +92,5 @@ TrainerClassDVs:
 	dn  9,  8,  8,  8 ; FARMER
 	dn  9,  8,  8,  8 ; GARDENER
 	dn  9,  8,  8,  8 ; DANCER
+	dn  13, 13, 13, 13 ; ADAM_VOSS
 	assert_table_length NUM_TRAINER_CLASSES

@@ -242,6 +242,10 @@ NewPokedexOrder:
 	dw ABRA
 	dw KADABRA
 	dw ALAKAZAM
+	dw RALTS
+	dw KIRLIA
+	dw GARDEVOIR
+	dw GALLADE
 	dw UNOWN
 	dw DROWSEE
 	dw HYPNO

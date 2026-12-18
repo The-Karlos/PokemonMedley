@@ -1,4 +1,4 @@
-SECTION "Mon Icons 1", ROMX
+SECTION "Mon Icons 1", ROMX, ALIGN[4]
 
 NullIcon::
 EkansIcon::   INCBIN "gfx/icons/ekans.2bpp"
@@ -127,7 +127,7 @@ HoppipIcon::   INCBIN "gfx/icons/hoppip.2bpp"
 SkiploomIcon::   INCBIN "gfx/icons/skiploom.2bpp"
 JumpluffIcon::   INCBIN "gfx/icons/jumpluff.2bpp"
 
-SECTION "Mon Icons 2", ROMX
+SECTION "Mon Icons 2", ROMX, ALIGN[4]
 
 LotadIcon::   INCBIN "gfx/icons/lotad.2bpp"
 LombreIcon::   INCBIN "gfx/icons/lombre.2bpp"
@@ -256,7 +256,7 @@ XatuIcon::   INCBIN "gfx/icons/xatu.2bpp"
 HoundourIcon::   INCBIN "gfx/icons/houndour.2bpp"
 HoundoomIcon::   INCBIN "gfx/icons/houndoom.2bpp"
 
-SECTION "Mon Icons 3", ROMX
+SECTION "Mon Icons 3", ROMX, ALIGN[4]
 
 SneaselIcon::   INCBIN "gfx/icons/sneasel.2bpp"
 WeavileIcon::   INCBIN "gfx/icons/weavile.2bpp"
@@ -343,4 +343,14 @@ JirachiIcon::   INCBIN "gfx/icons/jirachi.2bpp"
 CelebiIcon::   INCBIN "gfx/icons/celebi.2bpp"
 DeoxysIcon::   INCBIN "gfx/icons/deoxys.2bpp"
 MewIcon::   INCBIN "gfx/icons/mew.2bpp"
+RaltsIcon::   INCBIN "gfx/icons/ralts.2bpp"
+KirliaIcon::   INCBIN "gfx/icons/kirlia.2bpp"
+GardevoirIcon::   INCBIN "gfx/icons/gardevoir.2bpp"
+GalladeIcon::   INCBIN "gfx/icons/gallade.2bpp"
 EggIcon::    INCBIN "gfx/icons/egg.2bpp"
+
+SECTION "Held Item Icons", ROMX, ALIGN[4]
+
+HeldItemIcons::
+INCBIN "gfx/stats/mail.2bpp"
+INCBIN "gfx/stats/item.2bpp"

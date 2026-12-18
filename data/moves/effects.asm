@@ -1486,6 +1486,8 @@ WillOWisp:
 	doturn
 	stab
 	checkhit
+	checkburn
+	moveanim
 	checksafeguard
 	burntarget
 	endmove
@@ -2005,9 +2007,6 @@ Uturn:
 	criticaltext
 	supereffectivetext
 	uturn
-	checkfaint
-	buildopponentrage
-	kingsrock
 	endmove
 
 BatonPass:
